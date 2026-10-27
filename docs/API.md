@@ -113,3 +113,7 @@ Authenticated ACTIVE members: GET `/study/subjects`, GET `/study/progress`, POST
 - Summaries and detail message bodies add `importantForEveryone` and `moderationVersion`. Deleted rows are excluded from lists/search and dashboard unread counts. Stale versions return 409; null/missing/invalid payload fields return 400. Refresh before retrying stale or ambiguous writes. See MAIL for retention and concurrency details.
 
 Backend Docker labels support 1–6; the matching frontend requires 6. V12 is additive and does not change personal read/star semantics.
+
+## Study progress — contract 7
+
+GET `/study/progress` adds owner-only `exercises:[{exerciseId,attempts,bestEarned,possible}]`, scoped to the active catalog version across all saved practice/mock attempts. `recent` stays capped at 20 and now supplies explicit ISO UTC `createdAt`; legacy `created_at` remains a timezone-less ISO UTC string. Totals/history retain their existing all-version meaning. No schema migration is needed. Backend supports contracts 1–7; matching frontend requires 7. See STUDY for completion and best-score semantics.

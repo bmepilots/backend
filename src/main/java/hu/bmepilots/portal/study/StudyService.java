@@ -5,6 +5,7 @@ import hu.bmepilots.portal.common.error.ApiException;
 import hu.bmepilots.portal.common.security.CurrentUser;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import java.time.ZoneOffset;
 import java.util.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -52,6 +53,11 @@ public class StudyService {
   public record Result(String id, int earned, int possible, List<ExerciseResult> exercises) {}
 
   public record Stored(String requestJson, String resultJson) {}
+
+  public record ExerciseProgress(String exerciseId, long attempts, int bestEarned, int possible) {}
+
+  public record Recent(
+      String id, String mode, int earned, int possible, String createdAt, String created_at) {}
 
   @Transactional
   public Result submit(Attempt attempt) {
@@ -164,9 +170,36 @@ public class StudyService {
         db.sql(
                 "SELECT id,mode,earned,possible,created_at FROM study_attempts WHERE user_id=? AND subject_id=? ORDER BY created_at DESC,id DESC LIMIT 20")
             .params(user, catalog.subject().id())
-            .query()
-            .listOfRows();
-    return Map.of("total", total, "recent", recent);
+            .query(
+                (rs, row) -> {
+                  var created = rs.getTimestamp("created_at").toLocalDateTime();
+                  return new Recent(
+                      rs.getString("id"),
+                      rs.getString("mode"),
+                      rs.getInt("earned"),
+                      rs.getInt("possible"),
+                      created.toInstant(ZoneOffset.UTC).toString(),
+                      created.toString());
+                })
+            .list();
+    // Aggregate all saved results, not just the 20 visible history entries. Scope to
+    // this catalog version so changed grading/point denominators cannot be combined.
+    var exercises =
+        db.sql(
+                """
+            SELECT e.exercise_id,COUNT(*) attempts,MAX(e.earned) best_earned,MAX(e.possible) possible
+            FROM study_attempts a,
+            JSON_TABLE(a.result_json, '$.exercises[*]' COLUMNS (
+              exercise_id VARCHAR(80) PATH '$.exerciseId',
+              earned INT PATH '$.earned', possible INT PATH '$.possible'
+            )) e
+            WHERE a.user_id=? AND a.subject_id=? AND a.catalog_version=?
+            GROUP BY e.exercise_id ORDER BY e.exercise_id
+            """)
+            .params(user, catalog.subject().id(), catalog.subject().version())
+            .query(ExerciseProgress.class)
+            .list();
+    return Map.of("total", total, "recent", recent, "exercises", exercises);
   }
 
   public Result result(String id) {

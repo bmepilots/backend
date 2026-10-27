@@ -135,3 +135,5 @@ The new Exam prep area provides 38 original engineering exercises, an interactiv
 ## Shared inbox moderation (API contract 6)
 
 In Shared inbox, admins can open a message and choose **Mark important for everyone**, **Remove importance for everyone**, or **Delete for everyone**. Shared importance is visible to all members, including future members, and remains separate from personal stars/read flags. Deletion asks for confirmation, removes the portal message and its download access for everyone, and cancels queued forwarding. It does not modify Gmail or recall copies already sending/delivered. Deleted messages are retained internally for synchronization deduplication and backup consistency; this is not a permanent data-erasure operation. See docs/MAIL.md for concurrency, audit and retention details.
+
+Exam prep now returns durable task completion/best scores from saved results and explicit UTC history timestamps. No migration or recalculation of grades is required. See docs/STUDY.md for contract 7 and catalog-version scoping.

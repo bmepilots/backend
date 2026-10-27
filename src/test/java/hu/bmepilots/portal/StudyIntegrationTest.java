@@ -142,6 +142,41 @@ class StudyIntegrationTest {
   }
 
   @Test
+  void progressKeepsBestScoresBeyondRecentHistoryAndUsesExplicitUtcDates() throws Exception {
+    var c = member();
+    var answers = new HashMap<String, String>();
+    catalog.exercise("r-series").fields().forEach(f -> answers.put(f.id(), f.expected()));
+    var first = attempt("PRACTICE", List.of(submission("r-series", answers)));
+    var saved = c.request("POST", "/study/attempts", first, 200);
+    c.request("POST", "/study/attempts", first, 200); // Idempotent replay does not add progress.
+    db.sql("UPDATE study_attempts SET created_at='2026-01-01 10:30:00' WHERE id=?")
+        .param(saved.get("id").asText())
+        .update();
+    for (int i = 0; i < 21; i++)
+      c.request(
+          "POST",
+          "/study/attempts",
+          attempt("PRACTICE", List.of(submission("r-series", Map.of()))),
+          200);
+    var progress = c.request("GET", "/study/progress", null, 200);
+    assertThat(progress.get("recent").size()).isEqualTo(20);
+    assertThat(progress.at("/exercises/0/exerciseId").asText()).isEqualTo("r-series");
+    assertThat(progress.at("/exercises/0/attempts").asInt()).isEqualTo(22);
+    assertThat(progress.at("/exercises/0/bestEarned")).isEqualTo(saved.get("earned"));
+    assertThat(progress.at("/exercises/0/possible")).isEqualTo(saved.get("possible"));
+    assertThat(progress.at("/recent/0/createdAt").isTextual()).isTrue();
+    assertThat(java.time.Instant.parse(progress.at("/recent/0/createdAt").asText())).isNotNull();
+    assertThat(progress.at("/recent/0/created_at").asText()).doesNotEndWith("Z");
+    assertThat(member().request("GET", "/study/progress", null, 200).get("exercises").isEmpty())
+        .isTrue();
+    db.sql("UPDATE study_attempts SET catalog_version='previous-version' WHERE user_id=?")
+        .param(c.id)
+        .update();
+    assertThat(c.request("GET", "/study/progress", null, 200).get("exercises").isEmpty()).isTrue();
+    assertThat(c.request("GET", "/study/progress", null, 200).get("recent").size()).isEqualTo(20);
+  }
+
+  @Test
   void validMockAndUntrustedPayloads() throws Exception {
     var c = member();
     var submissions = new ArrayList<Map<String, Object>>();
@@ -154,6 +189,12 @@ class StudyIntegrationTest {
     var body = attempt("MOCK", submissions);
     var result = c.request("POST", "/study/attempts", body, 200);
     assertThat(result.get("earned")).isEqualTo(result.get("possible"));
+    var progress = c.request("GET", "/study/progress", null, 200);
+    assertThat(progress.get("exercises").size()).isEqualTo(6);
+    for (var exercise : progress.get("exercises")) {
+      assertThat(exercise.get("bestEarned")).isEqualTo(exercise.get("possible"));
+      assertThat(exercise.get("attempts").asInt()).isEqualTo(1);
+    }
     var invalid = attempt("MOCK", List.of(submission("r-series", Map.of())));
     c.request("POST", "/study/attempts", invalid, 400);
     invalid = attempt("PRACTICE", List.of(submission("r-series", Map.of("unknown", "42"))));
