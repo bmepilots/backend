@@ -117,3 +117,11 @@ Backend Docker labels support 1–6; the matching frontend requires 6. V12 is ad
 ## Study progress — contract 7
 
 GET `/study/progress` adds owner-only `exercises:[{exerciseId,attempts,bestEarned,possible}]`, scoped to the active catalog version across all saved practice/mock attempts. `recent` stays capped at 20 and now supplies explicit ISO UTC `createdAt`; legacy `created_at` remains a timezone-less ISO UTC string. Totals/history retain their existing all-version meaning. No schema migration is needed. Backend supports contracts 1–7; matching frontend requires 7. See STUDY for completion and best-score semantics.
+
+## Multiple study midterms — contract 8
+
+GET `/study/subjects` adds `midterms:[{id,title,description,subject}]`, with bank-specific versions, exercises, lessons and named `papers`. Legacy top-level fields retain midterm 1. Public fields add `points`; exercises add nullable typed `visual` metadata with givens and answer-field plot references. No answer keys are exposed.
+
+POST `/study/attempts` accepts `midtermId` (optional, default `1`) and `paperId` (required only for mechanics MOCK). Midterm 2 mocks must contain the selected paper's four tasks in order; each is worth 25 points. Single-task practice remains supported, and first-midterm six-question mock rules are unchanged. Each submission permits up to 30 answer fields. Results add per-field points. Unknown subjects/exercises and unknown GET midterm selections return 404; an invalid POST midtermId fails validation with 400. Stale version or altered UUID replay 409, invalid paper composition 400.
+
+GET `/study/progress?subjectId=basics-of-engineering&midtermId=2` returns only that owner's selected midterm; defaults preserve first-midterm behavior. Totals/recent include all versions within this midterm, while task best scores use its current catalog version. V13 preserves old rows as midterm 1. See STUDY_MIDTERM_2 for exact scoring, units, replay compatibility and visualization schemas. Backend supports contracts 1–8; frontend requires 8.

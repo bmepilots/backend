@@ -92,3 +92,7 @@ GET /study/progress now adds `exercises: [{exerciseId, attempts, bestEarned, pos
 Recent history now serializes `createdAt` explicitly as an ISO UTC string ending in Z. The legacy `created_at` field is retained as a timezone-less ISO UTC string for older clients. This replaces ambiguous raw JDBC timestamp serialization. The frontend accepts ISO offsets, timezone-less SQL timestamps and legacy epoch milliseconds, renders Europe/Budapest time and falls back to Date unavailable for invalid/missing values.
 
 Task cards show Completed after any evaluated submission (including partial/zero scores), plus the best earned/possible score. Points collected sums each visible task's best score once; retries cannot inflate it. New submissions use the existing idempotency and server scoring. Next Task opens the next task in the selected topic/catalog order with fresh answers; it never crosses the topic boundary or wraps. Mock exams keep their existing next-question flow, and the final task shows an end-of-selection message.
+
+## Multiple midterms
+
+Contract 8 supersedes the single-bank limitation above. See [STUDY_MIDTERM_2.md](STUDY_MIDTERM_2.md) for the implemented second bank, independent versions, weighted papers, diagrams, scoped progress and preserved legacy behavior.

@@ -9,7 +9,7 @@ public final class StudyGrader {
 
   private static final Pattern NUMBER =
       Pattern.compile(
-          "^([+-]?(?:\\d+(?:[.,]\\d*)?|[.,]\\d+)(?:[eE][+-]?\\d+)?)[ ]*([a-zA-ZΩµμ]*)$");
+          "^([+-]?(?:\\d+(?:[.,]\\d*)?|[.,]\\d+)(?:[eE][+-]?\\d+)?)[ ]*([a-zA-ZΩµμ0-9/^*%²³.-]*)$");
 
   public static boolean correct(
       StudyCatalog.Field field, String input, Map<String, Double> constants) {
@@ -34,11 +34,17 @@ public final class StudyGrader {
   static double number(String text, String unit) {
     var m = NUMBER.matcher(text.trim());
     if (!m.matches()) throw new IllegalArgumentException();
-    String suffix = m.group(2).replace("Ω", "ohm").replace("μ", "u").replace("µ", "u");
+    String suffix = normalizeUnit(m.group(2));
+    unit = normalizeUnit(unit);
     double scale = 1;
     if (!suffix.isEmpty() && !suffix.equals(unit)) {
-      if (suffix.length() < 2 || !suffix.substring(1).equals(unit))
-        throw new IllegalArgumentException();
+      if (suffix.equals("km/h") && unit.equals("m/s"))
+        return Double.parseDouble(m.group(1).replace(',', '.')) / 3.6;
+      // Prefixes apply to simple base units, never to denominators or powers.
+      if (unit.isEmpty()
+          || !unit.matches("[a-zA-Z]+")
+          || suffix.length() < 2
+          || !suffix.substring(1).equals(unit)) throw new IllegalArgumentException();
       scale =
           switch (suffix.charAt(0)) {
             case 'p' -> 1e-12;
@@ -51,6 +57,23 @@ public final class StudyGrader {
           };
     }
     return Double.parseDouble(m.group(1).replace(',', '.')) * scale;
+  }
+
+  private static String normalizeUnit(String unit) {
+    String normalized =
+        unit.replace("Ω", "ohm")
+            .replace("μ", "u")
+            .replace("µ", "u")
+            .replace("²", "2")
+            .replace("³", "3")
+            .replace("^2", "2")
+            .replace("^3", "3");
+    return switch (normalized) {
+      case "N*m" -> "Nm";
+      case "N*mm" -> "Nmm";
+      case "kg*m2" -> "kgm2";
+      default -> normalized;
+    };
   }
 
   static boolean equivalent(String input, String expected, Map<String, Double> constants) {

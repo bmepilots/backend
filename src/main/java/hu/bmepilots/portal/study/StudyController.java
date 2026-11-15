@@ -20,8 +20,10 @@ public class StudyController {
   }
 
   @GetMapping("/progress")
-  Object progress() {
-    return service.progress();
+  Object progress(
+      @RequestParam(defaultValue = "basics-of-engineering") String subjectId,
+      @RequestParam(defaultValue = "1") String midtermId) {
+    return service.progress(subjectId, midtermId);
   }
 
   @PostMapping("/attempts")

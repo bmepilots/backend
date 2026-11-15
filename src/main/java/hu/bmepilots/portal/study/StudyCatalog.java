@@ -21,14 +21,45 @@ public class StudyCatalog {
       String unit,
       List<String> options,
       String expected,
-      String explanation) {
+      String explanation,
+      Integer points) {
+    public Field(
+        String id,
+        String label,
+        String kind,
+        String unit,
+        List<String> options,
+        String expected,
+        String explanation) {
+      this(id, label, kind, unit, options, expected, explanation, 1);
+    }
+
+    public int weight() {
+      return points == null ? 1 : points;
+    }
+
     PublicField publicView() {
-      return new PublicField(id, label, kind, unit, options);
+      return new PublicField(id, label, kind, unit, options, weight());
     }
   }
 
   public record PublicField(
-      String id, String label, String kind, String unit, List<String> options) {}
+      String id, String label, String kind, String unit, List<String> options, Integer points) {}
+
+  public record PlotPoint(double x, Double y, String field, String xField, Double slope) {}
+
+  public record Chart(
+      String title, String xLabel, String yLabel, String kind, List<PlotPoint> points) {}
+
+  public record Visual(
+      String kind,
+      String title,
+      String caption,
+      Map<String, Double> values,
+      List<Double> samples,
+      List<Chart> charts) {}
+
+  public record Paper(String id, String title, String description, List<String> exerciseIds) {}
 
   public record Lesson(String title, String formula, String text, String trap) {}
 
@@ -42,7 +73,8 @@ public class StudyCatalog {
       Circuit circuit,
       Map<String, Double> constants,
       List<Field> fields,
-      List<String> steps) {
+      List<String> steps,
+      Visual visual) {
     PublicExercise publicView() {
       return new PublicExercise(
           id,
@@ -53,7 +85,8 @@ public class StudyCatalog {
           hint,
           circuit,
           constants,
-          fields.stream().map(Field::publicView).toList());
+          fields.stream().map(Field::publicView).toList(),
+          visual);
     }
   }
 
@@ -66,26 +99,49 @@ public class StudyCatalog {
       String hint,
       Circuit circuit,
       Map<String, Double> constants,
-      List<PublicField> fields) {}
+      List<PublicField> fields,
+      Visual visual) {}
 
   public record Subject(
-      String id, String title, String version, List<Lesson> lessons, List<Exercise> exercises) {}
+      String id,
+      String title,
+      String version,
+      List<Lesson> lessons,
+      List<Exercise> exercises,
+      List<Paper> papers) {}
 
   private final Subject subject;
+  private final Subject mechanics;
 
   public StudyCatalog(ObjectMapper json) throws java.io.IOException {
     try (var stream = new ClassPathResource("study/engineering-v1.json").getInputStream()) {
       subject = json.readValue(stream, Subject.class);
     }
+    try (var stream = new ClassPathResource("study/mechanics-v1.json").getInputStream()) {
+      mechanics = json.readValue(stream, Subject.class);
+    }
     Set<String> ids = new HashSet<>();
-    for (var e : subject.exercises()) {
-      if (!ids.add(e.id()) || e.fields().isEmpty())
-        throw new IllegalStateException("Invalid study catalog");
-      Set<String> fields = new HashSet<>();
-      for (var f : e.fields()) {
-        if (!fields.add(f.id()) || !StudyGrader.correct(f, f.expected(), e.constants()))
-          throw new IllegalStateException("Invalid answer key: " + e.id() + "/" + f.id());
+    for (var bank : List.of(subject, mechanics)) {
+      for (var e : bank.exercises()) {
+        if (!ids.add(e.id()) || e.fields().isEmpty())
+          throw new IllegalStateException("Invalid study catalog");
+        Set<String> fields = new HashSet<>();
+        for (var f : e.fields()) {
+          if (!fields.add(f.id())
+              || f.weight() < 1
+              || f.weight() > 25
+              || !StudyGrader.correct(f, f.expected(), e.constants()))
+            throw new IllegalStateException("Invalid answer key: " + e.id() + "/" + f.id());
+        }
       }
+    }
+    for (var paper : mechanics.papers()) {
+      var questions = paper.exerciseIds().stream().map(id -> exercise("2", id)).toList();
+      if (questions.size() != 4
+          || questions.stream().map(Exercise::topic).distinct().count() != 4
+          || questions.stream()
+              .anyMatch(e -> e.fields().stream().mapToInt(Field::weight).sum() != 25))
+        throw new IllegalStateException("Invalid mechanics paper: " + paper.id());
     }
   }
 
@@ -94,13 +150,51 @@ public class StudyCatalog {
   }
 
   public Exercise exercise(String id) {
-    return subject.exercises().stream()
+    return exercise("1", id);
+  }
+
+  public Subject bank(String midtermId) {
+    return switch (midtermId) {
+      case "1" -> subject;
+      case "2" -> mechanics;
+      default -> throw hu.bmepilots.portal.common.error.ApiException.missing();
+    };
+  }
+
+  public Exercise exercise(String midtermId, String id) {
+    return bank(midtermId).exercises().stream()
         .filter(e -> e.id().equals(id))
         .findFirst()
         .orElseThrow(hu.bmepilots.portal.common.error.ApiException::missing);
   }
 
   public Object publicView() {
+    var view = new LinkedHashMap<String, Object>(bankView(subject));
+    view.put(
+        "midterms",
+        List.of(
+            Map.of(
+                "id",
+                "1",
+                "title",
+                "First midterm",
+                "description",
+                "Electrical circuits",
+                "subject",
+                bankView(subject)),
+            Map.of(
+                "id",
+                "2",
+                "title",
+                "Second midterm",
+                "description",
+                "Measurements, statics, motion and springs",
+                "subject",
+                bankView(mechanics))));
+    return view;
+  }
+
+  private Map<String, Object> bankView(Subject subject) {
     return Map.of(
         "id",
         subject.id(),
@@ -111,6 +205,8 @@ public class StudyCatalog {
         "lessons",
         subject.lessons(),
         "exercises",
-        subject.exercises().stream().map(Exercise::publicView).toList());
+        subject.exercises().stream().map(Exercise::publicView).toList(),
+        "papers",
+        subject.papers() == null ? List.of() : subject.papers());
   }
 }

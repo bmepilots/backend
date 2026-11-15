@@ -104,6 +104,108 @@ class StudyIntegrationTest {
   }
 
   @Test
+  void secondMidtermPapersScore100AndRejectMixedOrIncompletePapers() throws Exception {
+    var c = member();
+    for (var paper : catalog.bank("2").papers()) {
+      var submissions = new ArrayList<Map<String, Object>>();
+      for (String id : paper.exerciseIds()) {
+        var answers = new HashMap<String, String>();
+        catalog.exercise("2", id).fields().forEach(f -> answers.put(f.id(), f.expected()));
+        submissions.add(submission(id, answers));
+      }
+      var input = attempt("MOCK", submissions);
+      input.put("midtermId", "2");
+      input.put("version", catalog.bank("2").version());
+      input.put("paperId", paper.id());
+      var result = c.request("POST", "/study/attempts", input, 200);
+      assertThat(result.get("earned").asInt()).isEqualTo(100);
+      assertThat(result.get("possible").asInt()).isEqualTo(100);
+      assertThat(c.request("POST", "/study/attempts", input, 200)).isEqualTo(result);
+      var invalid = new HashMap<>(input);
+      invalid.put("requestId", UUID.randomUUID().toString());
+      invalid.put("paperId", "unknown");
+      c.request("POST", "/study/attempts", invalid, 400);
+      invalid.put("paperId", paper.id());
+      invalid.put("submissions", submissions.subList(0, 3));
+      c.request("POST", "/study/attempts", invalid, 400);
+    }
+    var progress = c.request("GET", "/study/progress?midtermId=2", null, 200);
+    assertThat(progress.at("/total/attempts").asInt()).isEqualTo(3);
+    assertThat(progress.get("exercises")).hasSize(12);
+    assertThat(c.request("GET", "/study/progress", null, 200).at("/total/attempts").asInt())
+        .isZero();
+    assertThat(
+            member()
+                .request("GET", "/study/progress?midtermId=2", null, 200)
+                .get("exercises")
+                .isEmpty())
+        .isTrue();
+  }
+
+  @Test
+  void midtermsIsolateHistoryAndPartialWeightsWhileLegacyReplaysSurvive() throws Exception {
+    var c = member();
+    var first = attempt("PRACTICE", List.of(submission("r-series", Map.of())));
+    var original = c.request("POST", "/study/attempts", first, 200);
+    // Simulate the pre-contract-8 stored request (no midtermId or paperId).
+    db.sql("UPDATE study_attempts SET request_json=? WHERE id=?")
+        .params(json.writeValueAsString(first), original.get("id").asText())
+        .update();
+    assertThat(c.request("POST", "/study/attempts", first, 200)).isEqualTo(original);
+    var second = attempt("PRACTICE", List.of(submission("m2-a-spring", Map.of("total", "6000"))));
+    second.put("midtermId", "2");
+    second.put("version", catalog.bank("2").version());
+    var result = c.request("POST", "/study/attempts", second, 200);
+    assertThat(result.get("earned").asInt()).isEqualTo(5);
+    assertThat(result.get("possible").asInt()).isEqualTo(25);
+    assertThat(c.request("GET", "/study/progress", null, 200).at("/total/attempts").asInt())
+        .isEqualTo(1);
+    var progress = c.request("GET", "/study/progress?midtermId=2", null, 200);
+    assertThat(progress.at("/exercises/0/bestEarned").asInt()).isEqualTo(5);
+    assertThat(progress.at("/recent/0/id")).isEqualTo(result.get("id"));
+    member().request("GET", "/study/attempts/" + result.get("id").asText(), null, 404);
+    second.put("midtermId", "1");
+    c.request("POST", "/study/attempts", second, 409); // UUID replay with altered scope.
+    second.put("requestId", UUID.randomUUID().toString());
+    second.put("version", catalog.subject().version());
+    c.request("POST", "/study/attempts", second, 404); // Cross-bank exercise.
+    c.request("GET", "/study/progress?midtermId=3", null, 404);
+    c.request("GET", "/study/progress?subjectId=unknown&midtermId=2", null, 404);
+  }
+
+  @Autowired javax.sql.DataSource dataSource;
+
+  @Test
+  void migrationBackfillsExistingRowsToFirstMidtermWithoutEditingResults() throws Exception {
+    try (var connection = dataSource.getConnection();
+        var statement = connection.createStatement()) {
+      statement.execute(
+          "CREATE TEMPORARY TABLE study_attempts (id VARCHAR(36), user_id VARCHAR(36), subject_id VARCHAR(80), created_at DATETIME, result_json LONGTEXT)");
+      try {
+        statement.execute(
+            "INSERT INTO study_attempts VALUES ('old','member','basics-of-engineering',NOW(),'{\"earned\":3}')");
+        var resource =
+            new org.springframework.core.io.ClassPathResource(
+                "db/migration/V13__study_midterms.sql");
+        String sql;
+        try (var stream = resource.getInputStream()) {
+          sql = new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+        for (String command : sql.split(";")) if (!command.isBlank()) statement.execute(command);
+        try (var row =
+            statement.executeQuery(
+                "SELECT midterm_id,result_json FROM study_attempts WHERE id='old'")) {
+          assertThat(row.next()).isTrue();
+          assertThat(row.getString(1)).isEqualTo("1");
+          assertThat(row.getString(2)).isEqualTo("{\"earned\":3}");
+        }
+      } finally {
+        statement.execute("DROP TEMPORARY TABLE study_attempts");
+      }
+    }
+  }
+
+  @Test
   void privateDurableGradingCsrfAndIdempotency() throws Exception {
     new Client().request("GET", "/study/subjects", null, 401);
     var c = member();

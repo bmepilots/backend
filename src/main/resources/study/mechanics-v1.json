@@ -1,0 +1,3627 @@
+{
+  "id": "basics-of-engineering",
+  "title": "Basics of (Mechanical) Engineering",
+  "version": "mechanics-2026-11-v1",
+  "lessons": [
+    {
+      "title": "Mean, spread and error",
+      "formula": "mean = Σx/n; s² = Σ(x-mean)²/(n-1)",
+      "text": "Mean describes the centre; range is maximum minus minimum. Signed measurement error is measured minus reference. Corrected sample variance uses n-1.",
+      "trap": "The square root of an unbiased variance estimate is not generally an unbiased standard-deviation estimate."
+    },
+    {
+      "title": "Histograms",
+      "formula": "density = count / (n × bin width); probability = area",
+      "text": "A count histogram counts observations. Relative frequencies sum to 1. A relative-frequency density histogram integrates to 1, including unequal-width bins.",
+      "trap": "Do not add density heights to obtain probability. A partial-bin probability assumes a within-bin model."
+    },
+    {
+      "title": "Propagation and calibration",
+      "formula": "ΔV/V ≈ 2Δd/d + ΔL/L; a = Σ(x-x̄)(y-ȳ)/Σ(x-x̄)²",
+      "text": "First-order worst-case bounds add absolute derivative contributions. Linear least squares minimises squared vertical residuals; b = ȳ - ax̄.",
+      "trap": "Worst-case bounds, signed errors and statistical standard uncertainties are different quantities."
+    },
+    {
+      "title": "Force and moment balance",
+      "formula": "ΣFx = 0; ΣFy = 0; ΣMO = 0; Mz = rxFy - ryFx",
+      "text": "A planar pin supplies two force components. A frictionless roller supplies one force normal to its surface. Take moments about a support to eliminate its reactions.",
+      "trap": "A distance along the beam is not automatically the perpendicular lever arm for an inclined force."
+    },
+    {
+      "title": "Internal force diagrams",
+      "formula": "N = -ΣFx,left; V = ΣFy,left; dM/dx = V",
+      "text": "Here tension and sagging are positive. With point loads, N and V are constant between loads; M is linear and continuous unless an applied couple creates a jump.",
+      "trap": "Use one-sided shear values at a point load. The course may plot positive moment downward; always declare your convention."
+    },
+    {
+      "title": "Stress superposition",
+      "formula": "σ = N/A ± My/I; rectangle I = bh³/12",
+      "text": "Axial loading produces uniform normal stress. Linear elastic bending adds stress proportional to distance from the neutral axis.",
+      "trap": "Use consistent units: N and mm give N/mm² = MPa. Convert Nm to Nmm before combining."
+    },
+    {
+      "title": "Motion graphs",
+      "formula": "v = dx/dt; a = dv/dt; Δx = ∫v dt",
+      "text": "For constant acceleration, v = v0+at and x = x0+v0t+at²/2. Join phases with continuous position and velocity.",
+      "trap": "Convert km/h to m/s by dividing by 3.6. Braking acceleration is signed; duration remains positive."
+    },
+    {
+      "title": "Dynamics, rolling and power",
+      "formula": "ΣF = ma; ΣM = Iα; v = rω; P = F·v",
+      "text": "Use net external force or torque. Rolling without slip links translation to rotation. Mechanical power depends on the component of force along velocity.",
+      "trap": "Use wheel radius, not diameter. Traction must also overcome resistance."
+    },
+    {
+      "title": "Spring connections and work",
+      "formula": "F = kx; W = kx²/2; kparallel = Σk; 1/kseries = Σ(1/k)",
+      "text": "Parallel springs share extension; series springs share force. Energy is the area under the force–extension characteristic.",
+      "trap": "For an initially unloaded linear spring the work is Fx/2, not Fx. Convert millimetres before using N/m."
+    },
+    {
+      "title": "Oscillations and energy storage",
+      "formula": "ω = √(k/m); T = 2π/ω; vmax = Aω; ΔE = Iδωmean²",
+      "text": "Ideal small oscillations are measured from equilibrium. A flywheel stores kinetic energy; extra required inertia is the positive difference between required and existing inertia.",
+      "trap": "A falling mass loses gravitational energy during spring deformation too. Keep total travel distinct from free-fall travel."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "m2-mean",
+      "title": "A repeatable measurement",
+      "topic": "Measurements",
+      "difficulty": "Foundation",
+      "prompt": "Six travel times are 9.8, 10.1, 9.9, 10.4, 10.3 and 10.1 s. Find their mean and range.",
+      "hint": "Count repeated observations separately.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "mean",
+          "label": "Arithmetic mean",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "10.1",
+          "explanation": "Sum = 60.6 s; divide by 6 to obtain 10.1 s.",
+          "points": 1
+        },
+        {
+          "id": "range",
+          "label": "Range",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "0.6",
+          "explanation": "10.4 - 9.8 = 0.6 s.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Add all six observations, then divide by six.",
+        "Subtract the minimum from the maximum."
+      ],
+      "visual": {
+        "kind": "data",
+        "title": "Measured travel times",
+        "caption": "Each value is one independent observation.",
+        "values": {},
+        "samples": [
+          9.8,
+          10.1,
+          9.9,
+          10.4,
+          10.3,
+          10.1
+        ],
+        "charts": []
+      }
+    },
+    {
+      "id": "m2-variance",
+      "title": "Which denominator?",
+      "topic": "Measurements",
+      "difficulty": "Developing",
+      "prompt": "Measured lengths are 18, 20, 20 and 22 mm. Compute the corrected sample variance and sample standard deviation, both using n - 1.",
+      "hint": "Compute squared deviations from the sample mean first.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "variance",
+          "label": "Sample variance",
+          "kind": "numeric",
+          "unit": "mm2",
+          "options": [],
+          "expected": "2.66666666667",
+          "explanation": "The mean is 20 mm; squared deviations sum to 8 mm2. Divide by 3.",
+          "points": 1
+        },
+        {
+          "id": "sd",
+          "label": "Sample standard deviation",
+          "kind": "numeric",
+          "unit": "mm",
+          "options": [],
+          "expected": "1.63299316186",
+          "explanation": "Take the square root of the sample variance. It is not generally an unbiased estimator of population standard deviation.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Mean = 20 mm.",
+        "s² = (4 + 0 + 0 + 4)/(4 - 1) = 8/3 mm².",
+        "s = 1.632993 mm."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-error",
+      "title": "Signed measurement error",
+      "topic": "Measurements",
+      "difficulty": "Foundation",
+      "prompt": "A reference length is 200 mm; the instrument reads 203 mm. Report signed error and signed relative error as a percentage.",
+      "hint": "Error means measured minus reference.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "error",
+          "label": "Signed error",
+          "kind": "numeric",
+          "unit": "mm",
+          "options": [],
+          "expected": "3",
+          "explanation": "203 - 200 = +3 mm.",
+          "points": 1
+        },
+        {
+          "id": "relative",
+          "label": "Relative error",
+          "kind": "numeric",
+          "unit": "%",
+          "options": [],
+          "expected": "1.5",
+          "explanation": "100 × 3/200 = +1.5%.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "The instrument overreads by 3 mm.",
+        "Relative error uses the reference value in the denominator."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-uncertainty",
+      "title": "A cylinder's uncertainty budget",
+      "topic": "Measurements",
+      "difficulty": "Challenge",
+      "prompt": "A cylinder has diameter 40.0 ± 0.2 mm and length 120 ± 1 mm. Use first-order WORST-CASE error bounds for V = πd²L/4. Find nominal volume in mm3 and the relative volume bound in percent. This is not a statistical root-sum-square uncertainty.",
+      "hint": "For a product, add absolute relative bounds with the powers as multipliers.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "volume",
+          "label": "Nominal volume",
+          "kind": "numeric",
+          "unit": "mm3",
+          "options": [],
+          "expected": "150796.447372",
+          "explanation": "V = π × 40² × 120 / 4.",
+          "points": 1
+        },
+        {
+          "id": "bound",
+          "label": "Worst-case relative bound",
+          "kind": "numeric",
+          "unit": "%",
+          "options": [],
+          "expected": "1.83333333333",
+          "explanation": "ΔV/V ≈ 2Δd/d + ΔL/L = 0.0183333.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Differentiate V with respect to d and L.",
+        "Add absolute contributions for the stated worst-case model.",
+        "The first-order relative bound is 1.83333%."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-regression",
+      "title": "Calibrate a force sensor",
+      "topic": "Measurements",
+      "difficulty": "Challenge",
+      "prompt": "Fit F = a x + b by unweighted least squares to (x in mm, F in N): (0,1), (1,3), (2,4), (3,6). Find slope, intercept and predicted force at x = 4 mm.",
+      "hint": "a = Σ(x-x̄)(F-F̄) / Σ(x-x̄)².",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "slope",
+          "label": "Slope a",
+          "kind": "numeric",
+          "unit": "N/mm",
+          "options": [],
+          "expected": "1.6",
+          "explanation": "x̄ = 1.5, F̄ = 3.5; covariance sum = 8 and squared-x sum = 5.",
+          "points": 1
+        },
+        {
+          "id": "intercept",
+          "label": "Intercept b",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "1.1",
+          "explanation": "b = 3.5 - 1.6 × 1.5 = 1.1 N.",
+          "points": 1
+        },
+        {
+          "id": "prediction",
+          "label": "Predicted force",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "7.5",
+          "explanation": "1.6 × 4 + 1.1 = 7.5 N; this extrapolates beyond the data.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Compute both means.",
+        "Divide the cross-deviation sum by the squared-x sum.",
+        "Find b from the means, then evaluate at x = 4 mm."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-density",
+      "title": "Unequal bins, equal meaning",
+      "topic": "Measurements",
+      "difficulty": "Challenge",
+      "prompt": "Twenty times fall in bins [0,1), [1,3), [3,6] s with counts 4, 8, 8. Find each relative frequency density and the probability of 2 ≤ t ≤ 4 s under the piecewise-uniform histogram model. Enter probability as a fraction.",
+      "hint": "Density = count / (sample size × bin width); integrate overlap widths.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "d1",
+          "label": "Density: 0–1 s",
+          "kind": "numeric",
+          "unit": "1/s",
+          "options": [],
+          "expected": "0.2",
+          "explanation": "4/(20 × 1) = 0.2 per second.",
+          "points": 1
+        },
+        {
+          "id": "d2",
+          "label": "Density: 1–3 s",
+          "kind": "numeric",
+          "unit": "1/s",
+          "options": [],
+          "expected": "0.2",
+          "explanation": "8/(20 × 2) = 0.2 per second.",
+          "points": 1
+        },
+        {
+          "id": "d3",
+          "label": "Density: 3–6 s",
+          "kind": "numeric",
+          "unit": "1/s",
+          "options": [],
+          "expected": "0.133333333333",
+          "explanation": "8/(20 × 3) = 0.133333 per second.",
+          "points": 1
+        },
+        {
+          "id": "probability",
+          "label": "Model probability: 2–4 s",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "0.333333333333",
+          "explanation": "The overlaps are 1 s in each of the last two bins: 0.2 + 0.133333 = 1/3.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Use area, not bar height, for probability.",
+        "The three full-bin areas sum to 1.",
+        "Within-bin uniformity is a model assumption, not information about exact observations."
+      ],
+      "visual": {
+        "kind": "histogram",
+        "title": "Density histogram",
+        "caption": "Bars use your answers. Bin widths are 1, 2 and 3 s.",
+        "values": {},
+        "samples": [],
+        "charts": [
+          {
+            "title": "Relative frequency density",
+            "xLabel": "Time (s)",
+            "yLabel": "Density (1/s)",
+            "kind": "bars",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "d1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 1,
+                "y": null,
+                "field": "d2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 3,
+                "y": null,
+                "field": "d3",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 6,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-components",
+      "title": "Resolve an inclined force",
+      "topic": "Statics and beams",
+      "difficulty": "Foundation",
+      "prompt": "A 200 N force points down and right, 30° below the positive horizontal axis. Take right and up as positive. Find Fx and Fy.",
+      "hint": "The angle is measured from the horizontal; keep the downward sign.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "fx",
+          "label": "Horizontal component",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "173.205080757",
+          "explanation": "Fx = 200 cos 30° = +173.205 N.",
+          "points": 1
+        },
+        {
+          "id": "fy",
+          "label": "Vertical component",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-100",
+          "explanation": "Fy = -200 sin 30° = -100 N.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Draw the horizontal and vertical projections.",
+        "The horizontal component is positive and the vertical component is negative."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-moment",
+      "title": "An offset force",
+      "topic": "Statics and beams",
+      "difficulty": "Developing",
+      "prompt": "A force F = (30, -40) N acts at r = (0.6, 0.2) m from O. Find its moment about O; counterclockwise is positive.",
+      "hint": "Use Mz = rx Fy - ry Fx.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "moment",
+          "label": "Moment about O",
+          "kind": "numeric",
+          "unit": "Nm",
+          "options": [],
+          "expected": "-30",
+          "explanation": "0.6 × (-40) - 0.2 × 30 = -30 Nm; clockwise.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Both terms contribute a clockwise moment.",
+        "Magnitude is 30 Nm, signed moment is -30 Nm."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-central-beam",
+      "title": "A symmetric beam",
+      "topic": "Statics and beams",
+      "difficulty": "Foundation",
+      "prompt": "A weightless 4 m beam has a pin at x = 0 and roller at x = 4 m. A 600 N downward point load acts at x = 2 m. Find upward reactions and maximum sagging moment.",
+      "hint": "Take moments about either support, then balance vertical forces.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "ay",
+          "label": "Reaction Ay",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "300",
+          "explanation": "Symmetry gives half the load to each support.",
+          "points": 1
+        },
+        {
+          "id": "by",
+          "label": "Reaction By",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "300",
+          "explanation": "4By - 600 × 2 = 0.",
+          "points": 1
+        },
+        {
+          "id": "moment",
+          "label": "Maximum sagging moment",
+          "kind": "numeric",
+          "unit": "Nm",
+          "options": [],
+          "expected": "600",
+          "explanation": "M(2) = 300 × 2 = 600 Nm.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "By = 300 N from moment equilibrium.",
+        "Ay = 600 - By = 300 N.",
+        "Shear changes sign at the central load, where moment is maximum."
+      ],
+      "visual": {
+        "kind": "beam",
+        "title": "Symmetric beam",
+        "caption": "Right/up positive; sagging moment positive. Beam weight neglected.",
+        "values": {
+          "span": 4,
+          "p1": 2,
+          "f1": 600,
+          "fx": 0
+        },
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "m2-two-loads",
+      "title": "Two loads, one maximum",
+      "topic": "Statics and beams",
+      "difficulty": "Challenge",
+      "prompt": "A weightless simply supported 6 m beam carries downward loads of 900 N at x = 1 m and 600 N at x = 4 m. Find Ay, By, and maximum sagging moment. The left support is a pin, the right a roller.",
+      "hint": "Find the segment where shear changes sign; check moments at both loads.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "ay",
+          "label": "Reaction Ay",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "950",
+          "explanation": "By = (900 × 1 + 600 × 4)/6 = 550 N; Ay = 950 N.",
+          "points": 1
+        },
+        {
+          "id": "by",
+          "label": "Reaction By",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "550",
+          "explanation": "Moment equilibrium about the left support gives 550 N.",
+          "points": 1
+        },
+        {
+          "id": "moment",
+          "label": "Maximum sagging moment",
+          "kind": "numeric",
+          "unit": "Nm",
+          "options": [],
+          "expected": "1100",
+          "explanation": "Shear is +950, +50, -550 N; maximum occurs at x = 4 m: 950 × 4 - 900 × 3 = 1100 Nm.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Solve support reactions.",
+        "Construct the three constant-shear segments.",
+        "Evaluate M at load positions; the larger value is 1100 Nm."
+      ],
+      "visual": {
+        "kind": "beam",
+        "title": "Two-load beam",
+        "caption": "Dimensions are measured from the left pin A.",
+        "values": {
+          "span": 6,
+          "p1": 1,
+          "f1": 900,
+          "p2": 4,
+          "f2": 600,
+          "fx": 0
+        },
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "m2-axial-stress",
+      "title": "Size a tension rod",
+      "topic": "Statics and beams",
+      "difficulty": "Developing",
+      "prompt": "A circular rod of diameter 10 mm carries 8 kN tension. Find its average axial stress in MPa. Ignore stress concentrations.",
+      "hint": "1 N/mm2 = 1 MPa. Area = πd²/4.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "stress",
+          "label": "Axial stress",
+          "kind": "numeric",
+          "unit": "MPa",
+          "options": [],
+          "expected": "101.859163579",
+          "explanation": "σ = 8000 / (π × 10² / 4) = 101.859 MPa.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Convert 8 kN to 8000 N.",
+        "The cross-sectional area is 78.5398 mm².",
+        "Divide force by area."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-bending-stress",
+      "title": "Combine bending and tension",
+      "topic": "Statics and beams",
+      "difficulty": "Challenge",
+      "prompt": "A rectangular section is 20 mm wide and 40 mm high. It carries 4 kN tension and a 120 Nm bending moment about its centroidal horizontal axis. Find the largest tensile normal stress in MPa using linear elastic superposition.",
+      "hint": "I = b h³/12; add N/A and |M| (h/2)/I at the tensile extreme fibre.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "stress",
+          "label": "Largest tensile stress",
+          "kind": "numeric",
+          "unit": "MPa",
+          "options": [],
+          "expected": "27.5",
+          "explanation": "N/A = 5 MPa; bending = 120000 × 20 / (20 × 40³/12) = 22.5 MPa; total = 27.5 MPa.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Convert the moment to 120000 Nmm.",
+        "I = 106666.667 mm⁴.",
+        "The extreme stresses are 5 ± 22.5 MPa; the larger tensile value is 27.5 MPa."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-acceleration",
+      "title": "A short acceleration run",
+      "topic": "Motion and dynamics",
+      "difficulty": "Foundation",
+      "prompt": "A cart accelerates uniformly from rest to 12 m/s in 8 s. Find acceleration and distance.",
+      "hint": "Distance is the area under the straight velocity-time graph.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "a",
+          "label": "Acceleration",
+          "kind": "numeric",
+          "unit": "m/s2",
+          "options": [],
+          "expected": "1.5",
+          "explanation": "(12 - 0)/8 = 1.5 m/s².",
+          "points": 1
+        },
+        {
+          "id": "s",
+          "label": "Distance",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "48",
+          "explanation": "Average speed = 6 m/s; distance = 6 × 8 = 48 m.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Acceleration is the slope of v(t).",
+        "Distance is the triangular area under v(t)."
+      ],
+      "visual": {
+        "kind": "motion",
+        "title": "Velocity profile",
+        "caption": "Velocity is given; calculate the slope and area.",
+        "values": {},
+        "samples": [],
+        "charts": [
+          {
+            "title": "Velocity",
+            "xLabel": "Time (s)",
+            "yLabel": "Speed (m/s)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 8,
+                "y": 12,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-rolling",
+      "title": "Rolling without slipping",
+      "topic": "Motion and dynamics",
+      "difficulty": "Developing",
+      "prompt": "A vehicle changes speed uniformly from 36 to 72 km/h over 150 m. Its wheel diameter is 0.6 m, rolling without slip. Find elapsed time, linear acceleration and wheel angular acceleration.",
+      "hint": "Convert speeds to m/s. Use radius, not diameter, in a = αr.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "time",
+          "label": "Elapsed time",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "10",
+          "explanation": "t = 2s/(v0+v1) = 300/30 = 10 s.",
+          "points": 1
+        },
+        {
+          "id": "a",
+          "label": "Linear acceleration",
+          "kind": "numeric",
+          "unit": "m/s2",
+          "options": [],
+          "expected": "1",
+          "explanation": "(20-10)/10 = 1 m/s².",
+          "points": 1
+        },
+        {
+          "id": "alpha",
+          "label": "Angular acceleration",
+          "kind": "numeric",
+          "unit": "rad/s2",
+          "options": [],
+          "expected": "3.33333333333",
+          "explanation": "α = a/(D/2) = 1/0.3 = 3.33333 rad/s².",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "36 km/h = 10 m/s and 72 km/h = 20 m/s.",
+        "Use mean velocity for time.",
+        "Divide linear acceleration by wheel radius."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-braking",
+      "title": "Stop before the marker",
+      "topic": "Motion and dynamics",
+      "difficulty": "Developing",
+      "prompt": "A trolley moves at 15 m/s and brakes uniformly to rest in 75 m. Find signed acceleration and stopping time. Forward is positive.",
+      "hint": "Use v² - v0² = 2aΔx before calculating time.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "a",
+          "label": "Braking acceleration",
+          "kind": "numeric",
+          "unit": "m/s2",
+          "options": [],
+          "expected": "-1.5",
+          "explanation": "a = (0²-15²)/(2 × 75) = -1.5 m/s².",
+          "points": 1
+        },
+        {
+          "id": "time",
+          "label": "Stopping time",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "10",
+          "explanation": "t = (0-15)/(-1.5) = 10 s.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "The acceleration must be negative.",
+        "The triangular velocity-time area is 75 m."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-coasting",
+      "title": "Infer rolling resistance",
+      "topic": "Motion and dynamics",
+      "difficulty": "Challenge",
+      "prompt": "A 1400 kg vehicle coasts on level ground from 90 to 81 km/h in 10 s. Model resistance as a constant force and ignore rotating inertia. Find signed resistance force and distance needed to coast from 90 to 54 km/h.",
+      "hint": "Infer acceleration from the first interval, then apply it to the second.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "force",
+          "label": "Signed resistance force",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-350",
+          "explanation": "Acceleration = (22.5-25)/10 = -0.25 m/s²; F = 1400a = -350 N.",
+          "points": 1
+        },
+        {
+          "id": "distance",
+          "label": "Distance from 90 to 54 km/h",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "800",
+          "explanation": "s = (15²-25²)/(2 × -0.25) = 800 m.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Convert all speeds to m/s.",
+        "Use Newton's second law to infer the force.",
+        "Reuse the constant acceleration for the requested speed change."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-traction",
+      "title": "Power while accelerating",
+      "topic": "Motion and dynamics",
+      "difficulty": "Challenge",
+      "prompt": "A 1000 kg vehicle accelerates at 1.2 m/s2 while moving at 20 m/s on level ground. Opposing resistance is 300 N. Ignore wheel inertia. Find traction force and instantaneous mechanical power.",
+      "hint": "The traction force must overcome resistance as well as accelerate the mass.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "force",
+          "label": "Traction force",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "1500",
+          "explanation": "Ftraction - 300 = 1000 × 1.2, hence Ftraction = 1500 N.",
+          "points": 1
+        },
+        {
+          "id": "power",
+          "label": "Traction power",
+          "kind": "numeric",
+          "unit": "W",
+          "options": [],
+          "expected": "30000",
+          "explanation": "P = Ftraction v = 1500 × 20 = 30000 W.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Write the signed force balance.",
+        "Multiply traction force by the instantaneous speed."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-rotation",
+      "title": "Accelerate a rotor",
+      "topic": "Motion and dynamics",
+      "difficulty": "Developing",
+      "prompt": "A rotor has inertia 0.8 kg m2. A 12 Nm driving torque opposes a 2 Nm friction torque. Starting at 5 rad/s, find angular acceleration and angular speed after 4 s.",
+      "hint": "Use net torque in M = Iα.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "alpha",
+          "label": "Angular acceleration",
+          "kind": "numeric",
+          "unit": "rad/s2",
+          "options": [],
+          "expected": "12.5",
+          "explanation": "α = (12-2)/0.8 = 12.5 rad/s².",
+          "points": 1
+        },
+        {
+          "id": "omega",
+          "label": "Final angular speed",
+          "kind": "numeric",
+          "unit": "rad/s",
+          "options": [],
+          "expected": "55",
+          "explanation": "ω = 5 + 12.5 × 4 = 55 rad/s.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "The net torque is 10 Nm.",
+        "Constant net torque gives constant angular acceleration."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-stiffness",
+      "title": "Read a spring characteristic",
+      "topic": "Springs and energy",
+      "difficulty": "Foundation",
+      "prompt": "An initially unloaded linear spring extends 30 mm under 45 N. Find stiffness in N/m and elastic energy stored.",
+      "hint": "Convert 30 mm to 0.030 m. Work is the triangular area under F(x).",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "k",
+          "label": "Stiffness",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "1500",
+          "explanation": "k = 45/0.030 = 1500 N/m.",
+          "points": 1
+        },
+        {
+          "id": "work",
+          "label": "Stored energy",
+          "kind": "numeric",
+          "unit": "J",
+          "options": [],
+          "expected": "0.675",
+          "explanation": "W = 0.5 × 45 × 0.030 = 0.675 J.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Hooke's law gives stiffness.",
+        "Integrate the linearly increasing force from zero extension."
+      ],
+      "visual": {
+        "kind": "spring-single",
+        "title": "Linear spring",
+        "caption": "Force and extension are measured from the unloaded state.",
+        "values": {
+          "force": 45,
+          "extension": 0.03
+        },
+        "samples": [],
+        "charts": [
+          {
+            "title": "Force–extension characteristic",
+            "xLabel": "Extension (m)",
+            "yLabel": "Force (N)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0.03,
+                "y": 45,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-series",
+      "title": "Series springs",
+      "topic": "Springs and energy",
+      "difficulty": "Developing",
+      "prompt": "Springs of 2000 and 3000 N/m are connected in series and pulled by 60 N. Find equivalent stiffness and total extension in metres.",
+      "hint": "Series springs carry equal force and their extensions add.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "k",
+          "label": "Equivalent stiffness",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "1200",
+          "explanation": "1/k = 1/2000 + 1/3000; k = 1200 N/m.",
+          "points": 1
+        },
+        {
+          "id": "x",
+          "label": "Total extension",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "0.05",
+          "explanation": "60/2000 + 60/3000 = 0.05 m.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Find each extension under the same 60 N.",
+        "Add extensions, or divide force by equivalent stiffness."
+      ],
+      "visual": {
+        "kind": "spring-series",
+        "title": "Series connection",
+        "caption": "Both springs carry the same force.",
+        "values": {
+          "k1": 2000,
+          "k2": 3000,
+          "force": 60
+        },
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "m2-parallel",
+      "title": "Parallel load sharing",
+      "topic": "Springs and energy",
+      "difficulty": "Developing",
+      "prompt": "Springs of 1000 and 2500 N/m act in parallel under 70 N total force. Find common extension and the force in the 2500 N/m spring.",
+      "hint": "Parallel springs have equal extension; their forces add.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "x",
+          "label": "Common extension",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "0.02",
+          "explanation": "x = 70/(1000+2500) = 0.02 m.",
+          "points": 1
+        },
+        {
+          "id": "f2",
+          "label": "Force in spring 2",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "50",
+          "explanation": "F2 = 2500 × 0.02 = 50 N.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "The equivalent stiffness is 3500 N/m.",
+        "Multiply the common extension by each stiffness to find force sharing."
+      ],
+      "visual": {
+        "kind": "spring-parallel",
+        "title": "Parallel connection",
+        "caption": "Both springs connect the same two rigid plates.",
+        "values": {
+          "k1": 1000,
+          "k2": 2500,
+          "force": 70
+        },
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "m2-drop",
+      "title": "A falling test mass",
+      "topic": "Springs and energy",
+      "difficulty": "Challenge",
+      "prompt": "A 20 kg test mass is released from rest 0.10 m above an unloaded vertical spring (k = 1000 N/m). It then compresses the spring by x. Neglect losses; use g = 9.81 m/s2. Find maximum compression. Model the mass as a point and the spring as massless.",
+      "hint": "Gravity does work during both the free fall and compression: mg(h+x) = kx²/2.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "x",
+          "label": "Maximum compression",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "0.475008966857",
+          "explanation": "Solve 500x² - 196.2x - 19.62 = 0 and retain the positive root, use the positive root.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Initial and final speeds are zero.",
+        "Total vertical travel is 0.10 + x, not just 0.10 m.",
+        "The physical root is x = 0.47500897 m."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-oscillator",
+      "title": "A mass–spring oscillator",
+      "topic": "Springs and energy",
+      "difficulty": "Challenge",
+      "prompt": "An ideal 2 kg mass on a 800 N/m spring oscillates about equilibrium with amplitude 0.03 m. Find natural angular frequency, period and maximum speed.",
+      "hint": "ω = √(k/m), T = 2π/ω and vmax = ωA.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "omega",
+          "label": "Angular frequency",
+          "kind": "numeric",
+          "unit": "rad/s",
+          "options": [],
+          "expected": "20",
+          "explanation": "√(800/2) = 20 rad/s.",
+          "points": 1
+        },
+        {
+          "id": "period",
+          "label": "Period",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "0.314159265359",
+          "explanation": "T = 2π/20 = 0.314159 s.",
+          "points": 1
+        },
+        {
+          "id": "speed",
+          "label": "Maximum speed",
+          "kind": "numeric",
+          "unit": "m/s",
+          "options": [],
+          "expected": "0.6",
+          "explanation": "vmax = 20 × 0.03 = 0.6 m/s at equilibrium.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Measure displacement relative to equilibrium.",
+        "The natural frequency depends on stiffness and mass, not amplitude in this ideal model.",
+        "Peak speed occurs where elastic potential relative to equilibrium is smallest."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-flywheel",
+      "title": "Smooth a machine cycle",
+      "topic": "Springs and energy",
+      "difficulty": "Challenge",
+      "prompt": "A machine's peak-to-peak energy fluctuation is 120 J. Mean angular speed is 100 rad/s and allowable speed-fluctuation coefficient δ = (ωmax-ωmin)/ωmean is 0.02. Existing inertia is 0.3 kg m2. Find additional flywheel inertia using ΔE = I δωmean².",
+      "hint": "First find total required inertia, then subtract existing inertia. Never add negative inertia.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "inertia",
+          "label": "Additional inertia",
+          "kind": "numeric",
+          "unit": "kgm2",
+          "options": [],
+          "expected": "0.3",
+          "explanation": "Irequired = 120/(0.02 × 100²) = 0.6 kg m²; Iextra = 0.6 - 0.3 = 0.3 kg m².",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Use peak-to-peak energy, not half its value.",
+        "The specified relation uses the arithmetic mean of extreme angular speeds.",
+        "Subtract the existing inertia from the total requirement."
+      ],
+      "visual": null
+    },
+    {
+      "id": "m2-a-measure",
+      "title": "Paper A · Measurements and histograms",
+      "topic": "Measurements",
+      "difficulty": "Developing",
+      "prompt": "The table shows 15 measured speeds in km/h. Use three bins: [18, 19), [19, 20), [20, 21]. The final upper endpoint is included. Complete the statistics and both histograms. Each full task is worth 25 practice points.",
+      "hint": "Count boundary values carefully. Frequency density is count divided by sample size and bin width.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "kind",
+          "label": "Is speed an extensive quantity?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "expected": "No",
+          "explanation": "Speed does not add when two systems are combined; it is not extensive.",
+          "points": 2
+        },
+        {
+          "id": "total",
+          "label": "Sum of frequency counts",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "15",
+          "explanation": "Every observation belongs to exactly one bin.",
+          "points": 1
+        },
+        {
+          "id": "mean",
+          "label": "Mean speed",
+          "kind": "numeric",
+          "unit": "km/h",
+          "options": [],
+          "expected": "19.2533333333",
+          "explanation": "Add all observations and divide by the number of measurements.",
+          "points": 2
+        },
+        {
+          "id": "range",
+          "label": "Measurement range",
+          "kind": "numeric",
+          "unit": "km/h",
+          "options": [],
+          "expected": "3",
+          "explanation": "Range = largest observation - smallest observation.",
+          "points": 2
+        },
+        {
+          "id": "n1",
+          "label": "Bin 1: frequency count",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "6",
+          "explanation": "There are 6 values in this bin. Internal boundaries belong to the bin on their right.",
+          "points": 3
+        },
+        {
+          "id": "d1",
+          "label": "Bin 1: relative frequency density",
+          "kind": "numeric",
+          "unit": "h/km",
+          "options": [],
+          "expected": "0.4",
+          "explanation": "Density = 6/(15 × 1) = 0.4 h/km.",
+          "points": 3
+        },
+        {
+          "id": "n2",
+          "label": "Bin 2: frequency count",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "6",
+          "explanation": "There are 6 values in this bin. Internal boundaries belong to the bin on their right.",
+          "points": 3
+        },
+        {
+          "id": "d2",
+          "label": "Bin 2: relative frequency density",
+          "kind": "numeric",
+          "unit": "h/km",
+          "options": [],
+          "expected": "0.4",
+          "explanation": "Density = 6/(15 × 1) = 0.4 h/km.",
+          "points": 3
+        },
+        {
+          "id": "n3",
+          "label": "Bin 3: frequency count",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "3",
+          "explanation": "There are 3 values in this bin. Internal boundaries belong to the bin on their right.",
+          "points": 3
+        },
+        {
+          "id": "d3",
+          "label": "Bin 3: relative frequency density",
+          "kind": "numeric",
+          "unit": "h/km",
+          "options": [],
+          "expected": "0.2",
+          "explanation": "Density = 3/(15 × 1) = 0.2 h/km.",
+          "points": 3
+        }
+      ],
+      "steps": [
+        "Mean = 19.253333 km/h; range = 3 km/h.",
+        "Bin counts = [6, 6, 3]; their sum is 15.",
+        "A frequency histogram's bar heights sum to n. A density histogram has total AREA 1; its heights need not sum to 1."
+      ],
+      "visual": {
+        "kind": "histogram",
+        "title": "Speed measurements",
+        "caption": "Charts update from your entries. Heights are not evaluated until you submit.",
+        "values": {},
+        "samples": [
+          18,
+          18.2,
+          18.4,
+          18.5,
+          18.7,
+          18.9,
+          19,
+          19.1,
+          19.3,
+          19.5,
+          19.7,
+          19.8,
+          20.1,
+          20.6,
+          21
+        ],
+        "charts": [
+          {
+            "title": "Frequency histogram",
+            "xLabel": "Speed (km/h)",
+            "yLabel": "Count",
+            "kind": "bars",
+            "points": [
+              {
+                "x": 18,
+                "y": null,
+                "field": "n1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 19,
+                "y": null,
+                "field": "n2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 20,
+                "y": null,
+                "field": "n3",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 21,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Relative frequency density",
+            "xLabel": "Speed (km/h)",
+            "yLabel": "Density (h/km)",
+            "kind": "bars",
+            "points": [
+              {
+                "x": 18,
+                "y": null,
+                "field": "d1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 19,
+                "y": null,
+                "field": "d2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 20,
+                "y": null,
+                "field": "d3",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 21,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-a-beam",
+      "title": "Paper A · Reactions and internal forces",
+      "topic": "Statics and beams",
+      "difficulty": "Developing",
+      "prompt": "A weightless beam has pin A at x = 0 and roller B at x = 4 m. A 100 N force acts at x = 1 m, directed down-right at 36.86989765° below horizontal. Right/up are positive, normal force is positive in tension, V is the sum of upward forces to the left of a cut, and sagging M is positive. Use one-sided shear values. Beam self-weight is neglected.",
+      "hint": "Take moments about A to find By. Then use force equilibrium and section cuts.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "roller",
+          "label": "A frictionless roller on a horizontal surface exerts…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Horizontal and vertical reactions",
+            "A reaction moment only",
+            "A vertical reaction only"
+          ],
+          "expected": "A vertical reaction only",
+          "explanation": "The roller reaction is normal to its horizontal supporting surface.",
+          "points": 2
+        },
+        {
+          "id": "fx",
+          "label": "Applied horizontal component Fx",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "80",
+          "explanation": "Resolve the given force horizontally; right is positive.",
+          "points": 2
+        },
+        {
+          "id": "fy",
+          "label": "Applied vertical component Fy",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-60",
+          "explanation": "The vertical component points downward.",
+          "points": 2
+        },
+        {
+          "id": "ax",
+          "label": "Support Ax",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-80",
+          "explanation": "ΣFx = 0 gives Ax = -Fx.",
+          "points": 2
+        },
+        {
+          "id": "ay",
+          "label": "Support Ay",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "45",
+          "explanation": "Ay = downward load - By.",
+          "points": 3
+        },
+        {
+          "id": "by",
+          "label": "Support By",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "15",
+          "explanation": "ΣMA = 0: By × 4 = 60 × 1.",
+          "points": 3
+        },
+        {
+          "id": "n1",
+          "label": "Normal force before the load (tension positive)",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "80",
+          "explanation": "N = -Ax on a cut to the left of the applied force.",
+          "points": 2
+        },
+        {
+          "id": "v1",
+          "label": "Shear before the load",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "45",
+          "explanation": "V = Ay to the left of the load.",
+          "points": 2
+        },
+        {
+          "id": "v2",
+          "label": "Shear after the load",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-15",
+          "explanation": "V = Ay - downward load = -By.",
+          "points": 2
+        },
+        {
+          "id": "m1",
+          "label": "Bending moment at the load",
+          "kind": "numeric",
+          "unit": "Nm",
+          "options": [],
+          "expected": "45",
+          "explanation": "M = Ay × load position; sagging positive.",
+          "points": 5
+        }
+      ],
+      "steps": [
+        "By = 15 N; Ay = 45 N; Ax = -80 N.",
+        "Normal and shear forces are constant between point loads; a point load creates a jump.",
+        "Moment is continuous, linear between loads, and zero at both simple supports. Its slope is V."
+      ],
+      "visual": {
+        "kind": "beam",
+        "title": "Simply supported beam",
+        "caption": "The horizontal arrow is the applied rightward component; vertical arrows show downward components. Diagram ordinates use your entries.",
+        "values": {
+          "span": 4,
+          "p1": 1,
+          "force": 100.0,
+          "angle": 36.86989764584402
+        },
+        "samples": [],
+        "charts": [
+          {
+            "title": "Normal force N",
+            "xLabel": "Position (m)",
+            "yLabel": "Force (N)",
+            "kind": "step",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "n1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 1,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 4,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Shear force V",
+            "xLabel": "Position (m)",
+            "yLabel": "Force (N)",
+            "kind": "step",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "v1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 1,
+                "y": null,
+                "field": "v2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 4,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Bending moment M",
+            "xLabel": "Position (m)",
+            "yLabel": "Moment (Nm)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 1,
+                "y": null,
+                "field": "m1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 4,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-a-motion",
+      "title": "Paper A · Accelerate, cruise, brake",
+      "topic": "Motion and dynamics",
+      "difficulty": "Developing",
+      "prompt": "A tram starts at x = 0 from rest and accelerates uniformly to 54 km/h in 12 s. A 18 km/h limit begins at x = 420 m. The tram cruises, then starts constant braking 90 m before that boundary and reaches the lower speed exactly there. Build x(t), v(t), a(t) from the requested values. Ignore transition time between phases.",
+      "hint": "Separate the three phases. Find acceleration distance before calculating cruising time.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "newton",
+          "label": "For a constant mass, Newton's second law is…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Net force = acceleration / mass",
+            "Net force = mass × speed",
+            "Net force = mass × acceleration"
+          ],
+          "expected": "Net force = mass × acceleration",
+          "explanation": "Use the vector sum of external forces, not just one force.",
+          "points": 3
+        },
+        {
+          "id": "area",
+          "label": "The signed area under v(t) equals…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Acceleration",
+            "Displacement",
+            "Force"
+          ],
+          "expected": "Displacement",
+          "explanation": "Displacement is the time integral of velocity. Here velocity stays positive, so it also equals distance.",
+          "points": 2
+        },
+        {
+          "id": "a1",
+          "label": "Initial acceleration",
+          "kind": "numeric",
+          "unit": "m/s2",
+          "options": [],
+          "expected": "1.25",
+          "explanation": "a1 = (v1 - 0)/t1 after converting km/h to m/s.",
+          "points": 3
+        },
+        {
+          "id": "s1",
+          "label": "Position after acceleration",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "90",
+          "explanation": "x1 = 0.5 × v1 × t1.",
+          "points": 3
+        },
+        {
+          "id": "t2",
+          "label": "Time when braking starts (from departure)",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "28",
+          "explanation": "t2 = t1 + (boundary - braking distance - x1)/v1.",
+          "points": 3
+        },
+        {
+          "id": "ab",
+          "label": "Braking acceleration",
+          "kind": "numeric",
+          "unit": "m/s2",
+          "options": [],
+          "expected": "-1.11111111111",
+          "explanation": "ab = (v2²-v1²)/(2 × braking distance), which is negative.",
+          "points": 3
+        },
+        {
+          "id": "tb",
+          "label": "Duration of braking",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "9",
+          "explanation": "tb = 2 × braking distance / (v1+v2).",
+          "points": 3
+        },
+        {
+          "id": "total",
+          "label": "Total time to the boundary",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "37",
+          "explanation": "Total time = t2 + tb.",
+          "points": 3
+        },
+        {
+          "id": "cruise",
+          "label": "Cruising distance",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "240",
+          "explanation": "Cruising distance = boundary position - braking distance - acceleration distance.",
+          "points": 2
+        }
+      ],
+      "steps": [
+        "Convert speeds: 15 and 5 m/s; x1 = 90 m.",
+        "Cruise for 16 s over 240 m; braking starts at t = 28 s.",
+        "Braking takes 9 s with a = -1.1111111 m/s²; total = 37 s.",
+        "x(t) is quadratic, then linear, then quadratic. v(t) is continuous and piecewise linear; a(t) jumps between three constants."
+      ],
+      "visual": {
+        "kind": "motion",
+        "title": "Three phases of motion",
+        "caption": "Enter values to build the graphs. Position curves use the given endpoint velocities; phase times must increase.",
+        "values": {},
+        "samples": [],
+        "charts": [
+          {
+            "title": "Position x(t)",
+            "xLabel": "Time (s)",
+            "yLabel": "Position (m)",
+            "kind": "curve",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": 0
+              },
+              {
+                "x": 12,
+                "y": null,
+                "field": "s1",
+                "xField": null,
+                "slope": 15.0
+              },
+              {
+                "x": 0,
+                "y": 330,
+                "field": null,
+                "xField": "t2",
+                "slope": 15.0
+              },
+              {
+                "x": 0,
+                "y": 420,
+                "field": null,
+                "xField": "total",
+                "slope": 5.0
+              }
+            ]
+          },
+          {
+            "title": "Velocity v(t)",
+            "xLabel": "Time (s)",
+            "yLabel": "Speed (m/s)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 12,
+                "y": 15.0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": 15.0,
+                "field": null,
+                "xField": "t2",
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": 5.0,
+                "field": null,
+                "xField": "total",
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Acceleration a(t)",
+            "xLabel": "Time (s)",
+            "yLabel": "Acceleration (m/s2)",
+            "kind": "step",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "a1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 12,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": null,
+                "field": "ab",
+                "xField": "t2",
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": null,
+                "field": "ab",
+                "xField": "total",
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-a-spring",
+      "title": "Paper A · Spring network and work",
+      "topic": "Springs and energy",
+      "difficulty": "Developing",
+      "prompt": "Two springs are connected in parallel. All springs are linear, massless and initially unloaded. k1 = 2k2. A total force of 72 N produces total extension 12 mm. Find the stiffnesses, force sharing and total work. The force increases quasistatically from zero.",
+      "hint": "Find total stiffness from F/x first, then work backwards through the connections.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "unit",
+          "label": "The SI unit of spring stiffness is…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "N/s",
+            "Nm",
+            "N/m"
+          ],
+          "expected": "N/m",
+          "explanation": "Stiffness is force per unit extension.",
+          "points": 2
+        },
+        {
+          "id": "law",
+          "label": "Which equivalent-stiffness rule applies?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Reciprocals of stiffness add",
+            "Add k1 and k2, then combine that result in series with k3",
+            "Stiffnesses add"
+          ],
+          "expected": "Stiffnesses add",
+          "explanation": "Parallel branches share extension; series branches share force.",
+          "points": 3
+        },
+        {
+          "id": "total",
+          "label": "Equivalent stiffness",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "6000",
+          "explanation": "keq = 72/0.012 = 6000 N/m.",
+          "points": 5
+        },
+        {
+          "id": "k1",
+          "label": "Stiffness k1",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "4000",
+          "explanation": "Use the connection rule and k1 = 2k2 to obtain k1 = 4000 N/m.",
+          "points": 4
+        },
+        {
+          "id": "k2",
+          "label": "Stiffness k2",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "2000",
+          "explanation": "k2 = 2000 N/m from the stiffness ratio and equivalent stiffness.",
+          "points": 4
+        },
+        {
+          "id": "work",
+          "label": "Total elastic energy",
+          "kind": "numeric",
+          "unit": "J",
+          "options": [],
+          "expected": "0.432",
+          "explanation": "For the entire linear assembly, W = 0.5 F x; use total extension.",
+          "points": 4
+        },
+        {
+          "id": "f1",
+          "label": "Force in spring 1",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "48",
+          "explanation": "In series the force is common; in a parallel pair, divide force in proportion to stiffness.",
+          "points": 3
+        }
+      ],
+      "steps": [
+        "keq = 6000 N/m.",
+        "The inferred stiffnesses are k1 = 4000 and k2 = 2000 N/m.",
+        "F1 = 48 N; total elastic energy = 0.432 J.",
+        "The total F–x characteristic is a straight line through the origin; its triangular area is stored energy."
+      ],
+      "visual": {
+        "kind": "spring-parallel",
+        "title": "Spring assembly",
+        "caption": "Labels show unknown stiffnesses where they must be calculated. The plotted characteristic is for the entire assembly.",
+        "values": {
+          "force": 72,
+          "extension": 0.012
+        },
+        "samples": [],
+        "charts": [
+          {
+            "title": "Total force–extension characteristic",
+            "xLabel": "Extension (m)",
+            "yLabel": "Force (N)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0.012,
+                "y": 72,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-b-measure",
+      "title": "Paper B · Measurements and histograms",
+      "topic": "Measurements",
+      "difficulty": "Developing",
+      "prompt": "The table shows 15 measured speeds in km/h. Use three bins: [24, 24.5), [24.5, 25), [25, 25.5]. The final upper endpoint is included. Complete the statistics and both histograms. Each full task is worth 25 practice points.",
+      "hint": "Count boundary values carefully. Frequency density is count divided by sample size and bin width.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "kind",
+          "label": "Is speed an extensive quantity?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "expected": "No",
+          "explanation": "Speed does not add when two systems are combined; it is not extensive.",
+          "points": 2
+        },
+        {
+          "id": "total",
+          "label": "Sum of frequency counts",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "15",
+          "explanation": "Every observation belongs to exactly one bin.",
+          "points": 1
+        },
+        {
+          "id": "mean",
+          "label": "Mean speed",
+          "kind": "numeric",
+          "unit": "km/h",
+          "options": [],
+          "expected": "24.9733333333",
+          "explanation": "Add all observations and divide by the number of measurements.",
+          "points": 2
+        },
+        {
+          "id": "range",
+          "label": "Measurement range",
+          "kind": "numeric",
+          "unit": "km/h",
+          "options": [],
+          "expected": "1.5",
+          "explanation": "Range = largest observation - smallest observation.",
+          "points": 2
+        },
+        {
+          "id": "n1",
+          "label": "Bin 1: frequency count",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "2",
+          "explanation": "There are 2 values in this bin. Internal boundaries belong to the bin on their right.",
+          "points": 3
+        },
+        {
+          "id": "d1",
+          "label": "Bin 1: relative frequency density",
+          "kind": "numeric",
+          "unit": "h/km",
+          "options": [],
+          "expected": "0.266666666667",
+          "explanation": "Density = 2/(15 × 0.5) = 0.2666667 h/km.",
+          "points": 3
+        },
+        {
+          "id": "n2",
+          "label": "Bin 2: frequency count",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "4",
+          "explanation": "There are 4 values in this bin. Internal boundaries belong to the bin on their right.",
+          "points": 3
+        },
+        {
+          "id": "d2",
+          "label": "Bin 2: relative frequency density",
+          "kind": "numeric",
+          "unit": "h/km",
+          "options": [],
+          "expected": "0.533333333333",
+          "explanation": "Density = 4/(15 × 0.5) = 0.5333333 h/km.",
+          "points": 3
+        },
+        {
+          "id": "n3",
+          "label": "Bin 3: frequency count",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "9",
+          "explanation": "There are 9 values in this bin. Internal boundaries belong to the bin on their right.",
+          "points": 3
+        },
+        {
+          "id": "d3",
+          "label": "Bin 3: relative frequency density",
+          "kind": "numeric",
+          "unit": "h/km",
+          "options": [],
+          "expected": "1.2",
+          "explanation": "Density = 9/(15 × 0.5) = 1.2 h/km.",
+          "points": 3
+        }
+      ],
+      "steps": [
+        "Mean = 24.973333 km/h; range = 1.5 km/h.",
+        "Bin counts = [2, 4, 9]; their sum is 15.",
+        "A frequency histogram's bar heights sum to n. A density histogram has total AREA 1; its heights need not sum to 1."
+      ],
+      "visual": {
+        "kind": "histogram",
+        "title": "Speed measurements",
+        "caption": "Charts update from your entries. Heights are not evaluated until you submit.",
+        "values": {},
+        "samples": [
+          24,
+          24.25,
+          24.5,
+          24.5,
+          24.75,
+          24.9,
+          25,
+          25.1,
+          25.2,
+          25.25,
+          25.3,
+          25.4,
+          25.45,
+          25.5,
+          25.5
+        ],
+        "charts": [
+          {
+            "title": "Frequency histogram",
+            "xLabel": "Speed (km/h)",
+            "yLabel": "Count",
+            "kind": "bars",
+            "points": [
+              {
+                "x": 24.0,
+                "y": null,
+                "field": "n1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 24.5,
+                "y": null,
+                "field": "n2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 25.0,
+                "y": null,
+                "field": "n3",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 25.5,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Relative frequency density",
+            "xLabel": "Speed (km/h)",
+            "yLabel": "Density (h/km)",
+            "kind": "bars",
+            "points": [
+              {
+                "x": 24.0,
+                "y": null,
+                "field": "d1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 24.5,
+                "y": null,
+                "field": "d2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 25.0,
+                "y": null,
+                "field": "d3",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 25.5,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-b-beam",
+      "title": "Paper B · Reactions and internal forces",
+      "topic": "Statics and beams",
+      "difficulty": "Developing",
+      "prompt": "A weightless beam has pin A at x = 0 and roller B at x = 5 m. A 130 N force acts at x = 2 m, directed down-right at 67.38013505° below horizontal. Right/up are positive, normal force is positive in tension, V is the sum of upward forces to the left of a cut, and sagging M is positive. Use one-sided shear values. Beam self-weight is neglected.",
+      "hint": "Take moments about A to find By. Then use force equilibrium and section cuts.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "roller",
+          "label": "A frictionless roller on a horizontal surface exerts…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Horizontal and vertical reactions",
+            "A reaction moment only",
+            "A vertical reaction only"
+          ],
+          "expected": "A vertical reaction only",
+          "explanation": "The roller reaction is normal to its horizontal supporting surface.",
+          "points": 2
+        },
+        {
+          "id": "fx",
+          "label": "Applied horizontal component Fx",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "50",
+          "explanation": "Resolve the given force horizontally; right is positive.",
+          "points": 2
+        },
+        {
+          "id": "fy",
+          "label": "Applied vertical component Fy",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-120",
+          "explanation": "The vertical component points downward.",
+          "points": 2
+        },
+        {
+          "id": "ax",
+          "label": "Support Ax",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-50",
+          "explanation": "ΣFx = 0 gives Ax = -Fx.",
+          "points": 2
+        },
+        {
+          "id": "ay",
+          "label": "Support Ay",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "72",
+          "explanation": "Ay = downward load - By.",
+          "points": 3
+        },
+        {
+          "id": "by",
+          "label": "Support By",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "48",
+          "explanation": "ΣMA = 0: By × 5 = 120 × 2.",
+          "points": 3
+        },
+        {
+          "id": "n1",
+          "label": "Normal force before the load (tension positive)",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "50",
+          "explanation": "N = -Ax on a cut to the left of the applied force.",
+          "points": 2
+        },
+        {
+          "id": "v1",
+          "label": "Shear before the load",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "72",
+          "explanation": "V = Ay to the left of the load.",
+          "points": 2
+        },
+        {
+          "id": "v2",
+          "label": "Shear after the load",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-48",
+          "explanation": "V = Ay - downward load = -By.",
+          "points": 2
+        },
+        {
+          "id": "m1",
+          "label": "Bending moment at the load",
+          "kind": "numeric",
+          "unit": "Nm",
+          "options": [],
+          "expected": "144",
+          "explanation": "M = Ay × load position; sagging positive.",
+          "points": 5
+        }
+      ],
+      "steps": [
+        "By = 48 N; Ay = 72 N; Ax = -50 N.",
+        "Normal and shear forces are constant between point loads; a point load creates a jump.",
+        "Moment is continuous, linear between loads, and zero at both simple supports. Its slope is V."
+      ],
+      "visual": {
+        "kind": "beam",
+        "title": "Simply supported beam",
+        "caption": "The horizontal arrow is the applied rightward component; vertical arrows show downward components. Diagram ordinates use your entries.",
+        "values": {
+          "span": 5,
+          "p1": 2,
+          "force": 130.0,
+          "angle": 67.38013505195957
+        },
+        "samples": [],
+        "charts": [
+          {
+            "title": "Normal force N",
+            "xLabel": "Position (m)",
+            "yLabel": "Force (N)",
+            "kind": "step",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "n1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 2,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 5,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Shear force V",
+            "xLabel": "Position (m)",
+            "yLabel": "Force (N)",
+            "kind": "step",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "v1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 2,
+                "y": null,
+                "field": "v2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 5,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Bending moment M",
+            "xLabel": "Position (m)",
+            "yLabel": "Moment (Nm)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 2,
+                "y": null,
+                "field": "m1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 5,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-b-motion",
+      "title": "Paper B · Accelerate, cruise, brake",
+      "topic": "Motion and dynamics",
+      "difficulty": "Developing",
+      "prompt": "A tram starts at x = 0 from rest and accelerates uniformly to 72 km/h in 16 s. A 36 km/h limit begins at x = 700 m. The tram cruises, then starts constant braking 150 m before that boundary and reaches the lower speed exactly there. Build x(t), v(t), a(t) from the requested values. Ignore transition time between phases.",
+      "hint": "Separate the three phases. Find acceleration distance before calculating cruising time.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "newton",
+          "label": "For a constant mass, Newton's second law is…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Net force = acceleration / mass",
+            "Net force = mass × speed",
+            "Net force = mass × acceleration"
+          ],
+          "expected": "Net force = mass × acceleration",
+          "explanation": "Use the vector sum of external forces, not just one force.",
+          "points": 3
+        },
+        {
+          "id": "area",
+          "label": "The signed area under v(t) equals…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Acceleration",
+            "Displacement",
+            "Force"
+          ],
+          "expected": "Displacement",
+          "explanation": "Displacement is the time integral of velocity. Here velocity stays positive, so it also equals distance.",
+          "points": 2
+        },
+        {
+          "id": "a1",
+          "label": "Initial acceleration",
+          "kind": "numeric",
+          "unit": "m/s2",
+          "options": [],
+          "expected": "1.25",
+          "explanation": "a1 = (v1 - 0)/t1 after converting km/h to m/s.",
+          "points": 3
+        },
+        {
+          "id": "s1",
+          "label": "Position after acceleration",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "160",
+          "explanation": "x1 = 0.5 × v1 × t1.",
+          "points": 3
+        },
+        {
+          "id": "t2",
+          "label": "Time when braking starts (from departure)",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "35.5",
+          "explanation": "t2 = t1 + (boundary - braking distance - x1)/v1.",
+          "points": 3
+        },
+        {
+          "id": "ab",
+          "label": "Braking acceleration",
+          "kind": "numeric",
+          "unit": "m/s2",
+          "options": [],
+          "expected": "-1",
+          "explanation": "ab = (v2²-v1²)/(2 × braking distance), which is negative.",
+          "points": 3
+        },
+        {
+          "id": "tb",
+          "label": "Duration of braking",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "10",
+          "explanation": "tb = 2 × braking distance / (v1+v2).",
+          "points": 3
+        },
+        {
+          "id": "total",
+          "label": "Total time to the boundary",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "45.5",
+          "explanation": "Total time = t2 + tb.",
+          "points": 3
+        },
+        {
+          "id": "cruise",
+          "label": "Cruising distance",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "390",
+          "explanation": "Cruising distance = boundary position - braking distance - acceleration distance.",
+          "points": 2
+        }
+      ],
+      "steps": [
+        "Convert speeds: 20 and 10 m/s; x1 = 160 m.",
+        "Cruise for 19.5 s over 390 m; braking starts at t = 35.5 s.",
+        "Braking takes 10 s with a = -1 m/s²; total = 45.5 s.",
+        "x(t) is quadratic, then linear, then quadratic. v(t) is continuous and piecewise linear; a(t) jumps between three constants."
+      ],
+      "visual": {
+        "kind": "motion",
+        "title": "Three phases of motion",
+        "caption": "Enter values to build the graphs. Position curves use the given endpoint velocities; phase times must increase.",
+        "values": {},
+        "samples": [],
+        "charts": [
+          {
+            "title": "Position x(t)",
+            "xLabel": "Time (s)",
+            "yLabel": "Position (m)",
+            "kind": "curve",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": 0
+              },
+              {
+                "x": 16,
+                "y": null,
+                "field": "s1",
+                "xField": null,
+                "slope": 20.0
+              },
+              {
+                "x": 0,
+                "y": 550,
+                "field": null,
+                "xField": "t2",
+                "slope": 20.0
+              },
+              {
+                "x": 0,
+                "y": 700,
+                "field": null,
+                "xField": "total",
+                "slope": 10.0
+              }
+            ]
+          },
+          {
+            "title": "Velocity v(t)",
+            "xLabel": "Time (s)",
+            "yLabel": "Speed (m/s)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 16,
+                "y": 20.0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": 20.0,
+                "field": null,
+                "xField": "t2",
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": 10.0,
+                "field": null,
+                "xField": "total",
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Acceleration a(t)",
+            "xLabel": "Time (s)",
+            "yLabel": "Acceleration (m/s2)",
+            "kind": "step",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "a1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 16,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": null,
+                "field": "ab",
+                "xField": "t2",
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": null,
+                "field": "ab",
+                "xField": "total",
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-b-spring",
+      "title": "Paper B · Spring network and work",
+      "topic": "Springs and energy",
+      "difficulty": "Developing",
+      "prompt": "Two springs are connected in series. All springs are linear, massless and initially unloaded. k1 = 3k2. A total force of 48 N produces total extension 24 mm. Find the stiffnesses, force sharing and total work. The force increases quasistatically from zero.",
+      "hint": "Find total stiffness from F/x first, then work backwards through the connections.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "unit",
+          "label": "The SI unit of spring stiffness is…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "N/s",
+            "Nm",
+            "N/m"
+          ],
+          "expected": "N/m",
+          "explanation": "Stiffness is force per unit extension.",
+          "points": 2
+        },
+        {
+          "id": "law",
+          "label": "Which equivalent-stiffness rule applies?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Reciprocals of stiffness add",
+            "Add k1 and k2, then combine that result in series with k3",
+            "Stiffnesses add"
+          ],
+          "expected": "Reciprocals of stiffness add",
+          "explanation": "Parallel branches share extension; series branches share force.",
+          "points": 3
+        },
+        {
+          "id": "total",
+          "label": "Equivalent stiffness",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "2000",
+          "explanation": "keq = 48/0.024 = 2000 N/m.",
+          "points": 5
+        },
+        {
+          "id": "k1",
+          "label": "Stiffness k1",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "8000",
+          "explanation": "Use the connection rule and k1 = 3k2 to obtain k1 = 8000 N/m.",
+          "points": 4
+        },
+        {
+          "id": "k2",
+          "label": "Stiffness k2",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "2666.66666667",
+          "explanation": "k2 = 2666.6667 N/m from the stiffness ratio and equivalent stiffness.",
+          "points": 4
+        },
+        {
+          "id": "work",
+          "label": "Total elastic energy",
+          "kind": "numeric",
+          "unit": "J",
+          "options": [],
+          "expected": "0.576",
+          "explanation": "For the entire linear assembly, W = 0.5 F x; use total extension.",
+          "points": 4
+        },
+        {
+          "id": "f1",
+          "label": "Force in spring 1",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "48",
+          "explanation": "In series the force is common; in a parallel pair, divide force in proportion to stiffness.",
+          "points": 3
+        }
+      ],
+      "steps": [
+        "keq = 2000 N/m.",
+        "The inferred stiffnesses are k1 = 8000 and k2 = 2666.6667 N/m.",
+        "F1 = 48 N; total elastic energy = 0.576 J.",
+        "The total F–x characteristic is a straight line through the origin; its triangular area is stored energy."
+      ],
+      "visual": {
+        "kind": "spring-series",
+        "title": "Spring assembly",
+        "caption": "Labels show unknown stiffnesses where they must be calculated. The plotted characteristic is for the entire assembly.",
+        "values": {
+          "force": 48,
+          "extension": 0.024
+        },
+        "samples": [],
+        "charts": [
+          {
+            "title": "Total force–extension characteristic",
+            "xLabel": "Extension (m)",
+            "yLabel": "Force (N)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0.024,
+                "y": 48,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-c-measure",
+      "title": "Paper C · Measurements and histograms",
+      "topic": "Measurements",
+      "difficulty": "Challenge",
+      "prompt": "The table shows 15 measured speeds in km/h. Use three bins: [30, 30.5), [30.5, 31), [31, 31.5]. The final upper endpoint is included. Complete the statistics and both histograms. Each full task is worth 25 practice points.",
+      "hint": "Count boundary values carefully. Frequency density is count divided by sample size and bin width.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "kind",
+          "label": "Is speed an extensive quantity?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "expected": "No",
+          "explanation": "Speed does not add when two systems are combined; it is not extensive.",
+          "points": 2
+        },
+        {
+          "id": "total",
+          "label": "Sum of frequency counts",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "15",
+          "explanation": "Every observation belongs to exactly one bin.",
+          "points": 1
+        },
+        {
+          "id": "mean",
+          "label": "Mean speed",
+          "kind": "numeric",
+          "unit": "km/h",
+          "options": [],
+          "expected": "30.6766666667",
+          "explanation": "Add all observations and divide by the number of measurements.",
+          "points": 2
+        },
+        {
+          "id": "range",
+          "label": "Measurement range",
+          "kind": "numeric",
+          "unit": "km/h",
+          "options": [],
+          "expected": "1.5",
+          "explanation": "Range = largest observation - smallest observation.",
+          "points": 2
+        },
+        {
+          "id": "n1",
+          "label": "Bin 1: frequency count",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "5",
+          "explanation": "There are 5 values in this bin. Internal boundaries belong to the bin on their right.",
+          "points": 3
+        },
+        {
+          "id": "d1",
+          "label": "Bin 1: relative frequency density",
+          "kind": "numeric",
+          "unit": "h/km",
+          "options": [],
+          "expected": "0.666666666667",
+          "explanation": "Density = 5/(15 × 0.5) = 0.6666667 h/km.",
+          "points": 3
+        },
+        {
+          "id": "n2",
+          "label": "Bin 2: frequency count",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "6",
+          "explanation": "There are 6 values in this bin. Internal boundaries belong to the bin on their right.",
+          "points": 3
+        },
+        {
+          "id": "d2",
+          "label": "Bin 2: relative frequency density",
+          "kind": "numeric",
+          "unit": "h/km",
+          "options": [],
+          "expected": "0.8",
+          "explanation": "Density = 6/(15 × 0.5) = 0.8 h/km.",
+          "points": 3
+        },
+        {
+          "id": "n3",
+          "label": "Bin 3: frequency count",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "4",
+          "explanation": "There are 4 values in this bin. Internal boundaries belong to the bin on their right.",
+          "points": 3
+        },
+        {
+          "id": "d3",
+          "label": "Bin 3: relative frequency density",
+          "kind": "numeric",
+          "unit": "h/km",
+          "options": [],
+          "expected": "0.533333333333",
+          "explanation": "Density = 4/(15 × 0.5) = 0.5333333 h/km.",
+          "points": 3
+        }
+      ],
+      "steps": [
+        "Mean = 30.676667 km/h; range = 1.5 km/h.",
+        "Bin counts = [5, 6, 4]; their sum is 15.",
+        "A frequency histogram's bar heights sum to n. A density histogram has total AREA 1; its heights need not sum to 1."
+      ],
+      "visual": {
+        "kind": "histogram",
+        "title": "Speed measurements",
+        "caption": "Charts update from your entries. Heights are not evaluated until you submit.",
+        "values": {},
+        "samples": [
+          30,
+          30.1,
+          30.2,
+          30.25,
+          30.4,
+          30.5,
+          30.5,
+          30.6,
+          30.75,
+          30.8,
+          30.9,
+          31,
+          31.25,
+          31.4,
+          31.5
+        ],
+        "charts": [
+          {
+            "title": "Frequency histogram",
+            "xLabel": "Speed (km/h)",
+            "yLabel": "Count",
+            "kind": "bars",
+            "points": [
+              {
+                "x": 30.0,
+                "y": null,
+                "field": "n1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 30.5,
+                "y": null,
+                "field": "n2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 31.0,
+                "y": null,
+                "field": "n3",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 31.5,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Relative frequency density",
+            "xLabel": "Speed (km/h)",
+            "yLabel": "Density (h/km)",
+            "kind": "bars",
+            "points": [
+              {
+                "x": 30.0,
+                "y": null,
+                "field": "d1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 30.5,
+                "y": null,
+                "field": "d2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 31.0,
+                "y": null,
+                "field": "d3",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 31.5,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-c-beam",
+      "title": "Paper C · Reactions and internal forces",
+      "topic": "Statics and beams",
+      "difficulty": "Challenge",
+      "prompt": "A weightless beam has pin A at x = 0 and roller B at x = 6 m. Downward loads are F1 = 900 N at x1 = 1 m and F2 = 600 N at x2 = 4 m. An additional rightward force of 200 N acts at x1 along the beam axis. Right/up are positive, normal force is positive in tension, V is the sum of upward forces to the left of a cut, and sagging M is positive. Use one-sided shear values. Beam self-weight is neglected.",
+      "hint": "Take moments about A to find By. Then use force equilibrium and section cuts.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "roller",
+          "label": "A frictionless roller on a horizontal surface exerts…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Horizontal and vertical reactions",
+            "A reaction moment only",
+            "A vertical reaction only"
+          ],
+          "expected": "A vertical reaction only",
+          "explanation": "The roller reaction is normal to its horizontal supporting surface.",
+          "points": 2
+        },
+        {
+          "id": "ax",
+          "label": "Support Ax",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-200",
+          "explanation": "ΣFx = 0 gives Ax = -Fx.",
+          "points": 3
+        },
+        {
+          "id": "ay",
+          "label": "Support Ay",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "950",
+          "explanation": "Ay = F1 + F2 - By.",
+          "points": 3
+        },
+        {
+          "id": "by",
+          "label": "Support By",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "550",
+          "explanation": "By = (900 × 1 + 600 × 4)/6.",
+          "points": 3
+        },
+        {
+          "id": "n1",
+          "label": "Normal force before x1 (tension positive)",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "200",
+          "explanation": "N = -Ax to the left of the horizontal point force.",
+          "points": 2
+        },
+        {
+          "id": "n2",
+          "label": "Normal force after x1",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "0",
+          "explanation": "Ax and the applied horizontal component cancel to the right of x1.",
+          "points": 2
+        },
+        {
+          "id": "v1",
+          "label": "Shear: 0 < x < x1",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "950",
+          "explanation": "V = Ay.",
+          "points": 2
+        },
+        {
+          "id": "v2",
+          "label": "Shear: x1 < x < x2",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "50",
+          "explanation": "V = Ay - F1.",
+          "points": 2
+        },
+        {
+          "id": "v3",
+          "label": "Shear: x2 < x < L",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "-550",
+          "explanation": "V = Ay - F1 - F2 = -By.",
+          "points": 2
+        },
+        {
+          "id": "m1",
+          "label": "Bending moment at x1",
+          "kind": "numeric",
+          "unit": "Nm",
+          "options": [],
+          "expected": "950",
+          "explanation": "M1 = Ay × x1.",
+          "points": 2
+        },
+        {
+          "id": "m2",
+          "label": "Bending moment at x2",
+          "kind": "numeric",
+          "unit": "Nm",
+          "options": [],
+          "expected": "1100",
+          "explanation": "M2 = Ay × x2 - F1 × (x2-x1).",
+          "points": 2
+        }
+      ],
+      "steps": [
+        "By = 550 N; Ay = 950 N; Ax = -200 N.",
+        "Normal and shear forces are constant between point loads; a point load creates a jump.",
+        "Moment is continuous, linear between loads, and zero at both simple supports. Its slope is V."
+      ],
+      "visual": {
+        "kind": "beam",
+        "title": "Simply supported beam",
+        "caption": "The horizontal arrow is the applied rightward component; vertical arrows show downward components. Diagram ordinates use your entries.",
+        "values": {
+          "span": 6,
+          "p1": 1,
+          "f1": 900,
+          "fx": 200,
+          "p2": 4,
+          "f2": 600
+        },
+        "samples": [],
+        "charts": [
+          {
+            "title": "Normal force N",
+            "xLabel": "Position (m)",
+            "yLabel": "Force (N)",
+            "kind": "step",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "n1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 1,
+                "y": null,
+                "field": "n2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 6,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Shear force V",
+            "xLabel": "Position (m)",
+            "yLabel": "Force (N)",
+            "kind": "step",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "v1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 1,
+                "y": null,
+                "field": "v2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 4,
+                "y": null,
+                "field": "v3",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 6,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Bending moment M",
+            "xLabel": "Position (m)",
+            "yLabel": "Moment (Nm)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 1,
+                "y": null,
+                "field": "m1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 4,
+                "y": null,
+                "field": "m2",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 6,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-c-motion",
+      "title": "Paper C · Accelerate, cruise, brake",
+      "topic": "Motion and dynamics",
+      "difficulty": "Challenge",
+      "prompt": "A tram starts at x = 0 from rest and accelerates uniformly to 90 km/h in 18 s. A 36 km/h limit begins at x = 1100 m. The tram cruises, then starts constant braking 175 m before that boundary and reaches the lower speed exactly there. Build x(t), v(t), a(t) from the requested values. Ignore transition time between phases.",
+      "hint": "Separate the three phases. Find acceleration distance before calculating cruising time.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "newton",
+          "label": "For a constant mass, Newton's second law is…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Net force = acceleration / mass",
+            "Net force = mass × speed",
+            "Net force = mass × acceleration"
+          ],
+          "expected": "Net force = mass × acceleration",
+          "explanation": "Use the vector sum of external forces, not just one force.",
+          "points": 3
+        },
+        {
+          "id": "area",
+          "label": "The signed area under v(t) equals…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Acceleration",
+            "Displacement",
+            "Force"
+          ],
+          "expected": "Displacement",
+          "explanation": "Displacement is the time integral of velocity. Here velocity stays positive, so it also equals distance.",
+          "points": 2
+        },
+        {
+          "id": "a1",
+          "label": "Initial acceleration",
+          "kind": "numeric",
+          "unit": "m/s2",
+          "options": [],
+          "expected": "1.38888888889",
+          "explanation": "a1 = (v1 - 0)/t1 after converting km/h to m/s.",
+          "points": 3
+        },
+        {
+          "id": "s1",
+          "label": "Position after acceleration",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "225",
+          "explanation": "x1 = 0.5 × v1 × t1.",
+          "points": 3
+        },
+        {
+          "id": "t2",
+          "label": "Time when braking starts (from departure)",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "46",
+          "explanation": "t2 = t1 + (boundary - braking distance - x1)/v1.",
+          "points": 3
+        },
+        {
+          "id": "ab",
+          "label": "Braking acceleration",
+          "kind": "numeric",
+          "unit": "m/s2",
+          "options": [],
+          "expected": "-1.5",
+          "explanation": "ab = (v2²-v1²)/(2 × braking distance), which is negative.",
+          "points": 3
+        },
+        {
+          "id": "tb",
+          "label": "Duration of braking",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "10",
+          "explanation": "tb = 2 × braking distance / (v1+v2).",
+          "points": 3
+        },
+        {
+          "id": "total",
+          "label": "Total time to the boundary",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "56",
+          "explanation": "Total time = t2 + tb.",
+          "points": 3
+        },
+        {
+          "id": "cruise",
+          "label": "Cruising distance",
+          "kind": "numeric",
+          "unit": "m",
+          "options": [],
+          "expected": "700",
+          "explanation": "Cruising distance = boundary position - braking distance - acceleration distance.",
+          "points": 2
+        }
+      ],
+      "steps": [
+        "Convert speeds: 25 and 10 m/s; x1 = 225 m.",
+        "Cruise for 28 s over 700 m; braking starts at t = 46 s.",
+        "Braking takes 10 s with a = -1.5 m/s²; total = 56 s.",
+        "x(t) is quadratic, then linear, then quadratic. v(t) is continuous and piecewise linear; a(t) jumps between three constants."
+      ],
+      "visual": {
+        "kind": "motion",
+        "title": "Three phases of motion",
+        "caption": "Enter values to build the graphs. Position curves use the given endpoint velocities; phase times must increase.",
+        "values": {},
+        "samples": [],
+        "charts": [
+          {
+            "title": "Position x(t)",
+            "xLabel": "Time (s)",
+            "yLabel": "Position (m)",
+            "kind": "curve",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": 0
+              },
+              {
+                "x": 18,
+                "y": null,
+                "field": "s1",
+                "xField": null,
+                "slope": 25.0
+              },
+              {
+                "x": 0,
+                "y": 925,
+                "field": null,
+                "xField": "t2",
+                "slope": 25.0
+              },
+              {
+                "x": 0,
+                "y": 1100,
+                "field": null,
+                "xField": "total",
+                "slope": 10.0
+              }
+            ]
+          },
+          {
+            "title": "Velocity v(t)",
+            "xLabel": "Time (s)",
+            "yLabel": "Speed (m/s)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 18,
+                "y": 25.0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": 25.0,
+                "field": null,
+                "xField": "t2",
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": 10.0,
+                "field": null,
+                "xField": "total",
+                "slope": null
+              }
+            ]
+          },
+          {
+            "title": "Acceleration a(t)",
+            "xLabel": "Time (s)",
+            "yLabel": "Acceleration (m/s2)",
+            "kind": "step",
+            "points": [
+              {
+                "x": 0,
+                "y": null,
+                "field": "a1",
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 18,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": null,
+                "field": "ab",
+                "xField": "t2",
+                "slope": null
+              },
+              {
+                "x": 0,
+                "y": null,
+                "field": "ab",
+                "xField": "total",
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2-c-spring",
+      "title": "Paper C · Spring network and work",
+      "topic": "Springs and energy",
+      "difficulty": "Challenge",
+      "prompt": "Springs k1 and k2 are in parallel; that pair is connected in series with k3 = 6000 N/m. All springs are linear, massless and initially unloaded. k1 = 2k2. A total force of 90 N produces total extension 30 mm. Find the stiffnesses, force sharing and total work. The force increases quasistatically from zero.",
+      "hint": "Find total stiffness from F/x first, then work backwards through the connections.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "unit",
+          "label": "The SI unit of spring stiffness is…",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "N/s",
+            "Nm",
+            "N/m"
+          ],
+          "expected": "N/m",
+          "explanation": "Stiffness is force per unit extension.",
+          "points": 2
+        },
+        {
+          "id": "law",
+          "label": "Which equivalent-stiffness rule applies?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Reciprocals of stiffness add",
+            "Add k1 and k2, then combine that result in series with k3",
+            "Stiffnesses add"
+          ],
+          "expected": "Add k1 and k2, then combine that result in series with k3",
+          "explanation": "Parallel branches share extension; series branches share force.",
+          "points": 3
+        },
+        {
+          "id": "total",
+          "label": "Equivalent stiffness",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "3000",
+          "explanation": "keq = 90/0.03 = 3000 N/m.",
+          "points": 5
+        },
+        {
+          "id": "k1",
+          "label": "Stiffness k1",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "4000",
+          "explanation": "Use the connection rule and k1 = 2k2 to obtain k1 = 4000 N/m.",
+          "points": 4
+        },
+        {
+          "id": "k2",
+          "label": "Stiffness k2",
+          "kind": "numeric",
+          "unit": "N/m",
+          "options": [],
+          "expected": "2000",
+          "explanation": "k2 = 2000 N/m from the stiffness ratio and equivalent stiffness.",
+          "points": 4
+        },
+        {
+          "id": "work",
+          "label": "Total elastic energy",
+          "kind": "numeric",
+          "unit": "J",
+          "options": [],
+          "expected": "1.35",
+          "explanation": "For the entire linear assembly, W = 0.5 F x; use total extension.",
+          "points": 4
+        },
+        {
+          "id": "f1",
+          "label": "Force in spring 1",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "60",
+          "explanation": "In series the force is common; in a parallel pair, divide force in proportion to stiffness.",
+          "points": 3
+        }
+      ],
+      "steps": [
+        "keq = 3000 N/m.",
+        "The inferred stiffnesses are k1 = 4000 and k2 = 2000 N/m.",
+        "F1 = 60 N; total elastic energy = 1.35 J.",
+        "The total F–x characteristic is a straight line through the origin; its triangular area is stored energy."
+      ],
+      "visual": {
+        "kind": "spring-mixed",
+        "title": "Spring assembly",
+        "caption": "Labels show unknown stiffnesses where they must be calculated. The plotted characteristic is for the entire assembly.",
+        "values": {
+          "force": 90,
+          "extension": 0.03,
+          "k3": 6000
+        },
+        "samples": [],
+        "charts": [
+          {
+            "title": "Total force–extension characteristic",
+            "xLabel": "Extension (m)",
+            "yLabel": "Force (N)",
+            "kind": "line",
+            "points": [
+              {
+                "x": 0,
+                "y": 0,
+                "field": null,
+                "xField": null,
+                "slope": null
+              },
+              {
+                "x": 0.03,
+                "y": 90,
+                "field": null,
+                "xField": null,
+                "slope": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "papers": [
+    {
+      "id": "mechanics-a",
+      "title": "Paper A · Sample format",
+      "description": "Four tasks × 25 points: measurements, beams, motion and springs. New values and worked solutions; the supplied sample's topic structure.",
+      "exerciseIds": [
+        "m2-a-measure",
+        "m2-a-beam",
+        "m2-a-motion",
+        "m2-a-spring"
+      ]
+    },
+    {
+      "id": "mechanics-b",
+      "title": "Paper B · Sample format",
+      "description": "Four tasks × 25 points: measurements, beams, motion and springs. New values and worked solutions; the supplied sample's topic structure.",
+      "exerciseIds": [
+        "m2-b-measure",
+        "m2-b-beam",
+        "m2-b-motion",
+        "m2-b-spring"
+      ]
+    },
+    {
+      "id": "mechanics-c",
+      "title": "Paper C · Challenge",
+      "description": "Four tasks × 25 points: measurements, beams, motion and springs. Two beam loads and a mixed spring network.",
+      "exerciseIds": [
+        "m2-c-measure",
+        "m2-c-beam",
+        "m2-c-motion",
+        "m2-c-spring"
+      ]
+    }
+  ]
+}

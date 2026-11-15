@@ -29,7 +29,7 @@ public class StudyService {
 
   public record Submission(
       @NotBlank @Size(max = 80) String exerciseId,
-      @NotNull @Size(max = 20)
+      @NotNull @Size(max = 30)
           Map<@NotBlank @Size(max = 50) String, @NotNull @Size(max = 256) String> answers) {}
 
   public record Attempt(
@@ -37,10 +37,21 @@ public class StudyService {
       @NotBlank @Size(max = 80) String subjectId,
       @NotBlank @Size(max = 40) String version,
       @NotNull @Pattern(regexp = "PRACTICE|MOCK") String mode,
-      @NotNull @Size(min = 1, max = 6) List<@NotNull @Valid Submission> submissions) {}
+      @NotNull @Size(min = 1, max = 6) List<@NotNull @Valid Submission> submissions,
+      @Pattern(regexp = "1|2") String midtermId,
+      @Size(max = 80) String paperId) {
+    public Attempt {
+      midtermId = midtermId == null ? "1" : midtermId;
+    }
+  }
 
   public record FieldResult(
-      String id, String answer, boolean correct, String expected, String explanation) {}
+      String id,
+      String answer,
+      boolean correct,
+      String expected,
+      String explanation,
+      Integer points) {}
 
   public record ExerciseResult(
       String exerciseId,
@@ -73,11 +84,11 @@ public class StudyService {
             .optional();
     String requestJson = json.writeValueAsString(attempt);
     if (previous.isPresent()) {
-      if (!json.readTree(previous.get().requestJson()).equals(json.readTree(requestJson)))
+      if (!json.readValue(previous.get().requestJson(), Attempt.class).equals(attempt))
         throw ApiException.conflict();
       return json.readValue(previous.get().resultJson(), Result.class);
     }
-    var subject = catalog.subject();
+    var subject = catalog.bank(attempt.midtermId());
     if (!subject.id().equals(attempt.subjectId())) throw ApiException.missing();
     if (!subject.version().equals(attempt.version()))
       throw new ApiException(
@@ -85,11 +96,24 @@ public class StudyService {
           "STUDY_VERSION_CHANGED",
           "The exercises have been updated. Reload Exam prep before starting a new attempt.");
     List<StudyCatalog.Exercise> exercises =
-        attempt.submissions().stream().map(s -> catalog.exercise(s.exerciseId())).toList();
+        attempt.submissions().stream()
+            .map(s -> catalog.exercise(attempt.midtermId(), s.exerciseId()))
+            .toList();
     if (exercises.stream().map(StudyCatalog.Exercise::id).distinct().count() != exercises.size())
       throw invalid();
     if (attempt.mode().equals("PRACTICE") && exercises.size() != 1) throw invalid();
-    if (attempt.mode().equals("MOCK")) {
+    if (attempt.mode().equals("PRACTICE") && attempt.paperId() != null) throw invalid();
+    if (attempt.mode().equals("MOCK") && attempt.midtermId().equals("2")) {
+      var paper =
+          subject.papers().stream()
+              .filter(p -> p.id().equals(attempt.paperId()))
+              .findFirst()
+              .orElseThrow(this::invalid);
+      if (!paper.exerciseIds().equals(exercises.stream().map(StudyCatalog.Exercise::id).toList()))
+        throw invalid();
+    }
+    if (attempt.mode().equals("MOCK") && attempt.midtermId().equals("1")) {
+      if (attempt.paperId() != null) throw invalid();
       if (exercises.size() != 6
           || count(exercises, "Theory") != 3
           || count(exercises, "Resistance") != 1
@@ -112,13 +136,14 @@ public class StudyService {
                           answers.getOrDefault(f.id(), ""),
                           StudyGrader.correct(f, answers.get(f.id()), e.constants()),
                           f.expected(),
-                          f.explanation()))
+                          f.explanation(),
+                          f.weight()))
               .toList();
       results.add(
           new ExerciseResult(
               e.id(),
-              (int) fields.stream().filter(FieldResult::correct).count(),
-              fields.size(),
+              fields.stream().filter(FieldResult::correct).mapToInt(FieldResult::points).sum(),
+              fields.stream().mapToInt(FieldResult::points).sum(),
               fields,
               e.steps(),
               e.publicView()));
@@ -130,7 +155,7 @@ public class StudyService {
             results.stream().mapToInt(ExerciseResult::possible).sum(),
             results);
     db.sql(
-            "INSERT INTO study_attempts(id,user_id,request_id,subject_id,catalog_version,mode,request_json,result_json,earned,possible) VALUES (?,?,?,?,?,?,?,?,?,?)")
+            "INSERT INTO study_attempts(id,user_id,request_id,subject_id,catalog_version,mode,request_json,result_json,earned,possible,midterm_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
         .params(
             result.id(),
             user,
@@ -141,7 +166,8 @@ public class StudyService {
             requestJson,
             json.writeValueAsString(result),
             result.earned(),
-            result.possible())
+            result.possible(),
+            attempt.midtermId())
         .update();
     audit.record("STUDY_ATTEMPT_SUBMITTED", "STUDY_ATTEMPT", result.id());
     return result;
@@ -155,21 +181,23 @@ public class StudyService {
     return new ApiException(
         HttpStatus.BAD_REQUEST,
         "INVALID_STUDY_ATTEMPT",
-        "Choose one practice exercise, or a mock exam with three theory questions and one each on resistance, equations and superposition.");
+        "Choose one practice exercise or a complete mock paper from the selected midterm.");
   }
 
-  public Object progress() {
+  public Object progress(String subjectId, String midtermId) {
+    var subject = catalog.bank(midtermId);
+    if (!subject.id().equals(subjectId)) throw ApiException.missing();
     String user = CurrentUser.id();
     var total =
         db.sql(
-                "SELECT COUNT(*) attempts,COALESCE(SUM(earned),0) earned,COALESCE(SUM(possible),0) possible FROM study_attempts WHERE user_id=? AND subject_id=?")
-            .params(user, catalog.subject().id())
+                "SELECT COUNT(*) attempts,COALESCE(SUM(earned),0) earned,COALESCE(SUM(possible),0) possible FROM study_attempts WHERE user_id=? AND subject_id=? AND midterm_id=?")
+            .params(user, subject.id(), midtermId)
             .query()
             .singleRow();
     var recent =
         db.sql(
-                "SELECT id,mode,earned,possible,created_at FROM study_attempts WHERE user_id=? AND subject_id=? ORDER BY created_at DESC,id DESC LIMIT 20")
-            .params(user, catalog.subject().id())
+                "SELECT id,mode,earned,possible,created_at FROM study_attempts WHERE user_id=? AND subject_id=? AND midterm_id=? ORDER BY created_at DESC,id DESC LIMIT 20")
+            .params(user, subject.id(), midtermId)
             .query(
                 (rs, row) -> {
                   var created = rs.getTimestamp("created_at").toLocalDateTime();
@@ -193,10 +221,10 @@ public class StudyService {
               exercise_id VARCHAR(80) PATH '$.exerciseId',
               earned INT PATH '$.earned', possible INT PATH '$.possible'
             )) e
-            WHERE a.user_id=? AND a.subject_id=? AND a.catalog_version=?
+            WHERE a.user_id=? AND a.subject_id=? AND a.catalog_version=? AND a.midterm_id=?
             GROUP BY e.exercise_id ORDER BY e.exercise_id
             """)
-            .params(user, catalog.subject().id(), catalog.subject().version())
+            .params(user, subject.id(), subject.version(), midtermId)
             .query(ExerciseProgress.class)
             .list();
     return Map.of("total", total, "recent", recent, "exercises", exercises);
