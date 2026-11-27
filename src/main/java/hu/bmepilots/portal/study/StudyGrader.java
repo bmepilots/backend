@@ -16,7 +16,20 @@ public final class StudyGrader {
     if (input == null || input.length() > 256 || input.isBlank()) return false;
     try {
       return switch (field.kind()) {
-        case "choice" -> field.expected().equals(input.trim());
+        case "choice", "match" -> field.expected().equals(input.trim());
+        case "short" -> field.expected().equalsIgnoreCase(input.trim().replaceAll("\\s+", " "));
+        case "sequence" -> {
+          var actual = Arrays.stream(input.split(" > ", -1)).map(String::trim).toList();
+          yield actual.size() == field.options().size()
+              && new HashSet<>(actual).size() == actual.size()
+              && String.join(" > ", actual).equals(field.expected());
+        }
+        case "multi" -> {
+          var actual = Arrays.stream(input.split(" \\| ", -1)).map(String::trim).toList();
+          var expected = Set.of(field.expected().split(" \\| "));
+          yield actual.size() == new HashSet<>(actual).size()
+              && new HashSet<>(actual).equals(expected);
+        }
         case "numeric" -> {
           double expected = Double.parseDouble(field.expected());
           double actual = number(input, field.unit());

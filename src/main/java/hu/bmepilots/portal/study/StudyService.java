@@ -37,7 +37,7 @@ public class StudyService {
       @NotBlank @Size(max = 80) String subjectId,
       @NotBlank @Size(max = 40) String version,
       @NotNull @Pattern(regexp = "PRACTICE|MOCK") String mode,
-      @NotNull @Size(min = 1, max = 6) List<@NotNull @Valid Submission> submissions,
+      @NotNull @Size(min = 1, max = 21) List<@NotNull @Valid Submission> submissions,
       @Pattern(regexp = "1|2") String midtermId,
       @Size(max = 80) String paperId) {
     public Attempt {
@@ -65,7 +65,8 @@ public class StudyService {
 
   public record Stored(String requestJson, String resultJson) {}
 
-  public record ExerciseProgress(String exerciseId, long attempts, int bestEarned, int possible) {}
+  public record ExerciseProgress(
+      String exerciseId, long attempts, int bestEarned, int possible, String lastAttemptAt) {}
 
   public record Recent(
       String id, String mode, int earned, int possible, String createdAt, String created_at) {}
@@ -88,7 +89,7 @@ public class StudyService {
         throw ApiException.conflict();
       return json.readValue(previous.get().resultJson(), Result.class);
     }
-    var subject = catalog.bank(attempt.midtermId());
+    var subject = catalog.bank(attempt.subjectId(), attempt.midtermId());
     if (!subject.id().equals(attempt.subjectId())) throw ApiException.missing();
     if (!subject.version().equals(attempt.version()))
       throw new ApiException(
@@ -97,13 +98,18 @@ public class StudyService {
           "The exercises have been updated. Reload Exam prep before starting a new attempt.");
     List<StudyCatalog.Exercise> exercises =
         attempt.submissions().stream()
-            .map(s -> catalog.exercise(attempt.midtermId(), s.exerciseId()))
+            .map(s -> catalog.exercise(attempt.subjectId(), attempt.midtermId(), s.exerciseId()))
             .toList();
     if (exercises.stream().map(StudyCatalog.Exercise::id).distinct().count() != exercises.size())
       throw invalid();
     if (attempt.mode().equals("PRACTICE") && exercises.size() != 1) throw invalid();
     if (attempt.mode().equals("PRACTICE") && attempt.paperId() != null) throw invalid();
-    if (attempt.mode().equals("MOCK") && attempt.midtermId().equals("2")) {
+    boolean chemistry = subject.id().equals("chemistry");
+    if (attempt.mode().equals("MOCK") && chemistry) {
+      if (attempt.paperId() != null || !ChemistryRules.validMock(subject, exercises))
+        throw invalid();
+    }
+    if (attempt.mode().equals("MOCK") && !chemistry && attempt.midtermId().equals("2")) {
       var paper =
           subject.papers().stream()
               .filter(p -> p.id().equals(attempt.paperId()))
@@ -112,7 +118,7 @@ public class StudyService {
       if (!paper.exerciseIds().equals(exercises.stream().map(StudyCatalog.Exercise::id).toList()))
         throw invalid();
     }
-    if (attempt.mode().equals("MOCK") && attempt.midtermId().equals("1")) {
+    if (attempt.mode().equals("MOCK") && !chemistry && attempt.midtermId().equals("1")) {
       if (attempt.paperId() != null) throw invalid();
       if (exercises.size() != 6
           || count(exercises, "Theory") != 3
@@ -185,7 +191,7 @@ public class StudyService {
   }
 
   public Object progress(String subjectId, String midtermId) {
-    var subject = catalog.bank(midtermId);
+    var subject = catalog.bank(subjectId, midtermId);
     if (!subject.id().equals(subjectId)) throw ApiException.missing();
     String user = CurrentUser.id();
     var total =
@@ -215,7 +221,8 @@ public class StudyService {
     var exercises =
         db.sql(
                 """
-            SELECT e.exercise_id,COUNT(*) attempts,MAX(e.earned) best_earned,MAX(e.possible) possible
+            SELECT e.exercise_id,COUNT(*) attempts,MAX(e.earned) best_earned,MAX(e.possible) possible,
+              DATE_FORMAT(MAX(a.created_at),'%Y-%m-%dT%H:%i:%sZ') last_attempt_at
             FROM study_attempts a,
             JSON_TABLE(a.result_json, '$.exercises[*]' COLUMNS (
               exercise_id VARCHAR(80) PATH '$.exerciseId',

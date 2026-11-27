@@ -104,6 +104,61 @@ class StudyIntegrationTest {
   }
 
   @Test
+  void chemistryMocksAndCheckpointsArePrivateReplaySafeAndSubjectScoped() throws Exception {
+    var c = member();
+    var bank = catalog.bank("chemistry", "1");
+    for (int count : List.of(15, 20)) {
+      var submissions = new ArrayList<Map<String, Object>>();
+      for (int n = 1; n <= 12; n++)
+        submissions.add(submission("chem-theory-" + n + "-1", Map.of()));
+      for (int n = 1; n <= count - 12; n++)
+        submissions.add(submission("chem-theory-" + n + "-2", Map.of()));
+      submissions.add(
+          submission(
+              "chem-calc-7-lime", Map.of("dose", "154", "pure", "123.2", "commercial", "140")));
+      var body = attempt("MOCK", submissions);
+      body.put("subjectId", "chemistry");
+      body.put("version", bank.version());
+      var result = c.request("POST", "/study/attempts", body, 200);
+      assertThat(result.get("earned").asInt()).isEqualTo(3);
+      assertThat(result.get("possible").asInt()).isEqualTo(count + 3);
+      assertThat(c.request("POST", "/study/attempts", body, 200)).isEqualTo(result);
+      member().request("GET", "/study/attempts/" + result.get("id").asText(), null, 404);
+      body.put("requestId", UUID.randomUUID().toString());
+      body.put("submissions", submissions.subList(1, submissions.size()));
+      c.request("POST", "/study/attempts", body, 400);
+      body.put("submissions", submissions);
+      body.put("paperId", "not-a-chemistry-paper");
+      c.request("POST", "/study/attempts", body, 400);
+    }
+    var check =
+        attempt(
+            "PRACTICE",
+            List.of(submission("chem-check-7-2", Map.of("select", "CaCl2 | MgSO4 | Ca(HCO3)2"))));
+    check.put("subjectId", "chemistry");
+    check.put("version", bank.version());
+    var saved = c.request("POST", "/study/attempts", check, 200);
+    assertThat(saved.get("earned").asInt()).isEqualTo(1);
+    assertThat(c.request("POST", "/study/attempts", check, 200)).isEqualTo(saved);
+    var progress = c.request("GET", "/study/progress?subjectId=chemistry&midtermId=1", null, 200);
+    assertThat(progress.at("/total/attempts").asInt()).isEqualTo(3);
+    for (var e : progress.get("exercises"))
+      assertThat(java.time.Instant.parse(e.get("lastAttemptAt").asText())).isNotNull();
+    assertThat(c.request("GET", "/study/progress", null, 200).at("/total/attempts").asInt())
+        .isZero();
+    assertThat(
+            member()
+                .request("GET", "/study/progress?subjectId=chemistry", null, 200)
+                .get("exercises"))
+        .isEmpty();
+    check.put("subjectId", "basics-of-engineering");
+    c.request("POST", "/study/attempts", check, 409);
+    check.put("requestId", UUID.randomUUID().toString());
+    check.put("version", catalog.subject().version());
+    c.request("POST", "/study/attempts", check, 404);
+  }
+
+  @Test
   void secondMidtermPapersScore100AndRejectMixedOrIncompletePapers() throws Exception {
     var c = member();
     for (var paper : catalog.bank("2").papers()) {

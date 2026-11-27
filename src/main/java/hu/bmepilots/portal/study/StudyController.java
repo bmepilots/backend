@@ -16,7 +16,7 @@ public class StudyController {
 
   @GetMapping("/subjects")
   Object subjects() {
-    return java.util.List.of(catalog.publicView());
+    return catalog.subjectsView();
   }
 
   @GetMapping("/progress")

@@ -105,3 +105,7 @@ Study contract 7 derives per-task progress with JSON_TABLE aggregation over owne
 ## Independent study midterms
 
 Contract 8 adds a second versioned StudyCatalog bank while retaining the first bank's legacy public fields. V13 assigns previous attempts to midterm 1 and adds a scoped history index. StudyService selects the bank before grading, validates named mechanics papers, sums field weights and filters history/progress by user, subject and midterm. Canonical request deserialization keeps pre-V13 idempotent retries valid; saved result snapshots remain immutable. Typed visual metadata contains givens and field references, never executable content or unknown solution values. See STUDY_MIDTERM_2 for source analysis and extension rules.
+
+## Chemistry study modules
+
+API contract 9 adds subject `chemistry` / midterm `1`, structured lesson modules, four additional bounded answer kinds and a server-validated 15/20-plus-one mock blueprint. The backend owns original generated content and grading; React owns retrieval prompts, confidence, schematic diagrams and practice flow. Subject/midterm/version scoping separates Chemistry from both Engineering banks. V11/V13 attempt snapshots and normal SQL backups are reused without a migration. `lastAttemptAt` adds a UTC per-task review date. Reflection/confidence/unfinished responses remain transient browser state. See [STUDY_CHEMISTRY](STUDY_CHEMISTRY.md).

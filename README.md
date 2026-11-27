@@ -141,3 +141,7 @@ Exam prep now returns durable task completion/best scores from saved results and
 ## Second engineering midterm — contract 8
 
 Exam prep now includes a separately selectable Second midterm with 36 original mechanics exercises: 24 focused drills and 12 composite tasks, arranged into three sample-style mock papers of four tasks × 25 points. Measurements, beam statics, motion and springs each have dedicated topics, notes and Foundation/Developing/Challenge practice. The 38 first-midterm electrical exercises and saved results remain available. Progress, best points and history are scoped to the selected midterm; Completed and Next Task remain supported. See [STUDY_MIDTERM_2.md](docs/STUDY_MIDTERM_2.md) for source analysis, numerical conventions, contracts and extension guidance.
+
+## Chemistry exam preparation — contract 9
+
+Exam prep now includes Chemistry: twelve approximately ten-minute original lessons, 72 theory questions, 24 varied checkpoints and 28 numerical problems. Mocks contain 15 or 20 theory questions plus one multi-step calculation from twenty lecture-example variants. Both Engineering midterms remain available. Saved scores reuse private study attempts; no database migration or new service is needed. See [Chemistry documentation](docs/STUDY_CHEMISTRY.md) for content, implementation and maintenance, and STATUS for verified release state.
