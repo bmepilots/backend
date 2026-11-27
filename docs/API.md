@@ -135,3 +135,8 @@ Authenticated `GET /study/subjects` adds Chemistry with midterm1. Banks add `mod
 Fields additionally support `match` (exact option), `short` (case-insensitive factual term), `sequence` (complete order joined by ` > `), and `multi` (complete set joined by ` | `). Answer strings stay bounded at256 characters. Numeric tolerance and equation grammar are unchanged. Each Chemistry field earns one practice point; this is not an official marking scheme.
 
 `GET /study/progress?subjectId=chemistry&midtermId=1` returns this bank's private progress. Its per-exercise entries now include ISO UTC `lastAttemptAt`, alongside attempts, bestEarned and possible. Defaults still point to the first Engineering bank for older clients. Saved result ownership, session/CSRF requirements, audit and idempotent retries are unchanged. No schema migration. See [full Chemistry contract](STUDY_CHEMISTRY.md).
+
+
+## Chemistry slide refresh — 2026-11-28
+
+Contract 11 extends Chemistry module sections with formulaTex (authored TeX) and exerciseIds (embedded practice links), and modules with practiceIds (end examples). Existing formula/checkId fields remain. Source calculations use the existing single-exercise PRACTICE request; returned steps contain explicit inline math delimiters. Public exercise keys/steps remain omitted. Mock allowlist grows to 24 numerical tasks; its 15/20 theory + one calculation shape is unchanged. Backend supports 1–11; frontend requires 11. See [refresh details](STUDY_CHEMISTRY_REFRESH.md).

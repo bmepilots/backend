@@ -8,7 +8,7 @@
       "id": "lecture-1",
       "title": "Fundamentals",
       "minutes": 10,
-      "source": "Lecture 1, pages 12–23 of the supplied slide deck",
+      "source": "Lecture 1 · Slideshows_New.zip (November revision)",
       "overview": "Build the vocabulary behind every later calculation: particles, substances, boundaries and units.",
       "sections": [
         {
@@ -21,7 +21,11 @@
           "diagram": "atom",
           "recall": "An atom gains one electron. Which counts change, and does it become a new element?",
           "modelAnswer": "Only electron count and charge change. Proton number and neutron number remain fixed, so the element and isotope remain the same.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "N=A-Z,\\qquad q/e=Z-N_e",
+          "exerciseIds": [
+            "chem-abcd-1-1"
+          ]
         },
         {
           "title": "Separate composition from appearance",
@@ -33,7 +37,9 @@
           "diagram": "phases",
           "recall": "Why is clear air not a pure compound?",
           "modelAnswer": "It contains several gases in variable proportions. A uniform appearance describes homogeneity, not chemical purity.",
-          "checkId": "chem-check-1-1"
+          "checkId": "chem-check-1-1",
+          "formulaTex": "N_{\\mathrm{components}}\\ne N_{\\mathrm{phases}}",
+          "exerciseIds": []
         },
         {
           "title": "Draw the boundary first",
@@ -45,7 +51,11 @@
           "diagram": "systems",
           "recall": "A sealed metal bottle warms in sunlight. Is it isolated?",
           "modelAnswer": "No. It is closed to matter but exchanges energy through its wall.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\begin{array}{c|cc}\\text{System}&\\text{Matter}&\\text{Energy}\\\\\\hline\\text{Open}&\\checkmark&\\checkmark\\\\\\text{Closed}&\\times&\\checkmark\\\\\\text{Isolated}&\\times&\\times\\end{array}",
+          "exerciseIds": [
+            "chem-quick-1"
+          ]
         },
         {
           "title": "Connect bonding, measurement and engineering",
@@ -57,28 +67,32 @@
           "diagram": null,
           "recall": "A balance gives nearly identical readings, all 5 g too high. What is wrong?",
           "modelAnswer": "It is precise but inaccurate: a systematic offset remains. Repeating readings does not remove that bias.",
-          "checkId": "chem-check-1-2"
+          "checkId": "chem-check-1-2",
+          "formulaTex": "n=\\frac{m}{M},\\qquad \\frac{T}{\\mathrm K}=\\frac{t}{{}^\\circ\\mathrm C}+273.15",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "A sample contains 36.0 g of water. Use M(H2O) = 18.0 g/mol. Find its amount of substance.",
         "walkthrough": [
-          "Identify the requested quantity: amount in mol, not the number of molecules.",
-          "Use matching mass units: n = 36.0 g / (18.0 g/mol) = 2.00 mol.",
-          "The grams cancel. A result in g or kg would answer a different question."
+          "Use matching units: \\(n=m/M=36.0/18.0=2.00\\ \\mathrm{mol}\\).",
+          "Grams cancel; the answer is amount, not mass or molecule count."
         ]
       },
       "takeaways": [
         "Z identifies the element; A − Z counts neutrons.",
         "Homogeneous does not mean pure.",
         "State the system boundary and the unit before calculating."
+      ],
+      "practiceIds": [
+        "chem-calc-1-1"
       ]
     },
     {
       "id": "lecture-2",
       "title": "Materials and structure",
       "minutes": 10,
-      "source": "Lecture 2, pages 3–36 of the supplied slide deck",
+      "source": "Lecture 2 · Slideshows_New.zip (November revision)",
       "overview": "Choose a material by its structure, environment and job, then explain the compromise.",
       "sections": [
         {
@@ -91,7 +105,11 @@
           "diagram": "materials",
           "recall": "Why is “all crystalline materials are brittle” an unsafe rule?",
           "modelAnswer": "Crystallinity describes order, not a universal mechanical response. Dislocation motion makes many crystalline metals ductile.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\text{Bonding + structure + environment}\\longrightarrow\\text{properties}",
+          "exerciseIds": [
+            "chem-abcd-2-1"
+          ]
         },
         {
           "title": "Select a grade, not just a family",
@@ -103,7 +121,9 @@
           "diagram": null,
           "recall": "Why might a designer choose 6061 even if 7075 is stronger?",
           "modelAnswer": "Weldability, corrosion conditions, cost and manufacturing can outweigh maximum strength.",
-          "checkId": "chem-check-2-1"
+          "checkId": "chem-check-2-1",
+          "formulaTex": "m=\\rho V,\\qquad \\text{specific strength}=\\frac{\\sigma}{\\rho}",
+          "exerciseIds": []
         },
         {
           "title": "Polymers and composites have different jobs",
@@ -115,7 +135,11 @@
           "diagram": null,
           "recall": "Why can a plastic part that survives a short test deform after months?",
           "modelAnswer": "Creep is time-dependent deformation under sustained load. A short strength test does not establish long-term dimensional stability.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\text{Check: load, temperature, fluid, time}",
+          "exerciseIds": [
+            "chem-quick-2"
+          ]
         },
         {
           "title": "Interfaces and curing",
@@ -127,41 +151,50 @@
           "diagram": "bond",
           "recall": "Why does drying fresh concrete too quickly reduce quality?",
           "modelAnswer": "Hydration needs water. Early drying interrupts hydration and can promote shrinkage cracking.",
-          "checkId": "chem-check-2-2"
+          "checkId": "chem-check-2-2",
+          "formulaTex": "w/c=\\frac{m_{\\mathrm{water}}}{m_{\\mathrm{cement}}}",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "Original application: 320 kg of cement is mixed at w/c = 0.50. How much water is required?",
         "walkthrough": [
-          "The ratio is by mass, not volume.",
-          "m_water = 0.50 × 320 = 160 kg.",
-          "Adding another 32 kg gives w/c = 192/320 = 0.60; it changes porosity and workability, not just convenience."
+          "\\(m_w=0.50(320)=160\\ \\mathrm{kg}\\). The ratio is by mass.",
+          "After adding 32 kg: \\(w/c=(160+32)/320=0.60\\). This changes porosity and workability."
         ]
       },
       "takeaways": [
         "Use a specific grade and service environment.",
         "Adhesion is at the interface; cohesion is within the adhesive.",
         "Concrete gains strength by hydration, not simple drying."
+      ],
+      "practiceIds": [
+        "chem-calc-2-1"
       ]
     },
     {
       "id": "lecture-3",
       "title": "Thermodynamics",
       "minutes": 10,
-      "source": "Lecture 3, pages 2–37 of the supplied slide deck",
+      "source": "Lecture 3 · Slideshows_New.zip (November revision)",
       "overview": "Keep energy balance, spontaneous direction and reaction speed separate. Practise Hess’s law with signs and phases.",
       "sections": [
         {
           "title": "Energy crosses a boundary",
           "paragraphs": [
             "Internal energy U is a state function: its change depends only on the endpoints. Heat q and work w describe energy transfer along a path. With the chemistry sign convention, heat entering and work done on the system are positive: ΔU = q + w. Expansion against a pressure gives negative work on the gas.",
-            "Enthalpy H = U + pV is convenient for constant-pressure processes. Under constant pressure with only pressure-volume work, the heat transferred equals ΔH. The first law still applies during reactions and phase changes; it is not limited to unchanged composition. A cycle returns the state variables to their starting values even though heat and work have crossed the boundary."
+            "Enthalpy H = U + pV is convenient for constant-pressure processes. Under constant pressure with only pressure-volume work, the heat transferred equals ΔH. The first law still applies during reactions and phase changes; it is not limited to unchanged composition. A cycle returns the state variables to their starting values even though heat and work have crossed the boundary.",
+            "For variable external pressure, use the work integral shown below; the shortcut \\(w=-p_{\\mathrm{ext}}\\Delta V\\) assumes constant external pressure. A cycle has \\(\\Delta U=0\\), so net work out equals net heat in. The Rankine sequence is pump → boiler → turbine → condenser."
           ],
           "formula": "ΔU = q + w; w = −p_ext ΔV; H = U + pV",
           "diagram": "energy",
           "recall": "Can a cycle deliver net work even though ΔU = 0?",
           "modelAnswer": "Yes. Net heat input balances net work output over the cycle; zero stored-energy change does not mean zero energy transfer.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\Delta U=q+w,\\quad w=-\\int p_{\\mathrm{ext}}\\,dV,\\quad H=U+pV",
+          "exerciseIds": [
+            "chem-abcd-3-1"
+          ]
         },
         {
           "title": "Entropy and useful direction",
@@ -173,19 +206,26 @@
           "diagram": null,
           "recall": "Why does an exothermic reaction not automatically proceed quickly?",
           "modelAnswer": "Enthalpy and Gibbs energy concern energy and direction; a kinetic activation barrier may still make the rate small.",
-          "checkId": "chem-check-3-1"
+          "checkId": "chem-check-3-1",
+          "formulaTex": "\\Delta G=\\Delta H-T\\Delta S,\\quad \\eta_C=1-\\frac{T_c}{T_h},\\quad Q=mL",
+          "exerciseIds": []
         },
         {
           "title": "Build a Hess calculation",
           "paragraphs": [
             "Balance the reaction before using formation enthalpies. Multiply each value by its stoichiometric coefficient, sum products and subtract reactants. The formation enthalpy of an element in its reference state is zero by convention, not its absolute enthalpy. Reverse a reaction and reverse its ΔH; multiply a reaction and multiply ΔH.",
-            "Keep phases explicit: liquid water and water vapour have different formation enthalpies. First find kJ per mole of reaction, then multiply by the amount burned. An exothermic reaction has negative ΔH, while the magnitude of heat released is positive. The slides use 1 atm as a reference; modern standard pressure is 1 bar. Use the stated table and conditions consistently."
+            "Keep phases explicit: liquid water and water vapour have different formation enthalpies. First find kJ per mole of reaction, then multiply by the amount burned. An exothermic reaction has negative ΔH, while the magnitude of heat released is positive. The slides use 1 atm as a reference; modern standard pressure is 1 bar. Use the stated table and conditions consistently.",
+            "Source check: page 24 contains three Gibbs-energy examples. Balance atoms first. The glucose example needs 6 O2; the glycine line is not balanced and its printed +40 kJ/mol is not a valid reaction Gibbs energy. The end exercise uses a clearly stated, balanced correction and the supplied illustrative formation values."
           ],
           "formula": "ΔrH° = ΣνΔfH°(products) − ΣνΔfH°(reactants)",
           "diagram": "hess",
           "recall": "A student subtracts products from reactants. What happens to the sign?",
           "modelAnswer": "The sign reverses. A combustion that should have negative reaction enthalpy may incorrectly appear endothermic.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\Delta_r H^\\circ=\\sum_{\\mathrm{products}}\\nu\\Delta_f H^\\circ-\\sum_{\\mathrm{reactants}}\\nu\\Delta_f H^\\circ",
+          "exerciseIds": [
+            "chem-quick-3"
+          ]
         },
         {
           "title": "Equilibrium is dynamic",
@@ -197,42 +237,53 @@
           "diagram": null,
           "recall": "Why does ammonia production not simply use the lowest possible temperature?",
           "modelAnswer": "Although equilibrium yield improves, reaction rate becomes too slow. Practical conditions balance both.",
-          "checkId": "chem-check-3-2"
+          "checkId": "chem-check-3-2",
+          "formulaTex": "\\mathrm{N_2+3H_2\\rightleftharpoons 2NH_3},\\qquad \\Delta H<0",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "Burn 0.500 kg propane to CO2(g) and H2O(l). M = 44.09 g/mol; formation enthalpies: propane −103.8, CO2 −393.5, H2O(l) −285.8 kJ/mol.",
         "walkthrough": [
-          "Balance C3H8 + 5 O2 → 3 CO2 + 4 H2O.",
-          "ΔrH = 3(−393.5) + 4(−285.8) − (−103.8) = −2219.9 kJ/mol.",
-          "n = 500/44.09 = 11.3404 mol.",
-          "Total ΔH = −25174.6 kJ; heat released has magnitude 25.175 MJ."
+          "Balance \\(\\mathrm{C_3H_8+5O_2\\to3CO_2+4H_2O(l)}\\).",
+          "\\(\\Delta_rH=3(-393.5)+4(-285.8)-(-103.8)=-2219.9\\ \\mathrm{kJ/mol}\\).",
+          "\\(n=500/44.09=11.3404\\ \\mathrm{mol}\\). Total \\(\\Delta H=-25.1746\\ \\mathrm{MJ}\\); the positive released-heat magnitude is 25.1746 MJ."
         ]
       },
       "takeaways": [
         "State functions depend on endpoints.",
         "Balance, preserve phases, then apply products minus reactants.",
         "A catalyst changes rate, not equilibrium."
+      ],
+      "practiceIds": [
+        "chem-slide-3-gibbs",
+        "chem-slide-3-propane",
+        "chem-slide-3-diamond"
       ]
     },
     {
       "id": "lecture-4",
       "title": "Reaction kinetics",
       "minutes": 10,
-      "source": "Lecture 4, pages 2–19 of the supplied slide deck",
+      "source": "Lecture 4 · Slideshows_New.zip (November revision)",
       "overview": "Explain the energy barrier, recover a concentration-time relation and solve an equilibrium table.",
       "sections": [
         {
           "title": "Collisions need a successful route",
           "paragraphs": [
             "A thermodynamically favourable reaction may wait behind an activation barrier. Reacting particles need appropriate encounters, enough energy and suitable orientation. Rate depends on the mechanism and conditions, not merely on whether products have lower energy.",
-            "A catalyst supplies a route with a lower activation barrier and is regenerated overall. It changes forward and reverse rates consistently, so it cannot change the energy difference between reactants and products or the final equilibrium constant. Homogeneous catalysis uses the same phase as reactants; heterogeneous catalysis often uses a solid surface contacted by gases or liquids."
+            "A catalyst supplies a route with a lower activation barrier and is regenerated overall. It changes forward and reverse rates consistently, so it cannot change the energy difference between reactants and products or the final equilibrium constant. Homogeneous catalysis uses the same phase as reactants; heterogeneous catalysis often uses a solid surface contacted by gases or liquids.",
+            "The revised lecture adds gas pressure: \\(pV=nRT\\). For a sealed rigid vessel, \\(p_2/p_1=T_2/T_1\\), using absolute pressure and kelvin. For an ideal gas, concentration is \\([\\mathrm A]=p_A/(RT)\\), not numerically identical to partial pressure. Surface area, diffusion and mixing can limit observed rates; gas reactions are not universally faster than liquid reactions."
           ],
           "formula": "rate = k[A]^a[B]^b; overall order = a + b",
           "diagram": "activation",
           "recall": "On the energy diagram, what changes with a catalyst and what stays fixed?",
           "modelAnswer": "The peak becomes lower. Reactant and product energy levels, and therefore their difference, stay fixed.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "v=k[\\mathrm A]^a[\\mathrm B]^b,\\qquad \\text{order}=a+b",
+          "exerciseIds": [
+            "chem-abcd-4-1"
+          ]
         },
         {
           "title": "Rate laws are measured",
@@ -244,7 +295,9 @@
           "diagram": "decay",
           "recall": "A first-order process halves twice. Is 0% left?",
           "modelAnswer": "No. Each half-life halves what remains: 100% → 50% → 25%.",
-          "checkId": "chem-check-4-1"
+          "checkId": "chem-check-4-1",
+          "formulaTex": "t=-\\frac{\\ln([\\mathrm A]/[\\mathrm A]_0)}{k},\\quad t_{1/2}=\\frac{\\ln2}{k}",
+          "exerciseIds": []
         },
         {
           "title": "An ICE table prevents guessing",
@@ -256,7 +309,11 @@
           "diagram": null,
           "recall": "If x = 0.030 mol/L dissociates, how much NO2 is formed?",
           "modelAnswer": "0.060 mol/L. The product coefficient is two, so its change is +2x.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "K_c=\\frac{(2x)^2}{c_0-x},\\qquad \\Delta G^\\circ=-RT\\ln K",
+          "exerciseIds": [
+            "chem-quick-4"
+          ]
         },
         {
           "title": "Connect kinetics to engines",
@@ -268,28 +325,34 @@
           "diagram": null,
           "recall": "Why can an excellent catalyst perform badly if reactants cannot reach its surface?",
           "modelAnswer": "Transport, rather than intrinsic chemistry, becomes rate-limiting; mixing and diffusion still matter.",
-          "checkId": "chem-check-4-2"
+          "checkId": "chem-check-4-2",
+          "formulaTex": "\\mathrm{2CO+O_2\\to2CO_2},\\quad \\mathrm{2NO+2CO\\to N_2+2CO_2}",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "A first-order reactant has k = 0.0100 s⁻¹. Find the time for 25% to remain.",
         "walkthrough": [
-          "Convert 25% to the fraction 0.25.",
-          "t = −ln(0.25)/0.0100 = 138.629 s.",
-          "The half-life is 69.3147 s. Two half-lives give 25%, which checks the result."
+          "Use the remaining fraction: \\(t=-\\ln(0.25)/0.0100=138.629\\ \\mathrm s\\).",
+          "Check: \\(t_{1/2}=\\ln(2)/0.0100=69.3147\\ \\mathrm s\\). Two half-lives leave one quarter."
         ]
       },
       "takeaways": [
         "Rate and equilibrium answer different questions.",
         "Use fractions, natural logarithms and consistent time units.",
         "An ICE-table product change includes its stoichiometric coefficient."
+      ],
+      "practiceIds": [
+        "chem-calc-new-gas-pressure",
+        "chem-slide-4-first-order",
+        "chem-slide-4-ice"
       ]
     },
     {
       "id": "lecture-5",
       "title": "Combustion and fuels",
       "minutes": 10,
-      "source": "Lecture 5, pages 2–34 of the supplied slide deck",
+      "source": "Lecture 5 · Slideshows_New.zip (November revision)",
       "overview": "Balance atoms, account for real air and distinguish the two heating-value conventions.",
       "sections": [
         {
@@ -302,77 +365,103 @@
           "diagram": "combustion",
           "recall": "Why is the theoretical air amount larger than the oxygen amount?",
           "modelAnswer": "Oxygen is only about 21% of dry air on a molar or volume basis. The rest enters largely as nitrogen.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\mathrm{C}_x\\mathrm{H}_y+\\left(x+\\frac y4\\right)\\mathrm{O}_2\\to x\\mathrm{CO}_2+\\frac y2\\mathrm{H_2O}",
+          "exerciseIds": [
+            "chem-abcd-5-1"
+          ]
         },
         {
           "title": "One fuel, two heating values",
           "paragraphs": [
             "HHV includes heat recovered when combustion water condenses to liquid. LHV leaves that water as vapour. Their difference includes the latent heat associated with water formed from hydrogen and moisture already present. Each kilogram of hydrogen produces about nine kilograms of water in complete combustion.",
-            "The lecture approximation uses 2500 kJ/kg for vaporisation. If H and moisture are supplied as percentages, divide their combined contribution by 100 once. HHV and LHV are positive heat magnitudes, whereas reaction enthalpy is negative for exothermic combustion. Heating values depend on reference conditions; use the problem data rather than memorising one value for all natural gas."
+            "The lecture approximation uses 2500 kJ/kg for vaporisation. If H and moisture are supplied as percentages, divide their combined contribution by 100 once. HHV and LHV are positive heat magnitudes, whereas reaction enthalpy is negative for exothermic combustion. Heating values depend on reference conditions; use the problem data rather than memorising one value for all natural gas.",
+            "Source check: pages 11 and 13 interchange HHV/LHV labels. Page 14 gives the consistent definition: HHV credits liquid-water condensation; LHV leaves water as vapour."
           ],
           "formula": "LHV = HHV − 2500(9H% + moisture%)/100 [kJ/kg]",
           "diagram": "heating",
           "recall": "Why can a condensing boiler be rated above 100% on an LHV basis?",
           "modelAnswer": "It recovers condensation heat excluded from the LHV denominator. Its efficiency on a consistent HHV basis remains below 100%.",
-          "checkId": "chem-check-5-1"
+          "checkId": "chem-check-5-1",
+          "formulaTex": "\\mathrm{LHV}=\\mathrm{HHV}-2500\\frac{9H_{\\%}+w_{\\%}}{100}\\quad[\\mathrm{kJ/kg}]",
+          "exerciseIds": []
         },
         {
           "title": "Mixing and losses set performance",
           "paragraphs": [
             "Solid fuels dry, release volatiles and burn the remaining char. Moisture consumes useful heat; ash requires handling. Liquid fuels need atomisation and evaporation, so droplet size affects mixing. Gases mix more readily but still require stable flames and an appropriate air ratio.",
-            "Incomplete combustion can yield CO, soot and unburned hydrocarbons. Extra air may improve burnout but heats more exhaust gas and increases stack losses. Adiabatic flame temperature assumes no heat loss; real flames are also affected by dissociation, reactant temperatures and mixture composition. High temperatures can stress materials and favour thermal NOx. Combustion efficiency and total machine efficiency are different measures."
+            "Incomplete combustion can yield CO, soot and unburned hydrocarbons. Extra air may improve burnout but heats more exhaust gas and increases stack losses. Adiabatic flame temperature assumes no heat loss; real flames are also affected by dissociation, reactant temperatures and mixture composition. High temperatures can stress materials and favour thermal NOx. Combustion efficiency and total machine efficiency are different measures.",
+            "For steam production, add sensible heating and latent heat before dividing by efficiency and fuel heating value. The revised lecture adds a full boiler example. Excess air is \\(100(\\lambda-1)\\%\\); \\(\\lambda\\) is a ratio, not a percentage. With fuel nitrogen neglected and complete combustion, flue-gas oxygen and nitrogen on the same basis give \\(\\lambda=21/(21-79y_{O_2}/y_{N_2})\\). The oxygen-only shortcut assumes dry gas and is less accurate."
           ],
           "formula": "useful heat = fuel mass × heating value × efficiency",
           "diagram": null,
           "recall": "Would unlimited excess air maximise boiler efficiency?",
           "modelAnswer": "No. It carries extra heat out with the exhaust and can cool the flame, even if oxygen is abundant.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "Q_{\\mathrm{useful}}=m_{\\mathrm{fuel}}H_u\\eta,\\qquad Q_{\\mathrm{steam}}=m[c_p(T_s-T_i)+L]",
+          "exerciseIds": [
+            "chem-quick-5"
+          ]
         },
         {
           "title": "Follow mass and momentum",
           "paragraphs": [
             "Steady incompressible flow obeys A1v1 = A2v2. For compressible gases use mass flow ρAv. Bernoulli relates pressure, speed and elevation in an ideal flow with the stated assumptions; it cannot account for a compressor’s shaft work by itself. A Pitot measurement compares stagnation and static pressure.",
-            "Air-breathing turbines take oxidiser from the atmosphere; rockets carry an oxidiser. Solid, liquid, hybrid and monopropellant systems make different compromises in storage, control and performance. Boilers aim to transfer heat, while engine nozzles exploit momentum. The common chemistry still begins with a balanced reaction and a clearly defined fuel basis."
+            "Air-breathing turbines take oxidiser from the atmosphere; rockets carry an oxidiser. Solid, liquid, hybrid and monopropellant systems make different compromises in storage, control and performance. Boilers aim to transfer heat, while engine nozzles exploit momentum. The common chemistry still begins with a balanced reaction and a clearly defined fuel basis.",
+            "Continuity conserves \\(\\rho Av\\). For steady incompressible flow, area times speed is constant. Bernoulli applies along a streamline without pump work or losses. An ideal incompressible Pitot tube uses \\(v=\\sqrt{2(p_0-p)/\\rho}\\). The lecture also adds slag: low-melting deposits can obstruct a grate and impair heat transfer; ash composition matters as well as quantity."
           ],
           "formula": "mass flow = ρAv; p + ρv²/2 + ρgh = constant (ideal flow)",
           "diagram": "flow",
           "recall": "Why does “half the area, twice the speed” need a density assumption?",
           "modelAnswer": "It follows from constant volume flow. If density changes, mass conservation requires ρAv, not just Av.",
-          "checkId": "chem-check-5-2"
+          "checkId": "chem-check-5-2",
+          "formulaTex": "\\dot m=\\rho Av,\\qquad p+\\frac{\\rho v^2}{2}+\\rho gh=\\text{constant}",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "A fuel has HHV 24000 kJ/kg, H = 5.0 mass% and moisture = 10.0 mass%. Find LHV and heat from 2 kg.",
         "walkthrough": [
-          "Water basis: (9 × 5 + 10)/100 = 0.55 kg water per kg fuel.",
-          "Correction = 2500 × 0.55 = 1375 kJ/kg.",
-          "LHV = 22625 kJ/kg. Two kilograms give 45250 kJ = 45.25 MJ before losses."
+          "Water per kg fuel: \\((9\\times5+10)/100=0.55\\ \\mathrm{kg/kg}\\).",
+          "Condensation correction: \\(2500(0.55)=1375\\ \\mathrm{kJ/kg}\\).",
+          "\\(\\mathrm{LHV}=24000-1375=22625\\ \\mathrm{kJ/kg}\\). For 2 kg, \\(Q=45250\\ \\mathrm{kJ}=45.25\\ \\mathrm{MJ}\\) before losses."
         ]
       },
       "takeaways": [
         "Balance C and H first, then O.",
         "HHV includes condensation; LHV excludes it.",
         "More air is a trade-off, not an unlimited benefit."
+      ],
+      "practiceIds": [
+        "chem-slide-5-lhv",
+        "chem-calc-new-boiler",
+        "chem-calc-new-excess-air",
+        "chem-calc-new-bernoulli"
       ]
     },
     {
       "id": "lecture-6",
       "title": "Motor fuels and lubricants",
       "minutes": 10,
-      "source": "Lecture 6, pages 2–43 of the supplied slide deck",
+      "source": "Lecture 6 · Slideshows_New.zip (November revision)",
       "overview": "Separate ignition quality, volatility and lubrication; practise the lecture’s viscosity-index calculation.",
       "sections": [
         {
           "title": "Refining separates and transforms",
           "paragraphs": [
             "Distillation separates crude-oil fractions by boiling behaviour. Reduced-pressure distillation lets heavy fractions boil at lower temperature and avoids unwanted decomposition. Cracking deliberately breaks long molecules; hydrocracking also uses hydrogen. Reforming and isomerisation change molecular structures to improve gasoline blending quality. Sulfur removal reduces pollution and protects downstream catalysts.",
-            "Sweet and sour describe sulfur content, not how easily crude burns. Fermentation produces bioethanol; transesterification of oils with methanol produces fatty-acid methyl esters and glycerol. E and B blend labels describe different biofuel families. Compare energy per mass and per volume separately; a high specific energy by mass may coexist with poor storage density."
+            "Sweet and sour describe sulfur content, not how easily crude burns. Fermentation produces bioethanol; transesterification of oils with methanol produces fatty-acid methyl esters and glycerol. E and B blend labels describe different biofuel families. Compare energy per mass and per volume separately; a high specific energy by mass may coexist with poor storage density.",
+            "The revised opening distinguishes sweet and sour crude by sulfur content. Vacuum distillation lowers the boiling temperature of heavy fractions to limit thermal cracking. Hydrotreatment removes heteroatoms; catalytic reforming, isomerisation and alkylation improve gasoline blending components in different ways. Bioethanol comes from fermentation; biodiesel typically comes from transesterification of oils/fats. Bio-origin alone does not establish compatibility or lifecycle emissions."
           ],
           "formula": "distillation: separation; cracking: chemical conversion",
           "diagram": "refining",
           "recall": "Does a distillation tower break every long hydrocarbon into shorter ones?",
           "modelAnswer": "No. It primarily separates by volatility. Cracking is a separate conversion process.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\text{Distillation}\\to\\text{separation};\\quad\\text{cracking}\\to\\text{conversion}",
+          "exerciseIds": [
+            "chem-abcd-6-1"
+          ]
         },
         {
           "title": "Octane and cetane answer opposite needs",
@@ -384,7 +473,9 @@
           "diagram": null,
           "recall": "Why is high octane not a substitute for a diesel cetane requirement?",
           "modelAnswer": "The ratings measure different combustion behaviour for different engine principles.",
-          "checkId": "chem-check-6-1"
+          "checkId": "chem-check-6-1",
+          "formulaTex": "\\text{Octane: knock resistance}\\quad\\text{Cetane: ignition quality}",
+          "exerciseIds": []
         },
         {
           "title": "Aviation fuel has a different service envelope",
@@ -396,7 +487,11 @@
           "diagram": null,
           "recall": "Does a 38°C flash point mean fuel spontaneously ignites at 38°C?",
           "modelAnswer": "No. Flash-point testing uses an ignition source. Autoignition is a different condition.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "T_{\\mathrm{freeze}}\\ne T_{\\mathrm{flash}}\\ne T_{\\mathrm{autoignition}}",
+          "exerciseIds": [
+            "chem-quick-6"
+          ]
         },
         {
           "title": "Lubricants are engineered fluid systems",
@@ -408,28 +503,32 @@
           "diagram": "viscosity",
           "recall": "Can two oils have the same hot viscosity but different viscosity indices?",
           "modelAnswer": "Yes. Their low-temperature viscosities and temperature sensitivity can differ.",
-          "checkId": "chem-check-6-2"
+          "checkId": "chem-check-6-2",
+          "formulaTex": "\\mathrm{VI}=100\\frac{L-U}{L-H}\\quad(\\text{stated classic range})",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "Use the classic VI relation with L = 160, H = 110 and U = 125 mm²/s.",
         "walkthrough": [
-          "L − U = 35 and L − H = 50 in matching units.",
-          "VI = (35/50) × 100 = 70.",
-          "VI is a dimensionless index, not 70 mm²/s or a percentage oil composition."
+          "\\(\\mathrm{VI}=100\\frac{160-125}{160-110}=70\\).",
+          "The index is dimensionless, not a viscosity or a percentage of oil composition."
         ]
       },
       "takeaways": [
         "Octane, cetane and heating value are different.",
         "Flash point does not mean autoignition.",
         "VI measures temperature sensitivity; NLGI measures grease consistency."
+      ],
+      "practiceIds": [
+        "chem-slide-6-vi"
       ]
     },
     {
       "id": "lecture-7",
       "title": "Water technology",
       "minutes": 10,
-      "source": "Lecture 7, pages 2–31 of the supplied slide deck",
+      "source": "Lecture 7 · Slideshows_New.zip (November revision)",
       "overview": "Match treatment to the impurity, then convert dissolved salts into hardness and lime demand.",
       "sections": [
         {
@@ -442,7 +541,11 @@
           "diagram": "water",
           "recall": "Why might clear tap water still be unsuitable for a high-pressure boiler?",
           "modelAnswer": "Dissolved hardness and oxygen can cause scale and corrosion even when the water looks clear.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\text{Appearance}\\ne\\text{dissolved composition}\\ne\\text{microbial quality}",
+          "exerciseIds": [
+            "chem-abcd-7-1"
+          ]
         },
         {
           "title": "Build a treatment train",
@@ -454,7 +557,9 @@
           "diagram": null,
           "recall": "Why remove turbidity before final disinfection?",
           "modelAnswer": "Particles can protect microorganisms or interfere with the disinfection process.",
-          "checkId": "chem-check-7-1"
+          "checkId": "chem-check-7-1",
+          "formulaTex": "\\text{Coagulate}\\to\\text{flocculate}\\to\\text{settle}\\to\\text{filter}\\to\\text{disinfect}",
+          "exerciseIds": []
         },
         {
           "title": "Hardness is an equivalent concentration",
@@ -466,40 +571,51 @@
           "diagram": "hardness",
           "recall": "Why is 100 mg/L NaCl excluded from this hardness total?",
           "modelAnswer": "Its cation is sodium, not a hardness-causing calcium or magnesium ion.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "c_{\\mathrm{CaO,eq}}=56\\sum_i\\frac{c_i}{M_i}\\quad[\\mathrm{mg/L}]",
+          "exerciseIds": [
+            "chem-quick-7"
+          ]
         },
         {
           "title": "Softening is not full desalination",
           "paragraphs": [
             "Sodium-cycle ion exchange replaces Ca2+ and Mg2+ with Na+; it reduces hardness while leaving dissolved ions. Regeneration restores resin capacity. Reverse osmosis uses pressure and a membrane to divide feed into lower-salt permeate and concentrated reject. Degassing addresses dissolved gases; pH adjustment influences corrosion and precipitation.",
-            "For the lecture’s idealised lime-dosing relation, carbonate hardness KK, magnesium hardness MgK and free CO2 are in mmol/L. The pure CaO dose is 56(KK + MgK + CO2) g/m³. Multiply by treated volume and divide by reagent purity fraction for the commercial mass. This simplified calculation is a study model; real treatment design also needs water chemistry and process control."
+            "The revised lecture uses a simplified pure-CaO dosing model with carbonate hardness CH and free carbon dioxide in mmol/L. Multiply their sum by 56 to obtain g/m³ of CaO equivalent. Multiply by treated volume and divide by active reagent fraction for a commercial mass. The earlier additional magnesium correction is retained only in exercises that explicitly state it; real treatment also needs water chemistry and process control.",
+            "Updated page 28 uses CH = 2.2 mmol CaO/L and free CO2 = 0.3 mmol/L, with no separate magnesium correction in its simplified model. Use D = 56(CH + CO2). Earlier practice with an explicit MgK term remains a separate assumption set. The requested dose is pure CaO equivalent; lime milk is a Ca(OH)2 suspension, so actual slurry mass additionally needs composition and purity."
           ],
-          "formula": "CaO dose = 56(KK + MgK + CO2) g/m³",
+          "formula": "CaO dose = 56(CH + free CO2) g/m³, for the revised example",
           "diagram": null,
           "recall": "At 80% purity, should the delivered reagent mass be smaller or larger?",
           "modelAnswer": "Larger. Divide the pure demand by 0.80 because only that fraction is active CaO.",
-          "checkId": "chem-check-7-2"
+          "checkId": "chem-check-7-2",
+          "formulaTex": "D_{\\mathrm{CaO}}=56(\\mathrm{CH}+c_{\\mathrm{CO_2}})\\quad[\\mathrm{g/m^3}]",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "Water contains 162 mg/L Ca(HCO3)2, 60 mg/L MgSO4 and 100 mg/L NaCl. Use molar masses 162 and 120 g/mol, and CaO 56 g/mol.",
         "walkthrough": [
-          "Calcium bicarbonate: 162/162 = 1.00 mmol/L → 56 mg CaO/L temporary hardness.",
-          "Magnesium sulfate: 60/120 = 0.50 mmol/L → 28 mg CaO/L permanent hardness.",
-          "NaCl adds no hardness. Total = 56 + 28 = 84 mg CaO/L."
+          "Temporary hardness: \\((162/162)56=56\\ \\mathrm{mg\\ CaO/L}\\).",
+          "Permanent hardness: \\((60/120)56=28\\ \\mathrm{mg\\ CaO/L}\\).",
+          "NaCl contributes no hardness: \\(H=56+28=84\\ \\mathrm{mg\\ CaO/L}\\)."
         ]
       },
       "takeaways": [
         "Choose treatment for the specific contaminant.",
         "Hardness equivalents require a shared reporting basis.",
         "Divide pure reagent demand by purity, not multiply."
+      ],
+      "practiceIds": [
+        "chem-slide-7-hardness",
+        "chem-slide-7-lime-new"
       ]
     },
     {
       "id": "lecture-8",
       "title": "Electrochemistry and batteries",
       "minutes": 10,
-      "source": "Lecture 8, pages 2–34 of the supplied slide deck",
+      "source": "Lecture 8 · Slideshows_New.zip (November revision)",
       "overview": "Follow electrons outside the cell and ions inside it; connect potential, charge, mass and stored energy.",
       "sections": [
         {
@@ -512,7 +628,11 @@
           "diagram": "cell",
           "recall": "Why can a battery not keep supplying current through the wire if ions cannot move inside?",
           "modelAnswer": "Charge separation would build up. Both electronic and ionic paths are needed to sustain the coupled reactions.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\text{Anode: oxidation}\\qquad\\text{Cathode: reduction}",
+          "exerciseIds": [
+            "chem-abcd-8-1"
+          ]
         },
         {
           "title": "Potential describes driving force",
@@ -524,7 +644,9 @@
           "diagram": null,
           "recall": "What happens to E° when every coefficient in a cell reaction is doubled?",
           "modelAnswer": "E° stays the same. n and ΔG° both double, preserving E° = −ΔG°/(nF).",
-          "checkId": "chem-check-8-1"
+          "checkId": "chem-check-8-1",
+          "formulaTex": "E=E^\\circ-\\frac{RT}{nF}\\ln Q,\\qquad\\Delta G=-nFE",
+          "exerciseIds": []
         },
         {
           "title": "Faraday links electrical charge to chemical amount",
@@ -536,7 +658,11 @@
           "diagram": null,
           "recall": "A student uses 2 hours directly with current in amperes. What conversion is missing?",
           "modelAnswer": "Convert 2 h to 7200 s, or consistently convert F to Ah/mol. Ampere-seconds are coulombs.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "Q=It,\\qquad m=\\frac{ItM}{nF},\\qquad F\\approx96485\\ \\mathrm{C/mol}",
+          "exerciseIds": [
+            "chem-quick-8"
+          ]
         },
         {
           "title": "A battery pack is more than its capacity",
@@ -548,29 +674,33 @@
           "diagram": "pack",
           "recall": "Two identical 3.2 V, 10 Ah cells are in series. Why is capacity not 20 Ah?",
           "modelAnswer": "The same charge passes through both cells. Voltage becomes 6.4 V, capacity stays 10 Ah and energy becomes about 64 Wh.",
-          "checkId": "chem-check-8-2"
+          "checkId": "chem-check-8-2",
+          "formulaTex": "E_{\\mathrm{Wh}}\\approx V C_{\\mathrm{Ah}},\\quad V_{\\mathrm{series}}=\\sum_i V_i",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "Deposit copper from Cu2+ at 2.00 A for 30.0 min, 100% current efficiency. M = 63.55 g/mol, F = 96485 C/mol.",
         "walkthrough": [
-          "Cu2+ + 2e− → Cu, so n = 2.",
-          "t = 1800 s; Q = 2 × 1800 = 3600 C.",
-          "m = 3600 × 63.55/(2 × 96485) = 1.18557 g.",
-          "At 90% efficiency the deposited mass would be 1.06702 g."
+          "\\(\\mathrm{Cu^{2+}+2e^-\\to Cu}\\) requires two electrons per atom.",
+          "\\(t=30(60)=1800\\ \\mathrm s\\); \\(Q=2(1800)=3600\\ \\mathrm C\\).",
+          "\\(m=\\frac{3600(63.55)}{2(96485)}=1.18557\\ \\mathrm g\\). At 90% efficiency, multiply by 0.90 to obtain 1.06702 g."
         ]
       },
       "takeaways": [
         "Anode/cathode are reaction definitions.",
         "Q/F counts moles of electrons, not metal atoms.",
         "Ah, Wh and W are different physical quantities."
+      ],
+      "practiceIds": [
+        "chem-slide-8-sodium"
       ]
     },
     {
       "id": "lecture-9",
       "title": "Corrosion and protection",
       "minutes": 10,
-      "source": "Lecture 9, pages 2–31 of the supplied slide deck",
+      "source": "Lecture 9 · Slideshows_New.zip (November revision)",
       "overview": "Identify where metal dissolves, select a protection mechanism and convert corrosion current into penetration.",
       "sections": [
         {
@@ -583,7 +713,11 @@
           "diagram": "corrosion",
           "recall": "Which region loses metal: the anode or the oxygen-reducing cathode?",
           "modelAnswer": "The anodic region loses metal by oxidation; the cathodic region consumes the electrons.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\mathrm{Fe\\to Fe^{2+}+2e^-},\\quad\\mathrm{O_2+2H_2O+4e^-\\to4OH^-}",
+          "exerciseIds": [
+            "chem-abcd-9-1"
+          ]
         },
         {
           "title": "Recognise local failure",
@@ -595,7 +729,9 @@
           "diagram": null,
           "recall": "Why can a small pit be more dangerous than a larger area of shallow uniform rust?",
           "modelAnswer": "It concentrates penetration and stress in one location and can perforate a wall while total mass loss remains small.",
-          "checkId": "chem-check-9-1"
+          "checkId": "chem-check-9-1",
+          "formulaTex": "\\text{Local damage}\\ne\\text{average wall loss}",
+          "exerciseIds": []
         },
         {
           "title": "Protect by interrupting the cause",
@@ -607,41 +743,52 @@
           "diagram": null,
           "recall": "Why is zinc useful even when a galvanized coating has a small scratch?",
           "modelAnswer": "Electrically connected zinc can supply sacrificial oxidation and keep the exposed steel cathodic in the electrolyte.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\text{Sacrificial anode oxidises}\\longrightarrow\\text{cathodic structure}",
+          "exerciseIds": [
+            "chem-quick-9"
+          ]
         },
         {
           "title": "Turn a measurement into a rate",
           "paragraphs": [
             "A mass-loss test gives average penetration from Δm/(ρAt). Electrochemical current density gives mass loss per area through Faraday’s law: j t M/(nF). Dividing by density gives thickness. Keep area, mass and time units consistent; g/cm² divided by g/cm³ produces cm, not mm.",
-            "At the corrosion potential, anodic and cathodic partial currents balance even though dissolution continues. Nernst predicts equilibrium potential, not corrosion rate. The lecture’s current-density example does not require standard ion concentrations once j is already measured. Uniform current and 100% dissolution efficiency are modelling assumptions, not proof that a real structure corrodes uniformly."
+            "At the corrosion potential, anodic and cathodic partial currents balance even though dissolution continues. Nernst predicts equilibrium potential, not corrosion rate. The lecture’s current-density example does not require standard ion concentrations once j is already measured. Uniform current and 100% dissolution efficiency are modelling assumptions, not proof that a real structure corrodes uniformly.",
+            "The revised worked solution makes the units explicit: \\(1\\ \\mathrm{A\\,h}=3600\\ \\mathrm C\\). Current density must be multiplied by the selected area to obtain current. A penetration rate from Faraday’s law assumes uniform attack and a stated dissolution efficiency; it cannot predict the deepest pit."
           ],
           "formula": "thickness = j t M/(nFρ); 1 cm = 10 mm",
           "diagram": null,
           "recall": "Does zero net external current prove zero corrosion?",
           "modelAnswer": "No. Equal anodic and cathodic partial currents can sustain corrosion locally with no external current.",
-          "checkId": "chem-check-9-2"
+          "checkId": "chem-check-9-2",
+          "formulaTex": "d=\\frac{jtM}{nF\\rho},\\qquad1\\ \\mathrm{cm}=10\\ \\mathrm{mm}",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "Aluminium dissolves uniformly at 0.100 mA/cm² for 365 days. M = 27.0 g/mol, n = 3, ρ = 2.70 g/cm³, F = 96500 C/mol.",
         "walkthrough": [
-          "j = 0.000100 A/cm² and t = 31536000 s.",
-          "Charge per area = 3153.6 C/cm².",
-          "Mass per area = 3153.6 × 27/(3 × 96500) = 0.294118 g/cm².",
-          "Thickness = 0.294118/2.70 = 0.108933 cm = 1.08933 mm per year."
+          "\\(j=0.000100\\ \\mathrm{A/cm^2}\\); \\(t=31536000\\ \\mathrm s\\).",
+          "\\(Q/A=jt=3153.6\\ \\mathrm{C/cm^2}\\).",
+          "\\(m/A=\\frac{3153.6(27)}{3(96500)}=0.294118\\ \\mathrm{g/cm^2}\\).",
+          "\\(d=0.294118/2.70=0.108933\\ \\mathrm{cm}=1.08933\\ \\mathrm{mm}\\) in one year."
         ]
       },
       "takeaways": [
         "Anodic metal dissolves.",
         "A passive film differs from porous rust.",
         "Current density gives rate; Nernst gives equilibrium potential."
+      ],
+      "practiceIds": [
+        "chem-slide-9-penetration",
+        "chem-slide-9-nernst"
       ]
     },
     {
       "id": "lecture-10",
       "title": "Coal technology",
       "minutes": 10,
-      "source": "Lecture 10, pages 2–26 of the supplied slide deck",
+      "source": "Lecture 10 · Slideshows_New.zip (November revision)",
       "overview": "Distinguish coal analysis and conversion routes, then solve ash balances and theoretical gas yields.",
       "sections": [
         {
@@ -654,7 +801,11 @@
           "diagram": "coal",
           "recall": "Why must moisture and ash percentages use the same reporting basis?",
           "modelAnswer": "Adding a dry-basis percentage to an as-received percentage mixes denominators and breaks the mass balance.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\mathrm{FC}_{\\%}=100-w_{\\%}-\\mathrm{VM}_{\\%}-\\mathrm{ash}_{\\%}",
+          "exerciseIds": [
+            "chem-abcd-10-1"
+          ]
         },
         {
           "title": "Three different conversion objectives",
@@ -666,7 +817,9 @@
           "diagram": "gasification",
           "recall": "Why is gasification not the same as completely burning coal?",
           "modelAnswer": "Gasification deliberately preserves chemical energy in CO and H2; complete combustion largely produces CO2 and water.",
-          "checkId": "chem-check-10-1"
+          "checkId": "chem-check-10-1",
+          "formulaTex": "\\mathrm{2C+O_2\\to2CO},\\qquad\\mathrm{C+H_2O\\to CO+H_2}",
+          "exerciseIds": []
         },
         {
           "title": "From syngas to liquids",
@@ -678,7 +831,11 @@
           "diagram": null,
           "recall": "What does the nitrogen in air do to producer-gas volume in the ideal model?",
           "modelAnswer": "It passes through as a diluent and contributes to total gas volume even though it supplies no CO or H2.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "n\\mathrm{CO}+(2n+1)\\mathrm{H_2}\\to\\mathrm{C}_n\\mathrm{H}_{2n+2}+n\\mathrm{H_2O}",
+          "exerciseIds": [
+            "chem-quick-10"
+          ]
         },
         {
           "title": "Use two conservation equations",
@@ -690,29 +847,36 @@
           "diagram": null,
           "recall": "If the clean-coal ash fraction exceeds the feed ash fraction, is that the intended enrichment?",
           "modelAnswer": "No. Washing for ash removal should lower the ash fraction of the valuable product; recheck the stream labels.",
-          "checkId": "chem-check-10-2"
+          "checkId": "chem-check-10-2",
+          "formulaTex": "C+R=F,\\qquad a_C C+a_R R=a_F F",
+          "exerciseIds": []
         }
       ],
       "worked": {
-        "prompt": "Wash 1000 kg coal containing 25% ash into clean coal with 10% ash and reject with 65% ash.",
+        "prompt": "Guided variant: wash 1500 kg coal containing 24% ash into clean coal with 8% ash and reject with 68% ash.",
         "walkthrough": [
-          "Let clean mass be C and reject R. C + R = 1000.",
-          "0.10C + 0.65R = 250.",
-          "Substitute C = 1000 − R: 0.55R = 150, so R = 272.727 kg and C = 727.273 kg.",
-          "Check ash: 72.727 + 177.273 = 250 kg."
+          "\\(C+R=1500\\) and \\(0.08C+0.68R=360\\).",
+          "Substitute \\(C=1500-R\\): \\(0.60R=240\\), so \\(R=400\\ \\mathrm{kg}\\), \\(C=1100\\ \\mathrm{kg}\\).",
+          "Ash check: \\(88+272=360\\ \\mathrm{kg}\\)."
         ]
       },
       "takeaways": [
         "Proximate and ultimate analyses are different.",
         "State normal-volume conditions and include inert nitrogen when applicable.",
         "Conserve total mass and ash independently."
+      ],
+      "practiceIds": [
+        "chem-slide-10-wash",
+        "chem-slide-10-producer",
+        "chem-slide-10-watergas",
+        "chem-slide-10-mixedgas"
       ]
     },
     {
       "id": "lecture-11",
       "title": "Nuclear technology",
       "minutes": 10,
-      "source": "Lecture 11, pages 2–23 of the supplied slide deck",
+      "source": "Lecture 11 · Slideshows_New.zip (November revision)",
       "overview": "Trace energy from nuclei to electricity, distinguish reactor components and practise exponential decay.",
       "sections": [
         {
@@ -725,7 +889,11 @@
           "diagram": "decay",
           "recall": "After three half-lives, what fraction of the original parent isotope remains?",
           "modelAnswer": "One eighth, or 12.5%. Each half-life acts on what remains.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\frac{N}{N_0}=2^{-t/t_{1/2}},\\qquad A=\\lambda N",
+          "exerciseIds": [
+            "chem-abcd-11-1"
+          ]
         },
         {
           "title": "Control neutrons and remove heat",
@@ -737,7 +905,9 @@
           "diagram": "reactor",
           "recall": "Why are inserted control rods not a replacement for cooling?",
           "modelAnswer": "They suppress the chain reaction, but decay heat remains and must still be removed.",
-          "checkId": "chem-check-11-1"
+          "checkId": "chem-check-11-1",
+          "formulaTex": "k_{\\mathrm{eff}}<1:\\text{decrease};\\quad k_{\\mathrm{eff}}=1:\\text{steady};\\quad k_{\\mathrm{eff}}>1:\\text{increase}",
+          "exerciseIds": []
         },
         {
           "title": "Compare the heat paths",
@@ -749,7 +919,11 @@
           "diagram": null,
           "recall": "Where does turbine steam form in a PWR compared with a BWR?",
           "modelAnswer": "In the secondary steam generator for a PWR; in the reactor vessel for a BWR.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\text{Reactor heat}\\to\\text{steam}\\to\\text{turbine}\\to\\text{generator}",
+          "exerciseIds": [
+            "chem-quick-11"
+          ]
         },
         {
           "title": "Think through the whole fuel cycle",
@@ -761,28 +935,32 @@
           "diagram": null,
           "recall": "Why cannot an activity in Bq be converted directly to a dose in Gy without more information?",
           "modelAnswer": "Dose depends on radiation energy, geometry, absorption and the mass receiving energy, not just decay count.",
-          "checkId": "chem-check-11-2"
+          "checkId": "chem-check-11-2",
+          "formulaTex": "1\\ \\mathrm{Bq}=1\\ \\mathrm{s^{-1}},\\qquad1\\ \\mathrm{Gy}=1\\ \\mathrm{J/kg}",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "Original extension: a parent isotope has a 6 h half-life and initial activity 800 Bq. Ignore daughter activity. Find its activity after 18 h.",
         "walkthrough": [
-          "Number of half-lives = 18/6 = 3.",
-          "Remaining fraction = 2⁻³ = 0.125.",
-          "Parent activity = 800 × 0.125 = 100 Bq. Activity falls with parent population under these assumptions."
+          "Number of half-lives: \\(18/6=3\\).",
+          "\\(A=800\\times2^{-3}=100\\ \\mathrm{Bq}\\). Under the stated assumptions, parent activity follows parent population."
         ]
       },
       "takeaways": [
         "Fission and fusion are different.",
         "Moderator slows; rods absorb; coolant removes heat.",
         "Shutdown does not eliminate decay heat."
+      ],
+      "practiceIds": [
+        "chem-calc-11-1"
       ]
     },
     {
       "id": "lecture-12",
       "title": "Jet engines and chemistry",
       "minutes": 10,
-      "source": "Lecture 12, pages 2–10 of the supplied slide deck",
+      "source": "Lecture 12 · retained from Slideshows(1).zip; not included in the new archive",
       "overview": "Connect fuel chemistry to the core flow, bypass flow, shaft work and thrust.",
       "sections": [
         {
@@ -795,7 +973,11 @@
           "diagram": "turbofan",
           "recall": "A bypass ratio of 5 means what fraction of inlet air enters the core?",
           "modelAnswer": "One sixth, not one fifth. Five bypass units plus one core unit make six total.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\mathrm{BPR}=\\frac{\\dot m_b}{\\dot m_c},\\qquad\\dot m_{\\mathrm{total}}=\\dot m_c+\\dot m_b",
+          "exerciseIds": [
+            "chem-abcd-12-1"
+          ]
         },
         {
           "title": "Pressure rise can have different causes",
@@ -807,7 +989,9 @@
           "diagram": "flow",
           "recall": "Why can total temperature rise across the compressor without combustion?",
           "modelAnswer": "Shaft work adds energy to the air. Heat release is not the only way to increase its energy.",
-          "checkId": "chem-check-12-1"
+          "checkId": "chem-check-12-1",
+          "formulaTex": "\\dot m=\\rho Av,\\qquad\\dot m_{\\mathrm{core,out}}=\\dot m_{\\mathrm{core,air}}+\\dot m_{\\mathrm{fuel}}",
+          "exerciseIds": []
         },
         {
           "title": "Release heat and preserve the hardware",
@@ -819,7 +1003,11 @@
           "diagram": "combustion",
           "recall": "How can you catch the printed water-coefficient error without memorising a formula?",
           "modelAnswer": "Count hydrogen atoms on both sides. y hydrogen atoms require y/2 water molecules, not 2y.",
-          "checkId": null
+          "checkId": null,
+          "formulaTex": "\\mathrm{C}_x\\mathrm{H}_y+\\left(x+\\frac y4\\right)\\mathrm O_2\\to x\\mathrm{CO_2}+\\frac y2\\mathrm{H_2O}",
+          "exerciseIds": [
+            "chem-quick-12"
+          ]
         },
         {
           "title": "Extract shaft work, then accelerate exhaust",
@@ -831,22 +1019,26 @@
           "diagram": null,
           "recall": "What does the turbine supply to the fan, and where did that energy originate?",
           "modelAnswer": "It supplies shaft work, extracted from hot gas whose enthalpy was increased by fuel combustion.",
-          "checkId": "chem-check-12-2"
+          "checkId": "chem-check-12-2",
+          "formulaTex": "F\\approx\\dot m_c(V_c-V_0)+\\dot m_b(V_b-V_0)",
+          "exerciseIds": []
         }
       ],
       "worked": {
         "prompt": "Original extension: total air flow 120 kg/s, BPR 5, V0 = 200 m/s, core exit 500 m/s, bypass exit 260 m/s. Neglect fuel mass and pressure thrust.",
         "walkthrough": [
-          "Core = 120/(1 + 5) = 20 kg/s; bypass = 100 kg/s.",
-          "Core thrust = 20(500 − 200) = 6000 N.",
-          "Bypass thrust = 100(260 − 200) = 6000 N.",
-          "Total = 12000 N. Equal thrust contributions do not imply equal mass flows."
+          "\\(\\dot m_c=120/(1+5)=20\\ \\mathrm{kg/s}\\), \\(\\dot m_b=100\\ \\mathrm{kg/s}\\).",
+          "Core thrust: \\(20(500-200)=6000\\ \\mathrm N\\). Bypass thrust: \\(100(260-200)=6000\\ \\mathrm N\\).",
+          "\\(F=12000\\ \\mathrm N\\). Equal thrust contributions need not imply equal mass flow."
         ]
       },
       "takeaways": [
         "BPR uses bypass divided by core.",
         "Compressor work and combustor heat both add energy.",
         "State the momentum-model assumptions before calculating."
+      ],
+      "practiceIds": [
+        "chem-calc-12-1"
       ]
     }
   ],
@@ -7239,6 +7431,1372 @@
         "Momentum thrust is mass flow times the velocity increment. It scales linearly with that increment, unlike kinetic energy, which involves squared speed."
       ],
       "visual": null
+    },
+    {
+      "id": "chem-quick-1",
+      "title": "Convert mass to amount",
+      "topic": "Fundamentals",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. A water sample has mass 27.0 g and molar mass 18.0 g/mol. Find the amount.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "amount",
+          "label": "Amount",
+          "kind": "numeric",
+          "unit": "mol",
+          "options": [],
+          "expected": "1.5",
+          "explanation": "\\(n=m/M=27/18=1.50\\ \\mathrm{mol}\\). Mass units cancel.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(n=m/M=27/18=1.50\\ \\mathrm{mol}\\). Mass units cancel.",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-atom",
+        "title": "Convert mass to amount",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-2",
+      "title": "A concrete mix by mass",
+      "topic": "Materials and structure",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. Use 240 kg cement at a water/cement mass ratio of 0.45. Find the water mass.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "water",
+          "label": "Water mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "108",
+          "explanation": "\\(m_w=0.45\\times240=108\\ \\mathrm{kg}\\). A mass ratio is dimensionless.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(m_w=0.45\\times240=108\\ \\mathrm{kg}\\). A mass ratio is dimensionless.",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-materials",
+        "title": "A concrete mix by mass",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-3",
+      "title": "Heat and expansion work",
+      "topic": "Thermodynamics",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. A gas absorbs 180 J and does 65 J of work on its surroundings. Find its internal-energy change using the chemistry sign convention.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "energy",
+          "label": "Change in internal energy",
+          "kind": "numeric",
+          "unit": "J",
+          "options": [],
+          "expected": "115",
+          "explanation": "\\(\\Delta U=q+w=180-65=115\\ \\mathrm J\\). Work on the system is negative here.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(\\Delta U=q+w=180-65=115\\ \\mathrm J\\). Work on the system is negative here.",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-energy",
+        "title": "Heat and expansion work",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-4",
+      "title": "Absolute temperature matters",
+      "topic": "Reaction kinetics",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. A sealed rigid ideal-gas vessel is at 2.00 bar absolute and 300 K. It warms to 360 K. Find the final pressure.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "pressure",
+          "label": "Final absolute pressure",
+          "kind": "numeric",
+          "unit": "bar",
+          "options": [],
+          "expected": "2.4",
+          "explanation": "\\(p_2=p_1T_2/T_1=2\\times360/300=2.40\\ \\mathrm{bar}\\).",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(p_2=p_1T_2/T_1=2\\times360/300=2.40\\ \\mathrm{bar}\\).",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-gas-pressure",
+        "title": "Absolute temperature matters",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-5",
+      "title": "Useful heat, not fuel energy",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. A heater burns 0.50 kg fuel of LHV 40 MJ/kg at 80% efficiency. Find useful heat.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "heat",
+          "label": "Useful heat",
+          "kind": "numeric",
+          "unit": "MJ",
+          "options": [],
+          "expected": "16",
+          "explanation": "\\(Q=0.50\\times40\\times0.80=16.0\\ \\mathrm{MJ}\\). The remaining input is lost.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(Q=0.50\\times40\\times0.80=16.0\\ \\mathrm{MJ}\\). The remaining input is lost.",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-boiler",
+        "title": "Useful heat, not fuel energy",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-6",
+      "title": "Read a viscosity index",
+      "topic": "Motor fuels and lubricants",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. Use the classic VI relation with L = 150, H = 100 and U = 120 mm²/s at 40°C for matched 100°C viscosity. Find VI.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "vi",
+          "label": "Viscosity index",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "60",
+          "explanation": "\\(\\mathrm{VI}=100(150-120)/(150-100)=60\\). VI has no viscosity unit.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(\\mathrm{VI}=100(150-120)/(150-100)=60\\). VI has no viscosity unit.",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-viscosity",
+        "title": "Read a viscosity index",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-7",
+      "title": "Hardness equivalent",
+      "topic": "Water technology",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. A water contains 0.75 mmol Ca2+/L and no other hardness ions. Express hardness as mg CaO/L. Use M(CaO) = 56 mg/mmol.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "hardness",
+          "label": "CaO-equivalent hardness",
+          "kind": "numeric",
+          "unit": "mg/L",
+          "options": [],
+          "expected": "42",
+          "explanation": "\\(c_{eq}=0.75\\times56=42\\ \\mathrm{mg/L}\\). This is an equivalent, not dissolved CaO.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(c_{eq}=0.75\\times56=42\\ \\mathrm{mg/L}\\). This is an equivalent, not dissolved CaO.",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-hardness",
+        "title": "Hardness equivalent",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-8",
+      "title": "Charge before mass",
+      "topic": "Electrochemistry and batteries",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. An electrolytic cell carries 2.5 A for 12 minutes. Find the passed charge.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "charge",
+          "label": "Charge",
+          "kind": "numeric",
+          "unit": "C",
+          "options": [],
+          "expected": "1800",
+          "explanation": "\\(Q=It=2.5\\times(12\\times60)=1800\\ \\mathrm C\\).",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(Q=It=2.5\\times(12\\times60)=1800\\ \\mathrm C\\).",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-cell",
+        "title": "Charge before mass",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-9",
+      "title": "Current from a surface",
+      "topic": "Corrosion and protection",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. Uniform corrosion current density is 0.40 mA/cm² over 25 cm². Find total current in A.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "current",
+          "label": "Total current",
+          "kind": "numeric",
+          "unit": "A",
+          "options": [],
+          "expected": "0.01",
+          "explanation": "\\(I=jA=0.40\\times25=10\\ \\mathrm{mA}=0.010\\ \\mathrm A\\).",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(I=jA=0.40\\times25=10\\ \\mathrm{mA}=0.010\\ \\mathrm A\\).",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-corrosion",
+        "title": "Current from a surface",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-10",
+      "title": "Close a coal analysis",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. On the same mass basis: moisture 12%, volatile matter 28%, ash 15%. Find fixed carbon by difference.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "carbon",
+          "label": "Fixed carbon",
+          "kind": "numeric",
+          "unit": "%",
+          "options": [],
+          "expected": "45",
+          "explanation": "\\(\\mathrm{FC}=100-12-28-15=45\\%\\). Do not mix dry and as-received bases.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(\\mathrm{FC}=100-12-28-15=45\\%\\). Do not mix dry and as-received bases.",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-coal",
+        "title": "Close a coal analysis",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-11",
+      "title": "Two half-lives",
+      "topic": "Nuclear technology",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. Parent activity is initially 960 Bq. Half-life is 3 h. Ignore daughters. Find activity after 6 h.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "activity",
+          "label": "Remaining activity",
+          "kind": "numeric",
+          "unit": "Bq",
+          "options": [],
+          "expected": "240",
+          "explanation": "\\(A=960\\times2^{-6/3}=240\\ \\mathrm{Bq}\\).",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(A=960\\times2^{-6/3}=240\\ \\mathrm{Bq}\\).",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-decay",
+        "title": "Two half-lives",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-quick-12",
+      "title": "Split a turbofan stream",
+      "topic": "Jet engines and chemistry",
+      "difficulty": "Developing",
+      "prompt": "Original quick calculation. Total airflow is 120 kg/s and bypass/core ratio is 5. Find core airflow.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "core",
+          "label": "Core airflow",
+          "kind": "numeric",
+          "unit": "kg/s",
+          "options": [],
+          "expected": "20",
+          "explanation": "\\(\\dot m_c=120/(1+5)=20\\ \\mathrm{kg/s}\\).",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(\\dot m_c=120/(1+5)=20\\ \\mathrm{kg/s}\\).",
+        "Check the unit and explain which quantity was held fixed before moving on."
+      ],
+      "visual": {
+        "kind": "chem-turbofan",
+        "title": "Split a turbofan stream",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-3-gibbs",
+      "title": "Audit three Gibbs-energy examples",
+      "topic": "Thermodynamics",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 3, page 24 (balance corrections). Use illustrative formation Gibbs energies in kJ/mol: CO2 −394, H2O −228, glucose −910, NH3 −16, CH4 −50, methylamine +32, glycine −370; H2 and O2 zero. Find reaction Gibbs energies for the BALANCED reactions: 6CO2 + 6H2O → C6H12O6 + 6O2; NH3 + CH4 → CH3NH2 + H2; NH3 + 2CO2 + 3H2 → NH2CH2COOH + 2H2O. Use these supplied values consistently, without inferring unspecified phases. The last reaction corrects an unbalanced source line.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "glucose",
+          "label": "Glucose reaction ΔG",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "2822",
+          "explanation": "Products minus reactants; include six waters and six carbon dioxides.",
+          "points": 1
+        },
+        {
+          "id": "amine",
+          "label": "Methylamine reaction ΔG",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "98",
+          "explanation": "32 − (−16 − 50).",
+          "points": 1
+        },
+        {
+          "id": "glycine",
+          "label": "Corrected glycine reaction ΔG",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "-22",
+          "explanation": "The balanced correction needs two CO2 and two product waters. The printed +40 is for an unbalanced line.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "First conserve C, H, O and N. Only then use \\(\\Delta_rG^\\circ=\\sum\\nu\\Delta_fG^\\circ(\\mathrm{products})-\\sum\\nu\\Delta_fG^\\circ(\\mathrm{reactants})\\).",
+        "Glucose: \\(-910-6(-394)-6(-228)=2822\\ \\mathrm{kJ/mol}\\). Positive means non-spontaneous under the stated standard model; external energy can drive it.",
+        "Methylamine: \\(32-(-16)-(-50)=98\\ \\mathrm{kJ/mol}\\).",
+        "Corrected glycine: \\(-370+2(-228)-(-16)-2(-394)=-22\\ \\mathrm{kJ/mol}\\). This is a corrected teaching exercise, not endorsement of the slide’s unbalanced +40 result."
+      ],
+      "visual": {
+        "kind": "chem-hess",
+        "title": "Audit three Gibbs-energy examples",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-3-propane",
+      "title": "One kilogram of propane",
+      "topic": "Thermodynamics",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 3, page 25. Completely burn 1.000 kg propane (M = 44.09 g/mol) to CO2(g) and H2O(l). Formation enthalpies: propane −103.8, CO2 −393.5, H2O(l) −285.8, O2 zero kJ/mol. Find molar reaction enthalpy and the positive magnitude of heat released.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "enthalpy",
+          "label": "Molar reaction enthalpy",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "-2219.8999999999996",
+          "explanation": "Balance C3H8 + 5O2 → 3CO2 + 4H2O(l).",
+          "points": 1
+        },
+        {
+          "id": "heat",
+          "label": "Heat released",
+          "kind": "numeric",
+          "unit": "MJ",
+          "options": [],
+          "expected": "50.34928555227942",
+          "explanation": "Convert 1 kg to 1000 g, then kJ to MJ.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(\\mathrm{C_3H_8+5O_2\\to3CO_2+4H_2O(l)}\\). The water phase determines the answer.",
+        "\\(\\Delta_rH=3(-393.5)+4(-285.8)-(-103.8)=-2219.9\\ \\mathrm{kJ/mol}\\).",
+        "\\(n=1000/44.09=22.6809\\ \\mathrm{mol}\\); \\(Q_{\\mathrm{released}}=-n\\Delta_rH=50.3493\\ \\mathrm{MJ}\\). A released-heat magnitude is positive; the reaction enthalpy is negative."
+      ],
+      "visual": {
+        "kind": "chem-hess",
+        "title": "One kilogram of propane",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-3-diamond",
+      "title": "Keep the earlier Hess example",
+      "topic": "Thermodynamics",
+      "difficulty": "Developing",
+      "prompt": "Earlier lecture 3, page 36; retained extra practice. Combustion to the same CO2 product releases 393.5 kJ/mol from graphite and 395.4 kJ/mol from diamond. Find ΔH for graphite → diamond.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "enthalpy",
+          "label": "Graphite to diamond ΔH",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "1.9",
+          "explanation": "Reverse diamond combustion and add graphite combustion.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Write \\(\\mathrm{C_{graphite}+O_2\\to CO_2}\\), \\(\\Delta H=-393.5\\). Reverse diamond combustion: \\(\\mathrm{CO_2\\to C_{diamond}+O_2}\\), \\(\\Delta H=+395.4\\).",
+        "Cancel identical species: \\(\\Delta H=-393.5+395.4=+1.9\\ \\mathrm{kJ/mol}\\)."
+      ],
+      "visual": {
+        "kind": "chem-hess",
+        "title": "Keep the earlier Hess example",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-calc-new-gas-pressure",
+      "title": "Heating a sealed gas cylinder",
+      "topic": "Reaction kinetics",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 4, page 8. A sealed rigid ideal-gas cylinder starts at 10.0 bar ABSOLUTE and 20°C. It warms to 100°C. Find both absolute temperatures and final pressure. Interpret the source pressure as absolute; a gauge reading would require adding atmospheric pressure first.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "t1",
+          "label": "Initial absolute temperature",
+          "kind": "numeric",
+          "unit": "K",
+          "options": [],
+          "expected": "293.15",
+          "explanation": "Add 273.15.",
+          "points": 1
+        },
+        {
+          "id": "t2",
+          "label": "Final absolute temperature",
+          "kind": "numeric",
+          "unit": "K",
+          "options": [],
+          "expected": "373.15",
+          "explanation": "Add 273.15.",
+          "points": 1
+        },
+        {
+          "id": "pressure",
+          "label": "Final absolute pressure",
+          "kind": "numeric",
+          "unit": "bar",
+          "options": [],
+          "expected": "12.728978338734438",
+          "explanation": "Fixed amount and volume: p/T is constant.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Convert first: \\(T_1=293.15\\ \\mathrm K\\), \\(T_2=373.15\\ \\mathrm K\\).",
+        "\\(p_1V=nRT_1\\), \\(p_2V=nRT_2\\). Divide to cancel n, R and V.",
+        "\\(p_2=10\\frac{373.15}{293.15}=12.7290\\ \\mathrm{bar}\\). Using 100/20 would incorrectly predict five times the pressure."
+      ],
+      "visual": {
+        "kind": "chem-gas-pressure",
+        "title": "Heating a sealed gas cylinder",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-4-first-order",
+      "title": "Cyclobutane decomposition",
+      "topic": "Reaction kinetics",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 4, page 21. At 450°C a first-order reaction has k = 8.2 × 10⁻³ s⁻¹. Find the time for cyclobutane to reach 20% of its initial concentration, in seconds and minutes.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "seconds",
+          "label": "Time",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "196.2729161505",
+          "explanation": "Use the remaining fraction, not the decomposed 80%.",
+          "points": 1
+        },
+        {
+          "id": "minutes",
+          "label": "Time in minutes",
+          "kind": "numeric",
+          "unit": "min",
+          "options": [],
+          "expected": "3.2712152691750003",
+          "explanation": "Divide seconds by 60.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\([A]/[A]_0=e^{-kt}\\), hence \\(t=-\\ln(0.20)/0.0082\\).",
+        "\\(t=196.273\\ \\mathrm s=3.27122\\ \\mathrm{min}\\). The units of k determine the time unit. Temperature is already accounted for in the given k."
+      ],
+      "visual": {
+        "kind": "chem-decay",
+        "title": "Cyclobutane decomposition",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-4-ice",
+      "title": "Build an equilibrium ICE table",
+      "topic": "Reaction kinetics",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 4, page 22. N2O4 ⇌ 2NO2 has Kc = 4.63 × 10⁻³ at 25°C, using concentrations in mol/L. Initially [N2O4] = 1.00 mol/L and [NO2] = 0. Find x (N2O4 dissociated), and both equilibrium concentrations. Keep at least four significant figures: the slide rounds x too early.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "x",
+          "label": "Dissociated N2O4",
+          "kind": "numeric",
+          "unit": "mol/L",
+          "options": [],
+          "expected": "0.03344822388194401",
+          "explanation": "Solve 4x²/(1−x) = 0.00463 using the positive physical root.",
+          "points": 1
+        },
+        {
+          "id": "n2o4",
+          "label": "Equilibrium N2O4",
+          "kind": "numeric",
+          "unit": "mol/L",
+          "options": [],
+          "expected": "0.966551776118056",
+          "explanation": "Subtract x from the initial 1.00.",
+          "points": 1
+        },
+        {
+          "id": "no2",
+          "label": "Equilibrium NO2",
+          "kind": "numeric",
+          "unit": "mol/L",
+          "options": [],
+          "expected": "0.06689644776388802",
+          "explanation": "Stoichiometry produces 2x.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(\\begin{array}{c|cc}&\\mathrm{N_2O_4}&\\mathrm{NO_2}\\\\\\hline I&1&0\\\\ C&-x&+2x\\\\ E&1-x&2x\\end{array}\\)",
+        "\\(K_c=(2x)^2/(1-x)\\), so \\(4x^2+0.00463x-0.00463=0\\).",
+        "The physical root is x = 0.03344822 mol/L; N2O4 = 0.96655178, NO2 = 0.06689645 mol/L. Reject the negative root. Substitute the unrounded values back into Kc; the source’s 0.066 NO2 is prematurely rounded."
+      ],
+      "visual": {
+        "kind": "chem-equilibrium",
+        "title": "Build an equilibrium ICE table",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-5-lhv",
+      "title": "Tatabánya coal: from HHV to LHV",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 5, page 35. Use the stated HHV = 22,600 kJ/kg, hydrogen 4.70 mass%, moisture 14.5 mass%, and vaporisation correction 2500 kJ/kg water. Find total water per kg fuel and LHV. Keep the supplied heating-value basis consistent.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "water",
+          "label": "Water per kg fuel",
+          "kind": "numeric",
+          "unit": "kg/kg",
+          "options": [],
+          "expected": "0.568",
+          "explanation": "Hydrogen yields 9 × 0.047 kg water; add 0.145 moisture.",
+          "points": 1
+        },
+        {
+          "id": "lhv",
+          "label": "Lower heating value",
+          "kind": "numeric",
+          "unit": "kJ/kg",
+          "options": [],
+          "expected": "21180",
+          "explanation": "Subtract 2500 × 0.568 from 22600.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "On a 1 kg fuel basis, \\(m_w=9(0.047)+0.145=0.568\\ \\mathrm{kg}\\).",
+        "\\(\\Delta H=2500(0.568)=1420\\ \\mathrm{kJ/kg}\\); \\(\\mathrm{LHV}=22600-1420=21180\\ \\mathrm{kJ/kg}\\).",
+        "LHV omits condensation recovery. The subtraction is about 6.3% of HHV for this fuel; it is not a universal percentage."
+      ],
+      "visual": {
+        "kind": "chem-heating",
+        "title": "Tatabánya coal: from HHV to LHV",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-calc-new-boiler",
+      "title": "Fuel for hourly steam production",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 5, page 36. Produce 2000 kg/h saturated steam at 168°C (6.5 bar gauge) from water at 15°C. Use average cp = 4.181 kJ/(kg K), latent heat 2048 kJ/kg, coal heating value 15.0 MJ/kg and overall efficiency 68%. Find hourly sensible heat, total useful heat and coal consumption. Use the supplied steam data; no steam-table lookup is needed.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "sensible",
+          "label": "Sensible heat per hour",
+          "kind": "numeric",
+          "unit": "MJ",
+          "options": [],
+          "expected": "1279.386",
+          "explanation": "m cp ΔT, converted from kJ to MJ.",
+          "points": 1
+        },
+        {
+          "id": "useful",
+          "label": "Total useful heat per hour",
+          "kind": "numeric",
+          "unit": "MJ",
+          "options": [],
+          "expected": "5375.386",
+          "explanation": "Add sensible and latent heat.",
+          "points": 1
+        },
+        {
+          "id": "coal",
+          "label": "Hourly coal mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "526.9986274509804",
+          "explanation": "Divide useful heat by efficiency and heating value.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(Q_s=2000(4.181)(168-15)=1279386\\ \\mathrm{kJ}=1279.386\\ \\mathrm{MJ}\\).",
+        "\\(Q_L=2000(2048)=4096\\ \\mathrm{MJ}\\). Add: \\(Q=5375.386\\ \\mathrm{MJ}\\).",
+        "\\(Q_{\\mathrm{fuel}}=5375.386/0.68=7904.9794\\ \\mathrm{MJ}\\). Then \\(m=7904.9794/15=526.9986\\ \\mathrm{kg/h}\\).",
+        "The source rounds intermediate heat values (and has a small multiplication discrepancy); using its stated constants gives about 527 kg/h. Dividing by efficiency increases the required input."
+      ],
+      "visual": {
+        "kind": "chem-boiler",
+        "title": "Fuel for hourly steam production",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-calc-new-excess-air",
+      "title": "Excess air from wet flue gas",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 5, page 37. Wet flue-gas volume percentages: CO2 10.78%, H2O 13.55%, N2 73.48%, O2 1.77%. Assume complete combustion, no fuel nitrogen, and air with 21% O2 / 79% N2. Use the exact oxygen/nitrogen ratio method to find lambda and percentage excess air. The reported components sum to 99.58% due to source rounding; their O2/N2 ratio is sufficient.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "lambda",
+          "label": "Excess-air factor",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "1.0996472474612509",
+          "explanation": "λ = 21/(21 − 79 × O2/N2), with both gases on the same basis.",
+          "points": 1
+        },
+        {
+          "id": "excess",
+          "label": "Excess air",
+          "kind": "numeric",
+          "unit": "%",
+          "options": [],
+          "expected": "9.964724746125086",
+          "explanation": "Percentage above stoichiometric is 100(λ − 1), not 100λ.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "From nitrogen, incoming oxygen is \\(y_{N_2}(21/79)\\). Subtract residual oxygen to obtain oxygen consumed.",
+        "\\(\\lambda=\\frac{21}{21-79(1.77/73.48)}\\approx1.09965\\). Hence excess air is about \\(9.965\\%\\).",
+        "Do not insert wet-gas oxygen directly into the dry oxygen-only shortcut. The slide’s direct shortcut gives about 9.2%, rounded there to 10%; the exact ratio method is the requested answer."
+      ],
+      "visual": {
+        "kind": "chem-excess-air",
+        "title": "Excess air from wet flue gas",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-calc-new-bernoulli",
+      "title": "Pressure in a rising pipe",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 5, page 28 (numerical diagram). Steady incompressible lossless water flow: p1 = 150000 Pa, v1 = 5.0 m/s, h1 = 0; v2 = 10 m/s, h2 = 2.0 m; density 1000 kg/m³ and g = 9.8 m/s². Find A2/A1 from continuity and p2 from Bernoulli. Use the same pressure reference at both stations.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "ratio",
+          "label": "Area ratio A2/A1",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "0.5",
+          "explanation": "A1 v1 = A2 v2.",
+          "points": 1
+        },
+        {
+          "id": "pressure",
+          "label": "Downstream pressure",
+          "kind": "numeric",
+          "unit": "Pa",
+          "options": [],
+          "expected": "92900",
+          "explanation": "p2 = p1 + ρ(v1²−v2²)/2 + ρg(h1−h2).",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(A_2/A_1=v_1/v_2=5/10=0.50\\).",
+        "\\(p_2=150000+\\frac{1000}{2}(25-100)+1000(9.8)(0-2)=92900\\ \\mathrm{Pa}\\).",
+        "Both acceleration and increased elevation reduce static pressure here. Real friction would cause an additional pressure loss."
+      ],
+      "visual": {
+        "kind": "chem-pipe",
+        "title": "Pressure in a rising pipe",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-6-vi",
+      "title": "The lecture oil’s viscosity index",
+      "topic": "Motor fuels and lubricants",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 6, page 32. Oil viscosity is 126 mm²/s at 40°C and 11.6 mm²/s at 100°C. Matching reference oils have L = 166 and H = 119.5 mm²/s at 40°C. Use the classic VI formula to find the index.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "vi",
+          "label": "Viscosity index",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "86.02150537634408",
+          "explanation": "Use U = 126, not the 100°C viscosity.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(U=126\\), \\(L=166\\), \\(H=119.5\\); the 100°C value selects the matching references.",
+        "\\(\\mathrm{VI}=100\\frac{166-126}{166-119.5}=86.0215\\). It is dimensionless and is not an SAE grade."
+      ],
+      "visual": {
+        "kind": "chem-viscosity",
+        "title": "The lecture oil’s viscosity index",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-7-hardness",
+      "title": "Separate temporary and permanent hardness",
+      "topic": "Water technology",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 7, page 27. Water contains Ca(HCO3)2 243 mg/L, MgSO4 90 mg/L and NaCl 120 mg/L. Use molar masses 162, 120 and CaO 56 g/mol. Find temporary, permanent and total hardness as mg CaO/L.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "temporary",
+          "label": "Temporary hardness",
+          "kind": "numeric",
+          "unit": "mg/L",
+          "options": [],
+          "expected": "84",
+          "explanation": "243/162 = 1.5 mmol/L; multiply by 56.",
+          "points": 1
+        },
+        {
+          "id": "permanent",
+          "label": "Permanent hardness",
+          "kind": "numeric",
+          "unit": "mg/L",
+          "options": [],
+          "expected": "42",
+          "explanation": "90/120 = 0.75 mmol/L; multiply by 56.",
+          "points": 1
+        },
+        {
+          "id": "total",
+          "label": "Total hardness",
+          "kind": "numeric",
+          "unit": "mg/L",
+          "options": [],
+          "expected": "126",
+          "explanation": "Add calcium and magnesium equivalents; NaCl does not cause hardness.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(c_{\\mathrm{Ca}}=243/162=1.50\\ \\mathrm{mmol/L}\\); \\(H_T=1.50(56)=84\\ \\mathrm{mg\\ CaO/L}\\).",
+        "\\(c_{\\mathrm{Mg}}=90/120=0.75\\ \\mathrm{mmol/L}\\); \\(H_P=42\\ \\mathrm{mg\\ CaO/L}\\).",
+        "\\(H=84+42=126\\ \\mathrm{mg\\ CaO/L}\\). Sodium chloride changes dissolved salts but not Ca/Mg hardness."
+      ],
+      "visual": {
+        "kind": "chem-hardness",
+        "title": "Separate temporary and permanent hardness",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-7-lime-new",
+      "title": "The revised decarbonisation example",
+      "topic": "Water technology",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 7, page 28. Use the lecture’s simplified pure-CaO-equivalent model: D = 56(CH + free CO2) g/m³. CH = 2.2 mmol CaO/L; free CO2 = 0.3 mmol/L; flow = 1000 m³/day. Find dose and daily pure CaO mass. No separate Mg correction is specified in this version.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "dose",
+          "label": "Pure CaO-equivalent dose",
+          "kind": "numeric",
+          "unit": "g/m3",
+          "options": [],
+          "expected": "140",
+          "explanation": "56 × (2.2 + 0.3).",
+          "points": 1
+        },
+        {
+          "id": "daily",
+          "label": "Daily pure CaO equivalent",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "140",
+          "explanation": "140 g/m³ × 1000 m³/day ÷ 1000 g/kg.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(D=56(2.2+0.3)=140\\ \\mathrm{g/m^3}\\). Numerically, 1 mg/L equals 1 g/m³.",
+        "\\(m=140(1000)/1000=140\\ \\mathrm{kg/day}\\).",
+        "This is pure CaO equivalent, not wet slurry mass. For commercial reagent divide by the active mass fraction; lime milk contains slaked Ca(OH)2 and water. The older MgK exercise uses different stated assumptions."
+      ],
+      "visual": {
+        "kind": "chem-hardness",
+        "title": "The revised decarbonisation example",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-8-sodium",
+      "title": "Sodium from the lecture electrolyser",
+      "topic": "Electrochemistry and batteries",
+      "difficulty": "Developing",
+      "prompt": "Unchanged lecture 8, page 12. Molten NaCl is electrolysed at 10000 A for 2.00 h with 100% current efficiency. Use M(Na) = 23 g/mol, F = 96487 C/mol. Find total charge and sodium mass in kg.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "charge",
+          "label": "Passed charge",
+          "kind": "numeric",
+          "unit": "C",
+          "options": [],
+          "expected": "72000000",
+          "explanation": "10000 × 2 × 3600.",
+          "points": 1
+        },
+        {
+          "id": "mass",
+          "label": "Sodium mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "17.162933866738523",
+          "explanation": "One electron per Na; convert grams to kg.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(\\mathrm{Na^++e^-\\to Na}\\), so \\(n=1\\).",
+        "\\(Q=10000(2)(3600)=72000000\\ \\mathrm C\\).",
+        "\\(m=\\frac{QM}{nF}=\\frac{72000000(23)}{96487}=17162.934\\ \\mathrm g\\approx17.163\\ \\mathrm{kg}\\). This model is molten salt, not aqueous electrolysis."
+      ],
+      "visual": {
+        "kind": "chem-cell",
+        "title": "Sodium from the lecture electrolyser",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-9-penetration",
+      "title": "Annual aluminium penetration",
+      "topic": "Corrosion and protection",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 9, page 30. Uniform aluminium dissolution: j = 1.00 mA/cm², density 2.70 g/cm³, M = 27.0 g/mol, n = 3, F = 96500 C/mol, 365 days/year, 100% dissolution efficiency. Use 1 cm². Find annual charge, mass loss and penetration.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "charge",
+          "label": "Annual charge per 1 cm²",
+          "kind": "numeric",
+          "unit": "C",
+          "options": [],
+          "expected": "31536",
+          "explanation": "0.001 A × 365 × 24 × 3600 s.",
+          "points": 1
+        },
+        {
+          "id": "mass",
+          "label": "Annual mass per 1 cm²",
+          "kind": "numeric",
+          "unit": "g",
+          "options": [],
+          "expected": "2.941181347150259",
+          "explanation": "Apply m = QM/(nF).",
+          "points": 1
+        },
+        {
+          "id": "depth",
+          "label": "Annual penetration",
+          "kind": "numeric",
+          "unit": "mm",
+          "options": [],
+          "expected": "10.893264248704664",
+          "explanation": "Divide mass by density and area; cm to mm.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(Q=0.001(365)(24)(3600)=31536\\ \\mathrm C\\).",
+        "\\(m=31536(27)/(3\\times96500)=2.94118\\ \\mathrm g\\).",
+        "\\(d=\\frac{2.94118}{2.70(1)}=1.08933\\ \\mathrm{cm}=10.8933\\ \\mathrm{mm/year}\\). This average model does not bound local pit depth."
+      ],
+      "visual": {
+        "kind": "chem-corrosion",
+        "title": "Annual aluminium penetration",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-9-nernst",
+      "title": "Nonstandard copper–zinc cell",
+      "topic": "Corrosion and protection",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 9, page 31. At 25°C: E°Cu = +0.34 V, E°Zn = −0.76 V; [Zn2+] = 0.50, [Cu2+] = 0.15 mol/L. Treat activities ideally. Use E = E° − (0.059/2) log10(Q) for Zn + Cu2+ → Zn2+ + Cu. Find E°, Q and E.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "standard",
+          "label": "Standard cell voltage",
+          "kind": "numeric",
+          "unit": "V",
+          "options": [],
+          "expected": "1.1",
+          "explanation": "Cathode reduction potential minus anode reduction potential.",
+          "points": 1
+        },
+        {
+          "id": "quotient",
+          "label": "Reaction quotient",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "3.3333333333333335",
+          "explanation": "Omit pure solids.",
+          "points": 1
+        },
+        {
+          "id": "voltage",
+          "label": "Cell voltage",
+          "kind": "numeric",
+          "unit": "V",
+          "options": [],
+          "expected": "1.0845750770142302",
+          "explanation": "Use base-10 logarithm and the given constant.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(E^\\circ=0.34-(-0.76)=1.10\\ \\mathrm V\\).",
+        "\\(Q=[\\mathrm{Zn^{2+}}]/[\\mathrm{Cu^{2+}}]=0.50/0.15=3.33333\\).",
+        "\\(E=1.10-\\frac{0.059}{2}\\log_{10}(3.33333)=1.08458\\ \\mathrm V\\). This equilibrium voltage does not specify corrosion rate."
+      ],
+      "visual": {
+        "kind": "chem-cell",
+        "title": "Nonstandard copper–zinc cell",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-10-wash",
+      "title": "Wash the lecture coal sample",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Lecture 10, page 23 (same example in both archives). Separate 1000 kg coal containing 25.0% ash into clean coal with 10.0% ash and reject with 65.0% ash. No other mass streams. Find both product masses.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "clean",
+          "label": "Clean coal mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "727.2727272727273",
+          "explanation": "Use total mass and ash balances.",
+          "points": 1
+        },
+        {
+          "id": "reject",
+          "label": "Reject mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "272.7272727272727",
+          "explanation": "Reject carries the excess ash.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(C+R=1000\\), \\(0.10C+0.65R=250\\).",
+        "Substitute \\(C=1000-R\\): \\(0.55R=150\\), so \\(R=272.727\\ \\mathrm{kg}\\) and \\(C=727.273\\ \\mathrm{kg}\\).",
+        "Check ash: \\(0.10(727.273)+0.65(272.727)=250\\ \\mathrm{kg}\\)."
+      ],
+      "visual": {
+        "kind": "chem-coal-wash",
+        "title": "Wash the lecture coal sample",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-10-producer",
+      "title": "Producer gas from ten tonnes",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Lecture 10, page 24 (rounding corrected). Coal mass 10.0 tonnes, carbon 55.0 mass%. Convert carbon completely using 2C + O2 → 2CO; other coal matter is inert. Dry air is 21% O2 and 79% N2; M(C) = 12 kg/kmol; normal molar volume 22.41 Nm³/kmol. Find CO, required air and total CO + N2 volumes. Keep full precision until the end.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "co",
+          "label": "CO volume",
+          "kind": "numeric",
+          "unit": "Nm3",
+          "options": [],
+          "expected": "10271.25",
+          "explanation": "One kmol carbon gives one kmol CO.",
+          "points": 1
+        },
+        {
+          "id": "air",
+          "label": "Required air",
+          "kind": "numeric",
+          "unit": "Nm3",
+          "options": [],
+          "expected": "24455.35714285714",
+          "explanation": "Half as many kmol O2 as carbon; divide by 0.21.",
+          "points": 1
+        },
+        {
+          "id": "total",
+          "label": "Total dry producer gas",
+          "kind": "numeric",
+          "unit": "Nm3",
+          "options": [],
+          "expected": "29590.982142857145",
+          "explanation": "CO plus nitrogen from the supplied air.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(m_C=10000(0.55)=5500\\ \\mathrm{kg}\\); \\(n_C=5500/12=458.3333\\ \\mathrm{kmol}\\).",
+        "\\(V_{CO}=458.3333(22.41)=10271.25\\ \\mathrm{Nm^3}\\); \\(V_{air}=24455.3571\\ \\mathrm{Nm^3}\\).",
+        "Inert nitrogen = 19319.7321 Nm³; total = 29590.9821 Nm³. The slide changes rounded CO values in its final line; compute from the original givens, not the printed 2.98 × 10⁴ shortcut."
+      ],
+      "visual": {
+        "kind": "chem-gasification",
+        "title": "Producer gas from ten tonnes",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-10-watergas",
+      "title": "Water gas from ten tonnes",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Lecture 10, page 25. Use 10.0 tonnes coal containing 55.0% carbon; other matter is inert. Reaction C + H2O → CO + H2; all carbon reacts. M(C) = 12 kg/kmol and normal molar volume 22.41 Nm³/kmol. Find carbon amount and total dry water-gas volume.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "carbon",
+          "label": "Carbon amount",
+          "kind": "numeric",
+          "unit": "kmol",
+          "options": [],
+          "expected": "458.3333333333333",
+          "explanation": "5500 kg divided by 12 kg/kmol.",
+          "points": 1
+        },
+        {
+          "id": "gas",
+          "label": "Total CO + H2",
+          "kind": "numeric",
+          "unit": "Nm3",
+          "options": [],
+          "expected": "20542.5",
+          "explanation": "Two kmol product per kmol carbon.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(n_C=10000(0.55)/12=458.3333\\ \\mathrm{kmol}\\).",
+        "\\(V_{CO}=V_{H_2}=10271.25\\ \\mathrm{Nm^3}\\); total \\(20542.5\\ \\mathrm{Nm^3}\\). Unlike producer gas with air, this ideal steam-only product has no added nitrogen."
+      ],
+      "visual": {
+        "kind": "chem-gasification",
+        "title": "Water gas from ten tonnes",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
+    },
+    {
+      "id": "chem-slide-10-mixedgas",
+      "title": "Balance the gasifier heat",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Lecture 10, page 26 (reaction bases made explicit). Use the lecture’s simplified heat values on consistent bases: 2C + O2 → 2CO releases 246 kJ per mol O2; C + H2O → CO + H2 consumes 118.6 kJ per mol steam. Ignore heat losses and sensible heat. Air is 21% O2; normal molar volume 22.41 Nm³/kmol; M(H2O) = 18 kg/kmol. Find steam/O2 molar ratio and steam mass per normal cubic metre of air.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "ratio",
+          "label": "Steam per mol O2",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "2.0741989881956155",
+          "explanation": "Equate released and absorbed heat.",
+          "points": 1
+        },
+        {
+          "id": "steam",
+          "label": "Steam per normal air volume",
+          "kind": "numeric",
+          "unit": "kg/Nm3",
+          "options": [],
+          "expected": "0.34986488957516404",
+          "explanation": "Use matching kmol bases for mass and gas volume.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "\\(246n_{O_2}=118.6n_{H_2O}\\), hence \\(n_{H_2O}/n_{O_2}=2.07420\\).",
+        "For 1 kmol oxygen: steam mass \\(=2.07420(18)\\ \\mathrm{kg}\\); air volume \\(=22.41/0.21\\ \\mathrm{Nm^3}\\).",
+        "\\(m_{steam}/V_{air}=\\frac{246}{118.6}\\frac{18(0.21)}{22.41}=0.349865\\ \\mathrm{kg/Nm^3}\\). These are the specified teaching heat values, not a full gasifier design balance."
+      ],
+      "visual": {
+        "kind": "chem-gasification",
+        "title": "Balance the gasifier heat",
+        "caption": "Concept schematic; not to scale.",
+        "values": {},
+        "samples": [],
+        "charts": []
+      }
     }
   ],
   "papers": [],
@@ -7262,6 +8820,10 @@
     "chem-calc-10-wash",
     "chem-calc-10-watergas",
     "chem-calc-10-producer",
-    "chem-calc-10-heat"
+    "chem-calc-10-heat",
+    "chem-calc-new-gas-pressure",
+    "chem-calc-new-boiler",
+    "chem-calc-new-excess-air",
+    "chem-calc-new-bernoulli"
   ]
 }

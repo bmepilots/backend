@@ -28,8 +28,8 @@ class StudyChemistryTest {
     assertThat(catalog.subject().exercises()).hasSize(38);
     assertThat(catalog.bank("2").exercises()).hasSize(36);
     assertThat(bank.modules()).hasSize(12);
-    assertThat(bank.exercises()).hasSize(184);
-    assertThat(bank.mockCalculationIds()).hasSize(20);
+    assertThat(bank.exercises()).hasSize(216);
+    assertThat(bank.mockCalculationIds()).hasSize(24);
     assertThat(bank.modules().stream().map(StudyCatalog.LearningModule::id))
         .doesNotHaveDuplicates();
     for (var m : bank.modules()) {
@@ -43,6 +43,38 @@ class StudyChemistryTest {
     assertThatThrownBy(() -> catalog.bank("chemistry", "2")).isInstanceOf(RuntimeException.class);
     assertThatThrownBy(() -> catalog.exercise("basics-of-engineering", "1", "chem-theory-1-1"))
         .isInstanceOf(RuntimeException.class);
+  }
+
+  @Test
+  void revisedLecturesLinkTypesetFormulasQuickChecksAndSourceCalculations() {
+    for (var m : bank.modules()) {
+      assertThat(m.practiceIds()).isNotEmpty();
+      assertThat(m.sections()).allSatisfy(s -> assertThat(s.formulaTex()).isNotBlank());
+      var embedded = m.sections().stream().flatMap(s -> s.exerciseIds().stream()).toList();
+      assertThat(embedded).hasSize(2);
+      assertThat(embedded.getFirst()).startsWith("chem-abcd-");
+      assertThat(embedded.getLast()).startsWith("chem-quick-");
+      for (var id : m.practiceIds())
+        assertThat(catalog.exercise("chemistry", "1", id).topic()).isEqualTo(m.title());
+    }
+    assertThat(bank.modules().getLast().source()).contains("retained", "not included");
+    assertThat(answer("chem-calc-new-gas-pressure", "pressure"))
+        .isCloseTo(12.7289783387, within(1e-7));
+    assertThat(answer("chem-calc-new-boiler", "coal")).isCloseTo(526.99862745, within(1e-7));
+    assertThat(answer("chem-calc-new-bernoulli", "pressure")).isEqualTo(92900);
+    assertThat(answer("chem-calc-new-excess-air", "excess")).isCloseTo(9.964724746, within(1e-8));
+    assertThat(answer("chem-slide-7-lime-new", "daily")).isEqualTo(140);
+    assertThat(answer("chem-slide-3-gibbs", "glycine")).isEqualTo(-22);
+    double x = answer("chem-slide-4-ice", "x");
+    assertThat(4 * x * x / (1 - x)).isCloseTo(0.00463, within(1e-12));
+    double clean = answer("chem-slide-10-wash", "clean");
+    double reject = answer("chem-slide-10-wash", "reject");
+    assertThat(clean + reject).isCloseTo(1000, within(1e-9));
+    assertThat(.10 * clean + .65 * reject).isCloseTo(250, within(1e-9));
+    assertThat(StudyGrader.correct(field("chem-calc-new-gas-pressure", "pressure"), "50", Map.of()))
+        .isFalse();
+    assertThat(StudyGrader.correct(field("chem-calc-new-boiler", "coal"), "527 kg", Map.of()))
+        .isTrue();
   }
 
   @Test

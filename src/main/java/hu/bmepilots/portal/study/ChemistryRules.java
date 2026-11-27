@@ -37,9 +37,20 @@ final class ChemistryRules {
                   .filter(e -> theory(e) && e.topic().equals(module.title()))
                   .count()
               < 4) throw new IllegalStateException("Incomplete chemistry module: " + module.id());
-      for (var section : module.sections())
+      var linked = new ArrayList<String>(module.practiceIds());
+      for (var section : module.sections()) {
         if (section.checkId() != null && !ids.contains(section.checkId()))
           throw new IllegalStateException("Unknown chemistry checkpoint");
+        if (section.formulaTex() == null || section.formulaTex().isBlank())
+          throw new IllegalStateException("Missing chemistry formula");
+        linked.addAll(section.exerciseIds());
+      }
+      if (module.practiceIds().isEmpty() || new HashSet<>(linked).size() != linked.size())
+        throw new IllegalStateException("Incomplete chemistry practice links");
+      for (String id : linked)
+        if (bank.exercises().stream()
+            .noneMatch(e -> e.id().equals(id) && e.topic().equals(module.title())))
+          throw new IllegalStateException("Unknown or cross-topic chemistry exercise: " + id);
     }
     for (String id : bank.mockCalculationIds()) {
       var e = bank.exercises().stream().filter(x -> x.id().equals(id)).findFirst().orElseThrow();

@@ -70,7 +70,9 @@ public class StudyCatalog {
       String diagram,
       String recall,
       String modelAnswer,
-      String checkId) {}
+      String checkId,
+      String formulaTex,
+      List<String> exerciseIds) {}
 
   public record WorkedExample(String prompt, List<String> walkthrough) {}
 
@@ -82,7 +84,8 @@ public class StudyCatalog {
       String overview,
       List<LearningSection> sections,
       WorkedExample worked,
-      List<String> takeaways) {}
+      List<String> takeaways,
+      List<String> practiceIds) {}
 
   public record Exercise(
       String id,

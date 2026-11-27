@@ -6,6 +6,7 @@ from pathlib import Path
 from chemistry_lessons import MODULES
 from chemistry_questions import THEORY
 from chemistry_abcd import QUESTIONS
+from chemistry_refresh import refresh
 
 EXERCISES = []
 MOCK_CALCULATIONS = []
@@ -269,6 +270,8 @@ for n, block in enumerate(QUESTIONS, 1):
         exercise(f'chem-abcd-{n}-{i}', n, prompt, 'Choose the single best answer.',
                  [field('answer', prompt, correct, explanation, 'choice', options=options)],
                  [explanation], 'Developing')
+
+refresh(MODULES, exercise, field, MOCK_CALCULATIONS)
 
 bank = dict(id='chemistry', title='Chemistry', version='chemistry-2026-v1', lessons=[],
             modules=MODULES, exercises=EXERCISES, papers=[], mockCalculationIds=MOCK_CALCULATIONS)
