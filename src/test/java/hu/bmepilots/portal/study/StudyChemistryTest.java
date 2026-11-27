@@ -28,7 +28,7 @@ class StudyChemistryTest {
     assertThat(catalog.subject().exercises()).hasSize(38);
     assertThat(catalog.bank("2").exercises()).hasSize(36);
     assertThat(bank.modules()).hasSize(12);
-    assertThat(bank.exercises()).hasSize(124);
+    assertThat(bank.exercises()).hasSize(184);
     assertThat(bank.mockCalculationIds()).hasSize(20);
     assertThat(bank.modules().stream().map(StudyCatalog.LearningModule::id))
         .doesNotHaveDuplicates();
@@ -43,6 +43,26 @@ class StudyChemistryTest {
     assertThatThrownBy(() -> catalog.bank("chemistry", "2")).isInstanceOf(RuntimeException.class);
     assertThatThrownBy(() -> catalog.exercise("basics-of-engineering", "1", "chem-theory-1-1"))
         .isInstanceOf(RuntimeException.class);
+  }
+
+  @Test
+  void intermediateAbcdSetHasSixtyUnambiguousKeysAcrossTwelveLectures() {
+    var questions = bank.exercises().stream().filter(e -> e.id().startsWith("chem-abcd-")).toList();
+    assertThat(questions).hasSize(60);
+    assertThat(questions.stream().map(StudyCatalog.Exercise::title)).doesNotHaveDuplicates();
+    for (var module : bank.modules())
+      assertThat(questions.stream().filter(e -> e.topic().equals(module.title()))).hasSize(5);
+    for (var e : questions) {
+      assertThat(e.difficulty()).isEqualTo("Developing");
+      assertThat(ChemistryRules.theory(e)).isFalse();
+      assertThat(e.fields()).hasSize(1);
+      var f = e.fields().getFirst();
+      assertThat(f.kind()).isEqualTo("choice");
+      assertThat(f.options()).hasSize(4).doesNotHaveDuplicates().contains(f.expected());
+      for (String option : f.options())
+        assertThat(StudyGrader.correct(f, option, Map.of())).isEqualTo(option.equals(f.expected()));
+      assertThat(f.explanation()).hasSizeGreaterThan(60);
+    }
   }
 
   @Test

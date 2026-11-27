@@ -5379,6 +5379,1866 @@
         "Thrust = 30 × 300 + 210 × 60 = 21600 N."
       ],
       "visual": null
+    },
+    {
+      "id": "chem-abcd-1-1",
+      "title": "A neutral atom has 17 protons and 18 neutrons. After gaining one electron, which description is correct?",
+      "topic": "Fundamentals",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A neutral atom has 17 protons and 18 neutrons. After gaining one electron, which description is correct?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Mass number 36, charge −1",
+            "Mass number 35, charge +1",
+            "Mass number 35, charge −1",
+            "Atomic number 18, charge −1"
+          ],
+          "expected": "Mass number 35, charge −1",
+          "explanation": "Mass number counts nucleons, so it remains 35. Gaining an electron changes charge, not atomic number.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Mass number counts nucleons, so it remains 35. Gaining an electron changes charge, not atomic number."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-1-2",
+      "title": "A sealed vessel contains liquid water, water vapour and undissolved ice at equilibrium. How many components and phases are present?",
+      "topic": "Fundamentals",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A sealed vessel contains liquid water, water vapour and undissolved ice at equilibrium. How many components and phases are present?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Two components, three phases",
+            "Three components, three phases",
+            "One component, one phase",
+            "One component, three phases"
+          ],
+          "expected": "One component, three phases",
+          "explanation": "All three phases are H2O. Physical state changes the phase count without introducing a new chemical component.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "All three phases are H2O. Physical state changes the phase count without introducing a new chemical component."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-1-3",
+      "title": "A sealed insulated cylinder is compressed by an external piston. Which classification is justified?",
+      "topic": "Fundamentals",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A sealed insulated cylinder is compressed by an external piston. Which classification is justified?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Open because its volume changes",
+            "Closed, but not isolated",
+            "Isolated because heat cannot cross",
+            "Open because work enters"
+          ],
+          "expected": "Closed, but not isolated",
+          "explanation": "No matter crosses the boundary, so the system is closed. Piston work transfers energy despite insulation, preventing isolation.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "No matter crosses the boundary, so the system is closed. Piston work transfers energy despite insulation, preventing isolation."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-1-4",
+      "title": "Two samples have the same elemental composition but different spatial arrangements of atoms. Which inference is safest?",
+      "topic": "Fundamentals",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Two samples have the same elemental composition but different spatial arrangements of atoms. Which inference is safest?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Their properties may differ despite identical composition",
+            "They must have different atomic numbers",
+            "They must be mixtures rather than pure substances",
+            "Their mechanical properties must be identical"
+          ],
+          "expected": "Their properties may differ despite identical composition",
+          "explanation": "Structure as well as composition controls properties. Rearranging atoms does not require changing the elements.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Structure as well as composition controls properties. Rearranging atoms does not require changing the elements."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-1-5",
+      "title": "A balance gives tightly grouped readings 2 g above a certified mass. Which action best addresses the observed problem?",
+      "topic": "Fundamentals",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A balance gives tightly grouped readings 2 g above a certified mass. Which action best addresses the observed problem?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Discard the largest reading in every set",
+            "Average more readings without calibration",
+            "Report more decimal places",
+            "Check calibration against the reference"
+          ],
+          "expected": "Check calibration against the reference",
+          "explanation": "Tight grouping suggests good precision; a persistent offset suggests systematic error. Averaging reduces random scatter but does not remove a fixed bias.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Tight grouping suggests good precision; a persistent offset suggests systematic error. Averaging reduces random scatter but does not remove a fixed bias."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-2-1",
+      "title": "A crystalline metal deforms plastically while a glass fractures with little deformation. What best explains why crystallinity alone is insufficient?",
+      "topic": "Materials and structure",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A crystalline metal deforms plastically while a glass fractures with little deformation. What best explains why crystallinity alone is insufficient?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Bonding and deformation mechanisms also control behaviour",
+            "All crystals resist dislocation motion equally",
+            "Amorphous structure necessarily permits extensive plasticity",
+            "Glass must actually be crystalline if it fractures"
+          ],
+          "expected": "Bonding and deformation mechanisms also control behaviour",
+          "explanation": "Crystalline metals can deform through dislocation motion. Atomic order alone does not determine ductility or brittleness.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Crystalline metals can deform through dislocation motion. Atomic order alone does not determine ductility or brittleness."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-2-2",
+      "title": "An outdoor seal must remain flexible; the candidate materials are EPDM, POM, EPS and cured epoxy. Which is the best initial choice, subject to fluid compatibility?",
+      "topic": "Materials and structure",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "An outdoor seal must remain flexible; the candidate materials are EPDM, POM, EPS and cured epoxy. Which is the best initial choice, subject to fluid compatibility?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "POM",
+            "EPDM",
+            "Cured epoxy",
+            "EPS"
+          ],
+          "expected": "EPDM",
+          "explanation": "EPDM is an elastomer suited to many weather-exposed seals. POM is comparatively rigid, EPS is foam insulation and cured epoxy is not a general flexible seal material.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "EPDM is an elastomer suited to many weather-exposed seals. POM is comparatively rigid, EPS is foam insulation and cured epoxy is not a general flexible seal material."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-2-3",
+      "title": "A bonded joint breaks within the adhesive while both substrate surfaces remain coated. What should be investigated first?",
+      "topic": "Materials and structure",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A bonded joint breaks within the adhesive while both substrate surfaces remain coated. What should be investigated first?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Only electrical conductivity of the substrate",
+            "Only adhesion at a cleanly detached interface",
+            "Only the substrate surface colour",
+            "Cohesive strength and curing of the adhesive"
+          ],
+          "expected": "Cohesive strength and curing of the adhesive",
+          "explanation": "Failure inside the adhesive is cohesive. Surface preparation matters to joints generally, but this observation locates failure within the adhesive layer.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Failure inside the adhesive is cohesive. Surface preparation matters to joints generally, but this observation locates failure within the adhesive layer."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-2-4",
+      "title": "Extra water is added to concrete solely to improve workability, with cement mass unchanged. What is the main strength concern after curing?",
+      "topic": "Materials and structure",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Extra water is added to concrete solely to improve workability, with cement mass unchanged. What is the main strength concern after curing?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "A higher water/cement ratio can leave greater porosity",
+            "All excess water becomes load-bearing aggregate",
+            "Extra water necessarily creates more cement binder",
+            "Strength must rise because hydration uses water"
+          ],
+          "expected": "A higher water/cement ratio can leave greater porosity",
+          "explanation": "Hydration needs water, but excess mixing water can leave pores. Workability and cured strength cannot be optimised by adding water without considering the mix design.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Hydration needs water, but excess mixing water can leave pores. Workability and cured strength cannot be optimised by adding water without considering the mix design."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-2-5",
+      "title": "A unidirectional carbon-fibre composite is loaded transverse to its fibres. Why is fibre-direction tensile strength an unreliable design value here?",
+      "topic": "Materials and structure",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A unidirectional carbon-fibre composite is loaded transverse to its fibres. Why is fibre-direction tensile strength an unreliable design value here?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Carbon fibres become metallic in transverse loading",
+            "All composites have direction-independent strength",
+            "Composite properties depend strongly on loading direction",
+            "The matrix ceases to exist under transverse loading"
+          ],
+          "expected": "Composite properties depend strongly on loading direction",
+          "explanation": "Load transfer and matrix/interface behaviour differ between longitudinal and transverse loading. Fibre-direction performance cannot be assumed in every direction.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Load transfer and matrix/interface behaviour differ between longitudinal and transverse loading. Fibre-direction performance cannot be assumed in every direction."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-3-1",
+      "title": "Using ΔU = q + w, a system loses 60 J of heat while 100 J of work is done on it. What is ΔU?",
+      "topic": "Thermodynamics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Using ΔU = q + w, a system loses 60 J of heat while 100 J of work is done on it. What is ΔU?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "+160 J",
+            "−40 J",
+            "+40 J",
+            "−160 J"
+          ],
+          "expected": "+40 J",
+          "explanation": "Heat leaving gives q = −60 J; work on the system gives w = +100 J. Their sum is +40 J.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Heat leaving gives q = −60 J; work on the system gives w = +100 J. Their sum is +40 J."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-3-2",
+      "title": "Two paths connect the same initial and final equilibrium states of a closed system. Which must be equal?",
+      "topic": "Thermodynamics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Two paths connect the same initial and final equilibrium states of a closed system. Which must be equal?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Heat transferred along each path",
+            "Work transferred along each path",
+            "Heat and work separately",
+            "The change in internal energy"
+          ],
+          "expected": "The change in internal energy",
+          "explanation": "Internal energy is a state function. Heat and work may differ between paths while their sum gives the same internal-energy change.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Internal energy is a state function. Heat and work may differ between paths while their sum gives the same internal-energy change."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-3-3",
+      "title": "A reaction has ΔH > 0 and ΔS > 0, approximately constant over the range considered. When can ΔG become negative?",
+      "topic": "Thermodynamics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A reaction has ΔH > 0 and ΔS > 0, approximately constant over the range considered. When can ΔG become negative?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "At sufficiently high temperature",
+            "At every temperature because ΔS is positive",
+            "Only at sufficiently low temperature",
+            "At no temperature because ΔH is positive"
+          ],
+          "expected": "At sufficiently high temperature",
+          "explanation": "From ΔG = ΔH − TΔS, increasing T increases the favourable entropy term; the sign changes when TΔS exceeds ΔH.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "From ΔG = ΔH − TΔS, increasing T increases the favourable entropy term; the sign changes when TΔS exceeds ΔH."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-3-4",
+      "title": "For an exothermic reversible reaction, temperature is increased at equilibrium. Which thermodynamic trend is expected?",
+      "topic": "Thermodynamics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "For an exothermic reversible reaction, temperature is increased at equilibrium. Which thermodynamic trend is expected?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Equilibrium shifts toward products",
+            "Equilibrium shifts toward reactants",
+            "Only the reaction speed changes, never composition",
+            "The equilibrium constant is unchanged"
+          ],
+          "expected": "Equilibrium shifts toward reactants",
+          "explanation": "Heating favours the endothermic reverse direction. Faster molecular motion affects kinetics too, but the equilibrium composition also changes.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Heating favours the endothermic reverse direction. Faster molecular motion affects kinetics too, but the equilibrium composition also changes."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-3-5",
+      "title": "A Hess calculation uses twice a tabulated reaction in the reverse direction. How must its tabulated ΔH be modified?",
+      "topic": "Thermodynamics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A Hess calculation uses twice a tabulated reaction in the reverse direction. How must its tabulated ΔH be modified?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Multiply by −2",
+            "Change its sign only",
+            "Divide by −2",
+            "Multiply by +2"
+          ],
+          "expected": "Multiply by −2",
+          "explanation": "Enthalpy changes reverse sign with reaction direction and scale with the amount of reaction. Both operations are required.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Enthalpy changes reverse sign with reaction direction and scale with the amount of reaction. Both operations are required."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-4-1",
+      "title": "For rate = k[A][B]², A doubles while B halves at constant temperature. What happens to the rate?",
+      "topic": "Reaction kinetics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "For rate = k[A][B]², A doubles while B halves at constant temperature. What happens to the rate?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "It doubles",
+            "It becomes one half",
+            "It remains unchanged",
+            "It becomes one quarter"
+          ],
+          "expected": "It becomes one half",
+          "explanation": "The multiplier is 2 × (1/2)² = 1/2. Both concentration changes must be applied to their measured powers.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "The multiplier is 2 × (1/2)² = 1/2. Both concentration changes must be applied to their measured powers."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-4-2",
+      "title": "A first-order reactant falls from 0.80 to 0.40 mol/L in 5 min. How long should 0.40 to 0.20 mol/L take under the same conditions?",
+      "topic": "Reaction kinetics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A first-order reactant falls from 0.80 to 0.40 mol/L in 5 min. How long should 0.40 to 0.20 mol/L take under the same conditions?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "2.5 min",
+            "10 min",
+            "20 min",
+            "5 min"
+          ],
+          "expected": "5 min",
+          "explanation": "A first-order half-life is independent of concentration at fixed k. Equal fractional reductions take equal times.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "A first-order half-life is independent of concentration at fixed k. Equal fractional reductions take equal times."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-4-3",
+      "title": "A catalyst is added to a system already at equilibrium, at fixed temperature. What changes?",
+      "topic": "Reaction kinetics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A catalyst is added to a system already at equilibrium, at fixed temperature. What changes?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Only the forward rate increases, causing a permanent product shift",
+            "The equilibrium constant increases",
+            "The reaction enthalpy becomes more negative",
+            "Both opposing reaction rates increase, but equilibrium composition stays the same"
+          ],
+          "expected": "Both opposing reaction rates increase, but equilibrium composition stays the same",
+          "explanation": "Catalysis provides a faster route for both directions. It does not change the free-energy difference between reactants and products.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Catalysis provides a faster route for both directions. It does not change the free-energy difference between reactants and products."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-4-4",
+      "title": "For N2O4 ⇌ 2NO2, initially only N2O4 is present. If x mol/L of N2O4 dissociates, what is the NO2 concentration change?",
+      "topic": "Reaction kinetics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "For N2O4 ⇌ 2NO2, initially only N2O4 is present. If x mol/L of N2O4 dissociates, what is the NO2 concentration change?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "+x/2",
+            "+x",
+            "−2x",
+            "+2x"
+          ],
+          "expected": "+2x",
+          "explanation": "The stoichiometric coefficient requires two NO2 for each N2O4 consumed. An ICE table must preserve this ratio.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "The stoichiometric coefficient requires two NO2 for each N2O4 consumed. An ICE table must preserve this ratio."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-4-5",
+      "title": "Experiments show that doubling A doubles the rate, while doubling B leaves it unchanged. Which rate law fits these observations at fixed temperature?",
+      "topic": "Reaction kinetics",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Experiments show that doubling A doubles the rate, while doubling B leaves it unchanged. Which rate law fits these observations at fixed temperature?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "rate = k[A][B]",
+            "rate = k[B]",
+            "rate = k[A]²",
+            "rate = k[A]"
+          ],
+          "expected": "rate = k[A]",
+          "explanation": "The measured orders are one in A and zero in B. Reaction orders must be inferred from data rather than copied from reaction coefficients.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "The measured orders are one in A and zero in B. Reaction orders must be inferred from data rather than copied from reaction coefficients."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-5-1",
+      "title": "A burner receives 110% of the theoretical air requirement but still emits CO. Which explanation is most plausible?",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A burner receives 110% of the theoretical air requirement but still emits CO. Which explanation is most plausible?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "CO can form only when total supplied air is below theoretical",
+            "The overall air ratio proves complete combustion everywhere",
+            "Some fuel-rich regions lack adequate mixing or residence time",
+            "Excess air eliminates all chemical-kinetic limits"
+          ],
+          "expected": "Some fuel-rich regions lack adequate mixing or residence time",
+          "explanation": "A bulk air balance does not guarantee local contact, sufficient temperature or time. Incomplete combustion can persist in poorly mixed zones.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "A bulk air balance does not guarantee local contact, sufficient temperature or time. Incomplete combustion can persist in poorly mixed zones."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-5-2",
+      "title": "For complete combustion, how many O2 molecules are needed per C2H6 molecule?",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "For complete combustion, how many O2 molecules are needed per C2H6 molecule?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "3.5",
+            "2.5",
+            "3",
+            "4"
+          ],
+          "expected": "3.5",
+          "explanation": "Two CO2 and three H2O contain seven oxygen atoms, requiring 3.5 O2. Fractional coefficients are valid on a one-molecule-equivalent reaction basis.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Two CO2 and three H2O contain seven oxygen atoms, requiring 3.5 O2. Fractional coefficients are valid on a one-molecule-equivalent reaction basis."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-5-3",
+      "title": "The same useful heat output is divided by either HHV fuel input or LHV fuel input. Which reported efficiency is larger?",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "The same useful heat output is divided by either HHV fuel input or LHV fuel input. Which reported efficiency is larger?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "The HHV-based efficiency",
+            "It depends only on fuel mass, not heating-value basis",
+            "The LHV-based efficiency",
+            "They must be equal"
+          ],
+          "expected": "The LHV-based efficiency",
+          "explanation": "LHV is the smaller denominator for a hydrogen-containing fuel under consistent reference conditions, giving the larger numerical efficiency.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "LHV is the smaller denominator for a hydrogen-containing fuel under consistent reference conditions, giving the larger numerical efficiency."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-5-4",
+      "title": "More moisture is added to a fuel, while its dry combustible material is unchanged. Why does useful heat per kilogram of wet fuel usually fall?",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "More moisture is added to a fuel, while its dry combustible material is unchanged. Why does useful heat per kilogram of wet fuel usually fall?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Evaporating water always supplies net heat to the flame",
+            "Moisture removes the need for combustion air",
+            "Water dilutes the combustible fraction and requires heating/vaporisation",
+            "Water increases the carbon fraction of the wet fuel"
+          ],
+          "expected": "Water dilutes the combustible fraction and requires heating/vaporisation",
+          "explanation": "Wet fuel contains less combustible material per kilogram and carries an additional water-heating burden. Compare values on the same mass basis.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Wet fuel contains less combustible material per kilogram and carries an additional water-heating burden. Compare values on the same mass basis."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-5-5",
+      "title": "A burner has λ = 0.90, where λ is actual/theoretical air. Which conclusion follows directly?",
+      "topic": "Combustion and fuels",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A burner has λ = 0.90, where λ is actual/theoretical air. Which conclusion follows directly?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "The supplied air is 10% below the theoretical requirement",
+            "The fuel contains 10% moisture",
+            "The fuel is guaranteed to burn completely with 10% efficiency loss",
+            "The supplied air contains 90% oxygen"
+          ],
+          "expected": "The supplied air is 10% below the theoretical requirement",
+          "explanation": "Lambda describes an air-supply ratio. It does not specify oxygen purity, moisture or a fixed combustion efficiency.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Lambda describes an air-supply ratio. It does not specify oxygen purity, moisture or a fixed combustion efficiency."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-6-1",
+      "title": "A gasoline engine knocks despite using a fuel with high energy per kilogram. Which property should be checked separately?",
+      "topic": "Motor fuels and lubricants",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A gasoline engine knocks despite using a fuel with high energy per kilogram. Which property should be checked separately?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "NLGI grade",
+            "Octane rating",
+            "Cetane rating as the gasoline knock scale",
+            "Lubricant viscosity index"
+          ],
+          "expected": "Octane rating",
+          "explanation": "Energy content and resistance to knock are different properties. Octane is the relevant gasoline knock rating.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Energy content and resistance to knock are different properties. Octane is the relevant gasoline knock rating."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-6-2",
+      "title": "A diesel fuel has a higher cetane number than another under comparable conditions. What trend is expected?",
+      "topic": "Motor fuels and lubricants",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A diesel fuel has a higher cetane number than another under comparable conditions. What trend is expected?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Necessarily higher lubricating-oil viscosity",
+            "Shorter ignition delay",
+            "Greater resistance to autoignition in the gasoline sense",
+            "Necessarily higher energy content per kilogram"
+          ],
+          "expected": "Shorter ignition delay",
+          "explanation": "Cetane concerns compression-ignition quality and generally shorter delay. It does not directly specify heating value or lubricant properties.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Cetane concerns compression-ignition quality and generally shorter delay. It does not directly specify heating value or lubricant properties."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-6-3",
+      "title": "Heavy oil fractions decompose at atmospheric boiling temperatures. Which separation change best reduces that problem?",
+      "topic": "Motor fuels and lubricants",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Heavy oil fractions decompose at atmospheric boiling temperatures. Which separation change best reduces that problem?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Lower the distillation pressure",
+            "Use cracking but describe it as unchanged physical separation",
+            "Raise the pressure to raise boiling temperature",
+            "Increase residence time at the original high temperature"
+          ],
+          "expected": "Lower the distillation pressure",
+          "explanation": "Vacuum lowers boiling temperatures, allowing separation with less unwanted thermal decomposition. Cracking intentionally changes molecules.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Vacuum lowers boiling temperatures, allowing separation with less unwanted thermal decomposition. Cracking intentionally changes molecules."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-6-4",
+      "title": "Two oils have equal viscosity at 100°C but different viscosity indices. Which conclusion is justified within the VI comparison?",
+      "topic": "Motor fuels and lubricants",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Two oils have equal viscosity at 100°C but different viscosity indices. Which conclusion is justified within the VI comparison?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "The higher-VI oil must be more viscous at every temperature",
+            "VI directly measures their grease consistency",
+            "Their viscosities must also be equal at 40°C",
+            "The higher-VI oil has less viscosity variation with temperature"
+          ],
+          "expected": "The higher-VI oil has less viscosity variation with temperature",
+          "explanation": "VI compares temperature sensitivity for oils with the same high-temperature reference viscosity; it is not an absolute viscosity or grease-consistency grade.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "VI compares temperature sensitivity for oils with the same high-temperature reference viscosity; it is not an absolute viscosity or grease-consistency grade."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-6-5",
+      "title": "A liquid is at its flash point under the specified test. What has been demonstrated?",
+      "topic": "Motor fuels and lubricants",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A liquid is at its flash point under the specified test. What has been demonstrated?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "All of the liquid has reached its boiling point",
+            "Its vapour can ignite when an ignition source is applied",
+            "It must ignite without an external source",
+            "It will necessarily sustain combustion indefinitely"
+          ],
+          "expected": "Its vapour can ignite when an ignition source is applied",
+          "explanation": "Flash point is a test of ignitable vapour in the presence of a source. It differs from autoignition, boiling point and sustained-burning criteria.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Flash point is a test of ignitable vapour in the presence of a source. It differs from autoignition, boiling point and sustained-burning criteria."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-7-1",
+      "title": "A sodium-cycle softener removes Ca2+ and Mg2+, but conductivity remains substantial. Why is this consistent?",
+      "topic": "Water technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A sodium-cycle softener removes Ca2+ and Mg2+, but conductivity remains substantial. Why is this consistent?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Sodium ions count as calcium hardness",
+            "Softening removes neutral water molecules instead of ions",
+            "The softener must have failed because conductivity measures only hardness",
+            "Sodium replaces hardness ions, so dissolved ions remain"
+          ],
+          "expected": "Sodium replaces hardness ions, so dissolved ions remain",
+          "explanation": "Ion exchange reduces hardness without removing all dissolved salts. Conductivity reflects ions beyond calcium and magnesium.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Ion exchange reduces hardness without removing all dissolved salts. Conductivity reflects ions beyond calcium and magnesium."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-7-2",
+      "title": "One litre contains 1 mmol CaCl2 and 1 mmol MgSO4. Express total hardness as CaO using 56 mg/mmol.",
+      "topic": "Water technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "One litre contains 1 mmol CaCl2 and 1 mmol MgSO4. Express total hardness as CaO using 56 mg/mmol.",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "28 mg CaO/L",
+            "224 mg CaO/L",
+            "56 mg CaO/L",
+            "112 mg CaO/L"
+          ],
+          "expected": "112 mg CaO/L",
+          "explanation": "Each mmol of Ca or Mg contributes one mmol CaO-equivalent hardness. Two mmol multiplied by 56 gives 112 mg/L.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Each mmol of Ca or Mg contributes one mmol CaO-equivalent hardness. Two mmol multiplied by 56 gives 112 mg/L."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-7-3",
+      "title": "A treatment train filters water before allowing newly formed flocs to settle. What operational concern follows?",
+      "topic": "Water technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A treatment train filters water before allowing newly formed flocs to settle. What operational concern follows?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Sedimentation can remove only dissolved sodium",
+            "Filtration converts all flocs to dissolved salts",
+            "The filter may receive an unnecessarily high solids load",
+            "Coagulation is impossible whenever a filter exists"
+          ],
+          "expected": "The filter may receive an unnecessarily high solids load",
+          "explanation": "Coagulation/flocculation followed by settling can reduce the particulate burden on filters. Each step targets a different part of the removal process.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Coagulation/flocculation followed by settling can reduce the particulate burden on filters. Each step targets a different part of the removal process."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-7-4",
+      "title": "A plant needs 88 kg of pure CaO but purchases 80%-pure quicklime. How much product is required?",
+      "topic": "Water technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A plant needs 88 kg of pure CaO but purchases 80%-pure quicklime. How much product is required?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "70.4 kg",
+            "110 kg",
+            "88 kg",
+            "168 kg"
+          ],
+          "expected": "110 kg",
+          "explanation": "Required product mass is pure mass divided by purity: 88/0.80 = 110 kg. Multiplying by purity would reduce the dose incorrectly.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Required product mass is pure mass divided by purity: 88/0.80 = 110 kg. Multiplying by purity would reduce the dose incorrectly."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-7-5",
+      "title": "A reverse-osmosis plant produces low-salt permeate. Which second stream must be considered in its salt balance?",
+      "topic": "Water technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A reverse-osmosis plant produces low-salt permeate. Which second stream must be considered in its salt balance?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "A stream containing only newly formed oxygen",
+            "Another stream necessarily having identical salinity to the permeate",
+            "No second stream because salts are destroyed",
+            "A reject stream enriched in dissolved salts"
+          ],
+          "expected": "A reject stream enriched in dissolved salts",
+          "explanation": "RO separates rather than destroys dissolved salts. Retained salts concentrate in the reject, which must be included in mass balances.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "RO separates rather than destroys dissolved salts. Retained salts concentrate in the reject, which must be included in mass balances."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-8-1",
+      "title": "A galvanic cell is replaced by an electrolytic cell. Which electrode definition remains valid?",
+      "topic": "Electrochemistry and batteries",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A galvanic cell is replaced by an electrolytic cell. Which electrode definition remains valid?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "The anode must remain negative",
+            "Reduction occurs at the anode",
+            "Oxidation occurs at the anode",
+            "Electrons cross the electrolyte as the main internal carrier"
+          ],
+          "expected": "Oxidation occurs at the anode",
+          "explanation": "Electrode names are defined by reaction, not by sign. The sign differs between galvanic and electrolytic operation.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Electrode names are defined by reaction, not by sign. The sign differs between galvanic and electrolytic operation."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-8-2",
+      "title": "An ideal electrolytic process deposits a divalent metal. Current doubles and operating time halves; efficiency is unchanged. What happens to deposited mass?",
+      "topic": "Electrochemistry and batteries",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "An ideal electrolytic process deposits a divalent metal. Current doubles and operating time halves; efficiency is unchanged. What happens to deposited mass?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "It halves",
+            "It doubles",
+            "It becomes four times larger",
+            "It stays the same"
+          ],
+          "expected": "It stays the same",
+          "explanation": "Mass is proportional to charge It for fixed molar mass, electron number and efficiency. The changes cancel.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Mass is proportional to charge It for fixed molar mass, electron number and efficiency. The changes cancel."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-8-3",
+      "title": "Two identical 3.7 V, 2 Ah cells are connected in series. What are the ideal pack ratings?",
+      "topic": "Electrochemistry and batteries",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Two identical 3.7 V, 2 Ah cells are connected in series. What are the ideal pack ratings?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "7.4 V, 2 Ah",
+            "3.7 V, 2 Ah",
+            "3.7 V, 4 Ah",
+            "7.4 V, 4 Ah"
+          ],
+          "expected": "7.4 V, 2 Ah",
+          "explanation": "Series connection adds voltage while the same charge passes through each cell. Parallel connection would add Ah capacity.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Series connection adds voltage while the same charge passes through each cell. Parallel connection would add Ah capacity."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-8-4",
+      "title": "Why cannot the sodium yield from molten NaCl electrolysis simply be assumed for aqueous brine?",
+      "topic": "Electrochemistry and batteries",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Why cannot the sodium yield from molten NaCl electrolysis simply be assumed for aqueous brine?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Chloride cannot be oxidised in water",
+            "Water participates in the aqueous electrode reactions",
+            "Faraday's law fails in aqueous solutions",
+            "Dissolved NaCl contains no sodium ions"
+          ],
+          "expected": "Water participates in the aqueous electrode reactions",
+          "explanation": "The electrolyte medium changes the competing electrode reactions. Aqueous brine produces hydrogen at the cathode rather than isolating sodium metal.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "The electrolyte medium changes the competing electrode reactions. Aqueous brine produces hydrogen at the cathode rather than isolating sodium metal."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-8-5",
+      "title": "A battery is rated 12 V and 5 Ah. What is the approximate nominal stored energy?",
+      "topic": "Electrochemistry and batteries",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A battery is rated 12 V and 5 Ah. What is the approximate nominal stored energy?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "60 Wh",
+            "60 W",
+            "17 Wh",
+            "0.42 Wh"
+          ],
+          "expected": "60 Wh",
+          "explanation": "Energy is approximately nominal voltage times charge capacity: 12 × 5 = 60 Wh. Watts measure power, not stored energy.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Energy is approximately nominal voltage times charge capacity: 12 × 5 = 60 Wh. Watts measure power, not stored energy."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-9-1",
+      "title": "A small steel anode is connected to a large copper cathode in a conductive wet environment. Why can local steel attack be severe?",
+      "topic": "Corrosion and protection",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A small steel anode is connected to a large copper cathode in a conductive wet environment. Why can local steel attack be severe?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Cathodic current is supplied by dissolution over a small anodic area",
+            "Anodic current density must decrease as anodic area decreases",
+            "Copper necessarily dissolves faster because its area is larger",
+            "The large copper area forces all steel to become cathodic"
+          ],
+          "expected": "Cathodic current is supplied by dissolution over a small anodic area",
+          "explanation": "For a given coupled current, concentrating anodic dissolution on a smaller area raises local current density. Area ratio can intensify galvanic attack.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "For a given coupled current, concentrating anodic dissolution on a smaller area raises local current density. Area ratio can intensify galvanic attack."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-9-2",
+      "title": "Aluminium shows a strong thermodynamic oxidation tendency but corrodes slowly in some environments. Which distinction resolves this?",
+      "topic": "Corrosion and protection",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Aluminium shows a strong thermodynamic oxidation tendency but corrodes slowly in some environments. Which distinction resolves this?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "A passive film removes aluminium from the electrochemical series",
+            "A negative reduction potential guarantees rapid attack in all environments",
+            "Slow attack proves that oxidation is thermodynamically impossible",
+            "A passive film can limit the reaction rate"
+          ],
+          "expected": "A passive film can limit the reaction rate",
+          "explanation": "Potential describes tendency, whereas film formation and transport affect kinetics. A protective oxide can slow a favourable reaction.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Potential describes tendency, whereas film formation and transport affect kinetics. A protective oxide can slow a favourable reaction."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-9-3",
+      "title": "A zinc coating on steel is scratched through to the substrate in a suitable wet environment. What protection may remain?",
+      "topic": "Corrosion and protection",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A zinc coating on steel is scratched through to the substrate in a suitable wet environment. What protection may remain?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Protection requires zinc to be more noble than steel",
+            "Zinc can oxidise sacrificially and protect exposed steel",
+            "The scratch necessarily eliminates every electrochemical benefit",
+            "Zinc forces exposed steel to dissolve as the anode"
+          ],
+          "expected": "Zinc can oxidise sacrificially and protect exposed steel",
+          "explanation": "Zinc can supply anodic oxidation while the connected steel is cathodic. This is distinct from the barrier protection of an intact coating.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Zinc can supply anodic oxidation while the connected steel is cathodic. This is distinct from the barrier protection of an intact coating."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-9-4",
+      "title": "A corrosion-current calculation predicts uniform thickness loss. Why can it underestimate structural danger from pitting?",
+      "topic": "Corrosion and protection",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A corrosion-current calculation predicts uniform thickness loss. Why can it underestimate structural danger from pitting?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Pitting distributes loss more uniformly than general corrosion",
+            "Local penetration can greatly exceed the average thickness loss",
+            "A low average loss guarantees no deep local defects",
+            "Faraday's law requires every surface point to dissolve equally"
+          ],
+          "expected": "Local penetration can greatly exceed the average thickness loss",
+          "explanation": "Total charge constrains total metal loss, not its spatial distribution. Concentrated attack can produce deep pits with small average mass loss.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Total charge constrains total metal loss, not its spatial distribution. Concentrated attack can produce deep pits with small average mass loss."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-9-5",
+      "title": "The same metal dissolves at twice the current density for half the time, with unchanged efficiency and density. What is its uniform thickness loss relative to before?",
+      "topic": "Corrosion and protection",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "The same metal dissolves at twice the current density for half the time, with unchanged efficiency and density. What is its uniform thickness loss relative to before?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Four times as large",
+            "Half as large",
+            "Unchanged",
+            "Twice as large"
+          ],
+          "expected": "Unchanged",
+          "explanation": "Thickness is proportional to current density multiplied by time for fixed material and dissolution reaction. The two changes cancel.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Thickness is proportional to current density multiplied by time for fixed material and dissolution reaction. The two changes cancel."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-10-1",
+      "title": "A coal report lists moisture, volatile matter, ash and fixed carbon. Why is it insufficient to determine sulfur content directly?",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A coal report lists moisture, volatile matter, ash and fixed carbon. Why is it insufficient to determine sulfur content directly?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Volatile matter consists only of elemental sulfur",
+            "Ash percentage gives sulfur percentage exactly",
+            "Fixed carbon is identical to the total elemental carbon content",
+            "It is proximate analysis, not full elemental analysis"
+          ],
+          "expected": "It is proximate analysis, not full elemental analysis",
+          "explanation": "Proximate analysis groups operational fractions. Ultimate analysis reports elemental composition; the two classifications are not interchangeable.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Proximate analysis groups operational fractions. Ultimate analysis reports elemental composition; the two classifications are not interchangeable."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-10-2",
+      "title": "Coal is heated strongly without air, releasing volatiles and leaving a carbon-rich solid. Which process best describes this?",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Coal is heated strongly without air, releasing volatiles and leaving a carbon-rich solid. Which process best describes this?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Coking",
+            "Complete combustion",
+            "Steam gasification as the sole process",
+            "Water-gas shift"
+          ],
+          "expected": "Coking",
+          "explanation": "Coking uses heating without air to drive off volatile products. Gasification reacts carbon into gas; combustion oxidises it for heat.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Coking uses heating without air to drive off volatile products. Gasification reacts carbon into gas; combustion oxidises it for heat."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-10-3",
+      "title": "For C + H2O → CO + H2, 10 kmol carbon reacts completely. How much dry product gas forms, ignoring other species?",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "For C + H2O → CO + H2, 10 kmol carbon reacts completely. How much dry product gas forms, ignoring other species?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "5 kmol",
+            "10 kmol",
+            "20 kmol",
+            "30 kmol"
+          ],
+          "expected": "20 kmol",
+          "explanation": "Each mole of carbon gives one mole CO plus one mole H2. Water consumed must not be counted as an additional dry product.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Each mole of carbon gives one mole CO plus one mole H2. Water consumed must not be counted as an additional dry product."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-10-4",
+      "title": "Producer gas is made using air rather than pure oxygen. Which constituent mainly dilutes its combustible gas fraction?",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Producer gas is made using air rather than pure oxygen. Which constituent mainly dilutes its combustible gas fraction?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Solid ash converted entirely into CO",
+            "Only oxygen remaining after complete oxygen consumption",
+            "Nitrogen carried with the air",
+            "Additional hydrogen necessarily formed from nitrogen"
+          ],
+          "expected": "Nitrogen carried with the air",
+          "explanation": "Air brings substantial nitrogen, which remains largely inert and dilutes CO-rich producer gas. It must be included in the gas-volume balance.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Air brings substantial nitrogen, which remains largely inert and dilutes CO-rich producer gas. It must be included in the gas-volume balance."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-10-5",
+      "title": "Coal washing separates a feed with 20% ash into clean coal with 10% ash and reject with 60% ash. What fraction of feed mass is reject?",
+      "topic": "Coal technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Coal washing separates a feed with 20% ash into clean coal with 10% ash and reject with 60% ash. What fraction of feed mass is reject?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "20%",
+            "50%",
+            "40%",
+            "10%"
+          ],
+          "expected": "20%",
+          "explanation": "Let reject fraction be r: 0.10(1−r) + 0.60r = 0.20, giving r = 0.20. Both total and ash mass must balance.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Let reject fraction be r: 0.10(1−r) + 0.60r = 0.20, giving r = 0.20. Both total and ash mass must balance."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-11-1",
+      "title": "Control rods are inserted to stop the chain reaction. Why must heat removal continue?",
+      "topic": "Nuclear technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Control rods are inserted to stop the chain reaction. Why must heat removal continue?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "A moderator permanently converts all neutrons into heat at the same rate",
+            "Radioactive products continue releasing decay heat",
+            "Stopping fission removes the need for cooling",
+            "Criticality immediately increases after every shutdown"
+          ],
+          "expected": "Radioactive products continue releasing decay heat",
+          "explanation": "Suppressing the chain reaction does not stop decay of accumulated radioactive products. Residual heat must still be removed.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Suppressing the chain reaction does not stop decay of accumulated radioactive products. Residual heat must still be removed."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-11-2",
+      "title": "What is the clearest distinction between a moderator and a control absorber?",
+      "topic": "Nuclear technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "What is the clearest distinction between a moderator and a control absorber?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "The absorber increases neutron multiplication by design",
+            "The moderator slows neutrons; the absorber removes neutrons from the chain",
+            "Both must primarily speed up neutrons",
+            "The moderator removes heat but never affects neutron energy"
+          ],
+          "expected": "The moderator slows neutrons; the absorber removes neutrons from the chain",
+          "explanation": "Moderation reduces neutron energy, while control materials absorb neutrons. A material can have multiple properties, but these are distinct functions.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Moderation reduces neutron energy, while control materials absorb neutrons. A material can have multiple properties, but these are distinct functions."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-11-3",
+      "title": "A reactor has k_eff = 0.98 under unchanged conditions. What trend is expected for successive neutron generations?",
+      "topic": "Nuclear technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A reactor has k_eff = 0.98 under unchanged conditions. What trend is expected for successive neutron generations?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "The population decreases",
+            "The reactor must be exactly critical",
+            "The population grows by 98% each generation",
+            "The population stays constant"
+          ],
+          "expected": "The population decreases",
+          "explanation": "Below one, each generation produces fewer effective successors. Critical steady operation corresponds to k_eff = 1.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Below one, each generation produces fewer effective successors. Critical steady operation corresponds to k_eff = 1."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-11-4",
+      "title": "A parent isotope has a 4 h half-life. What fraction of the original parent nuclei remains after 12 h?",
+      "topic": "Nuclear technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A parent isotope has a 4 h half-life. What fraction of the original parent nuclei remains after 12 h?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "25%",
+            "6.25%",
+            "33.3%",
+            "12.5%"
+          ],
+          "expected": "12.5%",
+          "explanation": "Twelve hours is three half-lives, leaving (1/2)^3 = 1/8. Radioactive decay is exponential rather than a linear subtraction.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Twelve hours is three half-lives, leaving (1/2)^3 = 1/8. Radioactive decay is exponential rather than a linear subtraction."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-11-5",
+      "title": "Which feature distinguishes a PWR from a BWR in their usual operating arrangement?",
+      "topic": "Nuclear technology",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Which feature distinguishes a PWR from a BWR in their usual operating arrangement?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "A BWR necessarily has no coolant",
+            "A PWR transfers primary-loop heat to a separate steam-generating secondary loop",
+            "A PWR normally sends boiling primary coolant directly to the turbine",
+            "A PWR needs no pressure control"
+          ],
+          "expected": "A PWR transfers primary-loop heat to a separate steam-generating secondary loop",
+          "explanation": "Pressurisation keeps PWR primary coolant liquid in normal operation, while a steam generator supplies the secondary loop. BWR steam is generated in the reactor vessel.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Pressurisation keeps PWR primary coolant liquid in normal operation, while a steam generator supplies the secondary loop. BWR steam is generated in the reactor vessel."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-12-1",
+      "title": "A turbofan has total air flow 120 kg/s and bypass ratio 5. What is its core air flow?",
+      "topic": "Jet engines and chemistry",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "A turbofan has total air flow 120 kg/s and bypass ratio 5. What is its core air flow?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "20 kg/s",
+            "24 kg/s",
+            "600 kg/s",
+            "100 kg/s"
+          ],
+          "expected": "20 kg/s",
+          "explanation": "BPR = bypass/core, so total = (1 + 5)core. Dividing total by BPR alone would neglect the core contribution to total flow.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "BPR = bypass/core, so total = (1 + 5)core. Dividing total by BPR alone would neglect the core contribution to total flow."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-12-2",
+      "title": "Density falls by half along a steady duct of constant area with no mass added. How must average velocity change?",
+      "topic": "Jet engines and chemistry",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Density falls by half along a steady duct of constant area with no mass added. How must average velocity change?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "It stays constant",
+            "It doubles",
+            "It halves",
+            "It becomes four times larger"
+          ],
+          "expected": "It doubles",
+          "explanation": "Continuity conserves mass flow ρAv. With A fixed and density halved, velocity must double; volume flow is not conserved in general.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Continuity conserves mass flow ρAv. With A fixed and density halved, velocity must double; volume flow is not conserved in general."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-12-3",
+      "title": "Why does a compressor require turbine shaft power, unlike an ideal passive diffuser?",
+      "topic": "Jet engines and chemistry",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Why does a compressor require turbine shaft power, unlike an ideal passive diffuser?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "The compressor merely converts speed to static pressure without work",
+            "The compressor adds work to raise total pressure",
+            "The diffuser creates shaft work from fuel combustion",
+            "Every static-pressure rise requires external shaft work"
+          ],
+          "expected": "The compressor adds work to raise total pressure",
+          "explanation": "A diffuser can trade kinetic energy for static pressure. A compressor uses shaft work to increase total pressure and temperature.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "A diffuser can trade kinetic energy for static pressure. A compressor uses shaft work to increase total pressure and temperature."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-12-4",
+      "title": "Why is not all combustor air fed directly into the primary flame zone?",
+      "topic": "Jet engines and chemistry",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "Why is not all combustor air fed directly into the primary flame zone?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "Dilution air is used solely to increase fuel concentration",
+            "Some air supports completion, dilution and hardware cooling",
+            "Turbine inlet temperature should always equal the maximum flame temperature",
+            "All bypass air must burn with fuel in the core"
+          ],
+          "expected": "Some air supports completion, dilution and hardware cooling",
+          "explanation": "Staged air distribution balances stable combustion, completion and turbine-temperature limits. Peak flame temperature is not the desired inlet temperature everywhere.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Staged air distribution balances stable combustion, completion and turbine-temperature limits. Peak flame temperature is not the desired inlet temperature everywhere."
+      ],
+      "visual": null
+    },
+    {
+      "id": "chem-abcd-12-5",
+      "title": "In a simplified jet momentum balance, mass flow is unchanged but exhaust speed relative to flight speed doubles. Neglect pressure thrust. What happens to momentum thrust?",
+      "topic": "Jet engines and chemistry",
+      "difficulty": "Developing",
+      "prompt": "Choose the single best answer.",
+      "hint": "Identify the physical quantity, state the relation and keep units consistent.",
+      "circuit": null,
+      "constants": {},
+      "fields": [
+        {
+          "id": "answer",
+          "label": "In a simplified jet momentum balance, mass flow is unchanged but exhaust speed relative to flight speed doubles. Neglect pressure thrust. What happens to momentum thrust?",
+          "kind": "choice",
+          "unit": "",
+          "options": [
+            "It remains unchanged",
+            "It doubles",
+            "It halves",
+            "It quadruples"
+          ],
+          "expected": "It doubles",
+          "explanation": "Momentum thrust is mass flow times the velocity increment. It scales linearly with that increment, unlike kinetic energy, which involves squared speed.",
+          "points": 1
+        }
+      ],
+      "steps": [
+        "Momentum thrust is mass flow times the velocity increment. It scales linearly with that increment, unlike kinetic energy, which involves squared speed."
+      ],
+      "visual": null
     }
   ],
   "papers": [],

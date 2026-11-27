@@ -5,6 +5,7 @@ import random
 from pathlib import Path
 from chemistry_lessons import MODULES
 from chemistry_questions import THEORY
+from chemistry_abcd import QUESTIONS
 
 EXERCISES = []
 MOCK_CALCULATIONS = []
@@ -254,6 +255,20 @@ for i,(total,bpr) in enumerate([(180,5),(240,7)],1):
           ('thrust','Total thrust',thrust,'Sum both mass flow × velocity-change terms.', 'numeric','N')],
          ['Split the air using the conventional bypass/core definition.', f'Core = {core:g} kg/s; bypass = {bypass:g} kg/s.', f'Thrust = {core:g} × 300 + {bypass:g} × 60 = {thrust:g} N.'],True,False)
 
+
+abcd_rng = random.Random(20261128)
+assert len(QUESTIONS) == 12
+for n, block in enumerate(QUESTIONS, 1):
+    rows = block.splitlines()
+    assert len(rows) == 5
+    for i, row in enumerate(rows, 1):
+        prompt, correct, a, b, c, explanation = row.split('|')
+        options = [correct, a, b, c]
+        assert len(set(options)) == 4
+        abcd_rng.shuffle(options)
+        exercise(f'chem-abcd-{n}-{i}', n, prompt, 'Choose the single best answer.',
+                 [field('answer', prompt, correct, explanation, 'choice', options=options)],
+                 [explanation], 'Developing')
 
 bank = dict(id='chemistry', title='Chemistry', version='chemistry-2026-v1', lessons=[],
             modules=MODULES, exercises=EXERCISES, papers=[], mockCalculationIds=MOCK_CALCULATIONS)
