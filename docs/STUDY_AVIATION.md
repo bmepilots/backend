@@ -213,4 +213,4 @@ after tab-retention/diagram changes. Lint and production build passed. 125 autho
 TeX expressions rendered under strict KaTeX. Standalone SVG contact sheets were
 visually inspected; angle labels, force decomposition and envelope labels improved.
 No browser-driven QA was performed (the earlier browser restriction remains).
-Release/push/live deployment evidence will be appended after it is actually observed.
+Released and verified on 2026-12-12 at 13:43:33 Europe/Budapest. See the Aviation release entry in [STATUS.md](STATUS.md) for CI, immutable image revisions, pre-update backup, successful V14 migration, health and public bundle evidence.
