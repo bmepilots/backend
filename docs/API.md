@@ -140,3 +140,7 @@ Fields additionally support `match` (exact option), `short` (case-insensitive fa
 ## Chemistry slide refresh — 2026-11-28
 
 Contract 11 extends Chemistry module sections with formulaTex (authored TeX) and exerciseIds (embedded practice links), and modules with practiceIds (end examples). Existing formula/checkId fields remain. Source calculations use the existing single-exercise PRACTICE request; returned steps contain explicit inline math delimiters. Public exercise keys/steps remain omitted. Mock allowlist grows to 24 numerical tasks; its 15/20 theory + one calculation shape is unchanged. Backend supports 1–11; frontend requires 11. See [refresh details](STUDY_CHEMISTRY_REFRESH.md).
+
+## Contract 12: Chemistry retake
+
+`GET /study/subjects` advertises Chemistry midterm `2` with optional bilingual `hu`, `source`, `retakeGuide` and paper `titleHu`/`descriptionHu` metadata. Public translations contain no expected values, explanations or steps. `POST /study/attempts` uses the existing request shape; retake MOCK requires a valid `paperId` and its exact ordered 13 theory + 2 calculation IDs. English option values remain canonical in either language. Retake theory earns +2/−1/0 (correct/wrong/blank); numeric fields use their weights without negative marks. Result fields add `awarded` and nullable `explanationHu`; exercise results add nullable `stepsHu`. Old snapshots remain readable. Progress accepts `subjectId=chemistry&midtermId=2` and preserves signed best/total scores. No schema migration. See STUDY_CHEMISTRY_RETAKE.md.

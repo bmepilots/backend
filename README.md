@@ -158,3 +158,7 @@ Contract10 coordinates availability of the new content and frontend tab; no API 
 ## Chemistry slide refresh — 2026-11-28
 
 Chemistry Learn now includes typeset mathematics, embedded ABCD/numerical retrieval checks, and source-linked end-of-lecture calculations from the November slide revision. The catalog has 216 tasks and 24 eligible mock calculations; all previous 184 tasks are unchanged. See [refresh source map and maintenance guide](docs/STUDY_CHEMISTRY_REFRESH.md). API contract 11 is additive; no schema migration.
+
+## Chemistry retake preparation (2026-12-12)
+
+Chemistry midterm 2 adds bilingual English/Hungarian preparation, 39 observed and 26 new MCQs, 10 calculations and five 13+2 mock papers. Theory uses +2/−1/0 scoring; existing banks/progress are preserved. See [retake architecture and evidence](docs/STUDY_CHEMISTRY_RETAKE.md). API contract 12; no database migration.

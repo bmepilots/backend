@@ -122,3 +122,7 @@ Contract10 coordinates availability of the new content and frontend tab; no API 
 ## Chemistry slide refresh — 2026-11-28
 
 The additive November Chemistry supplement is owned by scripts/chemistry_refresh.py and invoked after released exercises are generated. LearningSection adds formulaTex/exerciseIds; LearningModule adds practiceIds. Startup validates links and topic ownership. Grading and private attempt storage are unchanged; old exercise records remain identical. See [source map and compatibility](STUDY_CHEMISTRY_REFRESH.md).
+
+## Chemistry retake preparation (2026-12-12)
+
+Chemistry midterm 2 adds bilingual English/Hungarian preparation, 39 observed and 26 new MCQs, 10 calculations and five 13+2 mock papers. Theory uses +2/−1/0 scoring; existing banks/progress are preserved. See [retake architecture and evidence](STUDY_CHEMISTRY_RETAKE.md). API contract 12; no database migration.

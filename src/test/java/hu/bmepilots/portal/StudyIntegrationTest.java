@@ -104,6 +104,55 @@ class StudyIntegrationTest {
   }
 
   @Test
+  void retakeScoresNegativeMarksAndPersistsBilingualPrivateSnapshots() throws Exception {
+    var c = member();
+    var bank = catalog.bank("chemistry", "2");
+    var paper = bank.papers().getFirst();
+    var submissions = new ArrayList<Map<String, Object>>();
+    for (String id : paper.exerciseIds()) {
+      var answers = new HashMap<String, String>();
+      catalog
+          .exercise("chemistry", "2", id)
+          .fields()
+          .forEach(f -> answers.put(f.id(), f.expected()));
+      submissions.add(submission(id, answers));
+    }
+    // One wrong (-1), one blank (0), eleven correct (22), both calculations (14) = 35.
+    submissions.set(
+        0, submission(paper.exerciseIds().get(0), Map.of("choice", "Covalent bonding")));
+    submissions.set(1, submission(paper.exerciseIds().get(1), Map.of()));
+    var body = attempt("MOCK", submissions);
+    body.put("subjectId", "chemistry");
+    body.put("midtermId", "2");
+    body.put("version", bank.version());
+    body.put("paperId", paper.id());
+    var result = c.request("POST", "/study/attempts", body, 200);
+    assertThat(result.get("earned").asInt()).isEqualTo(35);
+    assertThat(result.get("possible").asInt()).isEqualTo(40);
+    assertThat(result.at("/exercises/0/fields/0/awarded").asInt()).isEqualTo(-1);
+    assertThat(result.at("/exercises/0/fields/0/explanationHu").asText()).isNotBlank();
+    assertThat(result.at("/exercises/0/question/hu/prompt").asText()).contains("kötéstípus");
+    assertThat(c.request("POST", "/study/attempts", body, 200)).isEqualTo(result);
+    assertThat(c.request("GET", "/study/attempts/" + result.get("id").asText(), null, 200))
+        .isEqualTo(result);
+    member().request("GET", "/study/attempts/" + result.get("id").asText(), null, 404);
+    var progress = c.request("GET", "/study/progress?subjectId=chemistry&midtermId=2", null, 200);
+    assertThat(progress.at("/total/attempts").asInt()).isEqualTo(1);
+    assertThat(progress.at("/exercises/0/bestEarned").asInt()).isEqualTo(-1);
+    assertThat(
+            c.request("GET", "/study/progress?subjectId=chemistry&midtermId=1", null, 200)
+                .at("/total/attempts")
+                .asInt())
+        .isZero();
+    body.put("requestId", UUID.randomUUID().toString());
+    body.put("submissions", submissions.subList(0, 14));
+    c.request("POST", "/study/attempts", body, 400);
+    body.put("submissions", submissions);
+    body.remove("paperId");
+    c.request("POST", "/study/attempts", body, 400);
+  }
+
+  @Test
   void chemistryMocksAndCheckpointsArePrivateReplaySafeAndSubjectScoped() throws Exception {
     var c = member();
     var bank = catalog.bank("chemistry", "1");

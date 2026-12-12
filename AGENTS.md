@@ -28,3 +28,5 @@ Use `pwsh -File scripts/test.ps1` with JAVA_HOME pointing to JDK 21. It starts t
 - docs/API.md: API contract, authentication and errors.
 - docs/STATUS.md: handoff record and verification evidence.
 - ../db/deploy/README.md: canonical VM deployment, persistent storage and operator procedures.
+
+Exception authorized 2026-12-12: Chemistry retake preparation (subject chemistry, midterm 2) has English and Hungarian UI/content. Keep the existing shell and other modules English; documentation stays English. See docs/STUDY_CHEMISTRY_RETAKE.md. API contract 12 adds bilingual retake metadata and signed grading results.

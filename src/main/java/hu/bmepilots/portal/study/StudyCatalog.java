@@ -59,7 +59,45 @@ public class StudyCatalog {
       List<Double> samples,
       List<Chart> charts) {}
 
-  public record Paper(String id, String title, String description, List<String> exerciseIds) {}
+  public record Paper(
+      String id,
+      String title,
+      String description,
+      List<String> exerciseIds,
+      String titleHu,
+      String descriptionHu) {}
+
+  public record Source(String origin, String reference) {}
+
+  public record TranslatedField(
+      String id, String label, List<String> options, String explanation) {}
+
+  public record PublicTranslatedField(String id, String label, List<String> options) {}
+
+  public record Translation(
+      String title,
+      String topic,
+      String prompt,
+      String hint,
+      List<TranslatedField> fields,
+      List<String> steps) {
+    PublicTranslation publicView() {
+      return new PublicTranslation(
+          title,
+          topic,
+          prompt,
+          hint,
+          fields.stream()
+              .map(f -> new PublicTranslatedField(f.id(), f.label(), f.options()))
+              .toList());
+    }
+  }
+
+  public record PublicTranslation(
+      String title, String topic, String prompt, String hint, List<PublicTranslatedField> fields) {}
+
+  public record RetakeGuide(
+      String title, String titleHu, String text, String textHu, String formula) {}
 
   public record Lesson(String title, String formula, String text, String trap) {}
 
@@ -98,7 +136,9 @@ public class StudyCatalog {
       Map<String, Double> constants,
       List<Field> fields,
       List<String> steps,
-      Visual visual) {
+      Visual visual,
+      Translation hu,
+      Source source) {
     PublicExercise publicView() {
       return new PublicExercise(
           id,
@@ -110,7 +150,9 @@ public class StudyCatalog {
           circuit,
           constants,
           fields.stream().map(Field::publicView).toList(),
-          visual);
+          visual,
+          hu == null ? null : hu.publicView(),
+          source);
     }
   }
 
@@ -124,7 +166,9 @@ public class StudyCatalog {
       Circuit circuit,
       Map<String, Double> constants,
       List<PublicField> fields,
-      Visual visual) {}
+      Visual visual,
+      PublicTranslation hu,
+      Source source) {}
 
   public record Subject(
       String id,
@@ -134,11 +178,13 @@ public class StudyCatalog {
       List<Exercise> exercises,
       List<Paper> papers,
       List<LearningModule> modules,
-      List<String> mockCalculationIds) {}
+      List<String> mockCalculationIds,
+      List<RetakeGuide> retakeGuide) {}
 
   private final Subject subject;
   private final Subject mechanics;
   private final Subject chemistry;
+  private final Subject retake;
 
   public StudyCatalog(ObjectMapper json) throws java.io.IOException {
     try (var stream = new ClassPathResource("study/engineering-v1.json").getInputStream()) {
@@ -150,8 +196,11 @@ public class StudyCatalog {
     try (var stream = new ClassPathResource("study/chemistry-v1.json").getInputStream()) {
       chemistry = json.readValue(stream, Subject.class);
     }
+    try (var stream = new ClassPathResource("study/chemistry-retake-v1.json").getInputStream()) {
+      retake = json.readValue(stream, Subject.class);
+    }
     Set<String> ids = new HashSet<>();
-    for (var bank : List.of(subject, mechanics, chemistry)) {
+    for (var bank : List.of(subject, mechanics, chemistry, retake)) {
       for (var e : bank.exercises()) {
         if (!ids.add(e.id()) || e.fields().isEmpty())
           throw new IllegalStateException("Invalid study catalog");
@@ -166,6 +215,7 @@ public class StudyCatalog {
       }
     }
     ChemistryRules.validateCatalog(chemistry);
+    ChemistryRetakeRules.validateCatalog(retake);
     for (var paper : mechanics.papers()) {
       var questions = paper.exerciseIds().stream().map(id -> exercise("2", id)).toList();
       if (questions.size() != 4
@@ -195,6 +245,7 @@ public class StudyCatalog {
   public Subject bank(String subjectId, String midtermId) {
     if (subject.id().equals(subjectId)) return bank(midtermId);
     if (chemistry.id().equals(subjectId) && "1".equals(midtermId)) return chemistry;
+    if (chemistry.id().equals(subjectId) && "2".equals(midtermId)) return retake;
     throw hu.bmepilots.portal.common.error.ApiException.missing();
   }
 
@@ -218,7 +269,16 @@ public class StudyCatalog {
                 "description",
                 "12 lectures · 15 or 20 theory questions + one calculation",
                 "subject",
-                bankView(chemistry))));
+                bankView(chemistry)),
+            Map.of(
+                "id",
+                "2",
+                "title",
+                "Retake preparation / PótZH",
+                "description",
+                "English + Magyar · 13 theory + 2 calculations · 5 mock papers",
+                "subject",
+                bankView(retake))));
     return List.of(publicView(), view);
   }
 
@@ -272,6 +332,8 @@ public class StudyCatalog {
         "modules",
         subject.modules() == null ? List.of() : subject.modules(),
         "mockCalculationIds",
-        subject.mockCalculationIds() == null ? List.of() : subject.mockCalculationIds());
+        subject.mockCalculationIds() == null ? List.of() : subject.mockCalculationIds(),
+        "retakeGuide",
+        subject.retakeGuide() == null ? List.of() : subject.retakeGuide());
   }
 }

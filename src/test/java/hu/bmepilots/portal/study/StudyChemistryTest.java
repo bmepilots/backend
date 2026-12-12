@@ -40,7 +40,7 @@ class StudyChemistryTest {
     String publicJson = new ObjectMapper().writeValueAsString(catalog.subjectsView());
     assertThat(publicJson).doesNotContain("\"expected\"", "\"explanation\"", "\"steps\"");
     assertThat(publicJson).contains("walkthrough", "Chemistry midterm");
-    assertThatThrownBy(() -> catalog.bank("chemistry", "2")).isInstanceOf(RuntimeException.class);
+    assertThatThrownBy(() -> catalog.bank("chemistry", "3")).isInstanceOf(RuntimeException.class);
     assertThatThrownBy(() -> catalog.exercise("basics-of-engineering", "1", "chem-theory-1-1"))
         .isInstanceOf(RuntimeException.class);
   }

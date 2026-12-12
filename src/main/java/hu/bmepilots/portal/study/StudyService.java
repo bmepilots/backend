@@ -51,7 +51,9 @@ public class StudyService {
       boolean correct,
       String expected,
       String explanation,
-      Integer points) {}
+      Integer points,
+      String explanationHu,
+      Integer awarded) {}
 
   public record ExerciseResult(
       String exerciseId,
@@ -59,7 +61,8 @@ public class StudyService {
       int possible,
       List<FieldResult> fields,
       List<String> steps,
-      StudyCatalog.PublicExercise question) {}
+      StudyCatalog.PublicExercise question,
+      List<String> stepsHu) {}
 
   public record Result(String id, int earned, int possible, List<ExerciseResult> exercises) {}
 
@@ -105,7 +108,11 @@ public class StudyService {
     if (attempt.mode().equals("PRACTICE") && exercises.size() != 1) throw invalid();
     if (attempt.mode().equals("PRACTICE") && attempt.paperId() != null) throw invalid();
     boolean chemistry = subject.id().equals("chemistry");
-    if (attempt.mode().equals("MOCK") && chemistry) {
+    boolean retake = chemistry && attempt.midtermId().equals("2");
+    if (attempt.mode().equals("MOCK")
+        && retake
+        && !ChemistryRetakeRules.validMock(subject, attempt.paperId(), exercises)) throw invalid();
+    if (attempt.mode().equals("MOCK") && chemistry && !retake) {
       if (attempt.paperId() != null || !ChemistryRules.validMock(subject, exercises))
         throw invalid();
     }
@@ -136,23 +143,37 @@ public class StudyService {
       var fields =
           e.fields().stream()
               .map(
-                  f ->
-                      new FieldResult(
-                          f.id(),
-                          answers.getOrDefault(f.id(), ""),
-                          StudyGrader.correct(f, answers.get(f.id()), e.constants()),
-                          f.expected(),
-                          f.explanation(),
-                          f.weight()))
+                  f -> {
+                    String answer = answers.getOrDefault(f.id(), "");
+                    boolean correct = StudyGrader.correct(f, answer, e.constants());
+                    return new FieldResult(
+                        f.id(),
+                        answer,
+                        correct,
+                        f.expected(),
+                        f.explanation(),
+                        f.weight(),
+                        e.hu() == null
+                            ? null
+                            : e.hu().fields().stream()
+                                .filter(h -> h.id().equals(f.id()))
+                                .findFirst()
+                                .orElseThrow()
+                                .explanation(),
+                        retake
+                            ? ChemistryRetakeRules.awarded(correct, answer, f.kind(), f.weight())
+                            : correct ? f.weight() : 0);
+                  })
               .toList();
       results.add(
           new ExerciseResult(
               e.id(),
-              fields.stream().filter(FieldResult::correct).mapToInt(FieldResult::points).sum(),
+              fields.stream().mapToInt(FieldResult::awarded).sum(),
               fields.stream().mapToInt(FieldResult::points).sum(),
               fields,
               e.steps(),
-              e.publicView()));
+              e.publicView(),
+              e.hu() == null ? null : e.hu().steps()));
     }
     var result =
         new Result(
