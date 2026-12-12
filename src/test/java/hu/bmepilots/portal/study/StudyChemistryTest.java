@@ -38,7 +38,11 @@ class StudyChemistryTest {
       assertThat(m.worked().walkthrough()).isNotEmpty();
     }
     String publicJson = new ObjectMapper().writeValueAsString(catalog.subjectsView());
-    assertThat(publicJson).doesNotContain("\"expected\"", "\"explanation\"", "\"steps\"");
+    assertThat(publicJson).doesNotContain("\"expected\"", "\"steps\"");
+    // Textbook checks have public gated teaching feedback; scored exercise keys remain private.
+    for (var exercises : new ObjectMapper().readTree(publicJson).findValues("exercises"))
+      assertThat(exercises.toString())
+          .doesNotContain("\"expected\"", "\"explanation\"", "\"steps\"");
     assertThat(publicJson).contains("walkthrough", "Chemistry midterm");
     assertThatThrownBy(() -> catalog.bank("chemistry", "3")).isInstanceOf(RuntimeException.class);
     assertThatThrownBy(() -> catalog.exercise("basics-of-engineering", "1", "chem-theory-1-1"))

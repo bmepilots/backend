@@ -30,3 +30,5 @@ Use `pwsh -File scripts/test.ps1` with JAVA_HOME pointing to JDK 21. It starts t
 - ../db/deploy/README.md: canonical VM deployment, persistent storage and operator procedures.
 
 Exception authorized 2026-12-12: Chemistry retake preparation (subject chemistry, midterm 2) has English and Hungarian UI/content. Keep the existing shell and other modules English; documentation stays English. See docs/STUDY_CHEMISTRY_RETAKE.md. API contract 12 adds bilingual retake metadata and signed grading results.
+
+Aviation contract13 adds V14 private reading state and authenticated source figures. Preserve original prompt/option snapshots, stable page IDs, exact source paper order and source caveat annotations. See docs/STUDY_AVIATION.md before editing that subject.

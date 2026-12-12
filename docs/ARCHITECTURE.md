@@ -126,3 +126,7 @@ The additive November Chemistry supplement is owned by scripts/chemistry_refresh
 ## Chemistry retake preparation (2026-12-12)
 
 Chemistry midterm 2 adds bilingual English/Hungarian preparation, 39 observed and 26 new MCQs, 10 calculations and five 13+2 mock papers. Theory uses +2/−1/0 scoring; existing banks/progress are preserved. See [retake architecture and evidence](STUDY_CHEMISTRY_RETAKE.md). API contract 12; no database migration.
+
+## Aviation reading state and source bank
+
+Contract 13 adds a versioned Aviation subject to StudyCatalog. StudyReadingService owns per-user bounded state with a user-row lock and optimistic version; Flyway V14 creates its table. Scored source exercises use existing immutable attempts; formative book checks are separate. Allowlisted source figures require authentication/no-store. See [STUDY_AVIATION.md](STUDY_AVIATION.md).

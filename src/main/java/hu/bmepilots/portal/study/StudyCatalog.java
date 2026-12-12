@@ -110,7 +110,11 @@ public class StudyCatalog {
       String modelAnswer,
       String checkId,
       String formulaTex,
-      List<String> exerciseIds) {}
+      List<String> exerciseIds,
+      BookCheck check) {}
+
+  public record BookCheck(
+      String kind, String prompt, List<String> options, String answer, String explanation) {}
 
   public record WorkedExample(String prompt, List<String> walkthrough) {}
 
@@ -185,6 +189,7 @@ public class StudyCatalog {
   private final Subject mechanics;
   private final Subject chemistry;
   private final Subject retake;
+  private final Subject aviation;
 
   public StudyCatalog(ObjectMapper json) throws java.io.IOException {
     try (var stream = new ClassPathResource("study/engineering-v1.json").getInputStream()) {
@@ -200,16 +205,25 @@ public class StudyCatalog {
       retake = json.readValue(stream, Subject.class);
     }
     Set<String> ids = new HashSet<>();
-    for (var bank : List.of(subject, mechanics, chemistry, retake)) {
+    try (var stream = new ClassPathResource("study/aviation-v1.json").getInputStream()) {
+      aviation = json.readValue(stream, Subject.class);
+    }
+    for (var bank : List.of(subject, mechanics, chemistry, retake, aviation)) {
       for (var e : bank.exercises()) {
         if (!ids.add(e.id()) || e.fields().isEmpty())
           throw new IllegalStateException("Invalid study catalog");
         Set<String> fields = new HashSet<>();
         for (var f : e.fields()) {
           if (!fields.add(f.id())
-              || f.weight() < 1
+              || (f.weight() < 1 && !(f.kind().equals("reflection") && f.weight() == 0))
               || f.weight() > 25
-              || !StudyGrader.correct(f, f.expected(), e.constants()))
+              || (!f.kind().equals("reflection")
+                  && !StudyGrader.correct(
+                      f,
+                      f.kind().equals("numeric-alternatives")
+                          ? f.expected().split("\\|")[0]
+                          : f.expected(),
+                      e.constants())))
             throw new IllegalStateException("Invalid answer key: " + e.id() + "/" + f.id());
         }
       }
@@ -246,6 +260,7 @@ public class StudyCatalog {
     if (subject.id().equals(subjectId)) return bank(midtermId);
     if (chemistry.id().equals(subjectId) && "1".equals(midtermId)) return chemistry;
     if (chemistry.id().equals(subjectId) && "2".equals(midtermId)) return retake;
+    if (aviation.id().equals(subjectId) && "1".equals(midtermId)) return aviation;
     throw hu.bmepilots.portal.common.error.ApiException.missing();
   }
 
@@ -279,7 +294,20 @@ public class StudyCatalog {
                 "English + Magyar · 13 theory + 2 calculations · 5 mock papers",
                 "subject",
                 bankView(retake))));
-    return List.of(publicView(), view);
+    var aviationView = new LinkedHashMap<String, Object>(bankView(aviation));
+    aviationView.put(
+        "midterms",
+        List.of(
+            Map.of(
+                "id",
+                "1",
+                "title",
+                "Course preparation",
+                "description",
+                "Visual textbook and all original source exercises",
+                "subject",
+                bankView(aviation))));
+    return List.of(publicView(), view, aviationView);
   }
 
   public Exercise exercise(String midtermId, String id) {

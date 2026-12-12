@@ -37,7 +37,7 @@ public class StudyService {
       @NotBlank @Size(max = 80) String subjectId,
       @NotBlank @Size(max = 40) String version,
       @NotNull @Pattern(regexp = "PRACTICE|MOCK") String mode,
-      @NotNull @Size(min = 1, max = 21) List<@NotNull @Valid Submission> submissions,
+      @NotNull @Size(min = 1, max = 120) List<@NotNull @Valid Submission> submissions,
       @Pattern(regexp = "1|2") String midtermId,
       @Size(max = 80) String paperId) {
     public Attempt {
@@ -109,6 +109,16 @@ public class StudyService {
     if (attempt.mode().equals("PRACTICE") && attempt.paperId() != null) throw invalid();
     boolean chemistry = subject.id().equals("chemistry");
     boolean retake = chemistry && attempt.midtermId().equals("2");
+    boolean aviation = subject.id().equals("basics-of-aviation-and-meteorology");
+    if (attempt.mode().equals("MOCK") && aviation) {
+      var paper =
+          subject.papers().stream()
+              .filter(p -> p.id().equals(attempt.paperId()))
+              .findFirst()
+              .orElseThrow(this::invalid);
+      if (!paper.exerciseIds().equals(exercises.stream().map(StudyCatalog.Exercise::id).toList()))
+        throw invalid();
+    }
     if (attempt.mode().equals("MOCK")
         && retake
         && !ChemistryRetakeRules.validMock(subject, attempt.paperId(), exercises)) throw invalid();
@@ -125,7 +135,10 @@ public class StudyService {
       if (!paper.exerciseIds().equals(exercises.stream().map(StudyCatalog.Exercise::id).toList()))
         throw invalid();
     }
-    if (attempt.mode().equals("MOCK") && !chemistry && attempt.midtermId().equals("1")) {
+    if (attempt.mode().equals("MOCK")
+        && !chemistry
+        && !aviation
+        && attempt.midtermId().equals("1")) {
       if (attempt.paperId() != null) throw invalid();
       if (exercises.size() != 6
           || count(exercises, "Theory") != 3

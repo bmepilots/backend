@@ -36,6 +36,15 @@ public final class StudyGrader {
           yield Double.isFinite(actual)
               && Math.abs(actual - expected) <= Math.max(1e-6, Math.abs(expected) * .005);
         }
+        case "numeric-alternatives" -> {
+          double actual = number(input, field.unit());
+          yield Double.isFinite(actual)
+              && Arrays.stream(field.expected().split("\\|"))
+                  .mapToDouble(Double::parseDouble)
+                  .anyMatch(
+                      expected ->
+                          Math.abs(actual - expected) <= Math.max(1e-6, Math.abs(expected) * .005));
+        }
         case "equation" -> equivalent(input, field.expected(), constants);
         default -> false;
       };

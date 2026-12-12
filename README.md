@@ -162,3 +162,7 @@ Chemistry Learn now includes typeset mathematics, embedded ABCD/numerical retrie
 ## Chemistry retake preparation (2026-12-12)
 
 Chemistry midterm 2 adds bilingual English/Hungarian preparation, 39 observed and 26 new MCQs, 10 calculations and five 13+2 mock papers. Theory uses +2/−1/0 scoring; existing banks/progress are preserved. See [retake architecture and evidence](docs/STUDY_CHEMISTRY_RETAKE.md). API contract 12; no database migration.
+
+## Aviation textbook (contract 13)
+
+Exam prep now includes Basics of Aviation & Meteorology: 96 pages, 120 original source exercises, four source mocks and private reading state. See [Aviation implementation](docs/STUDY_AVIATION.md). Flyway V14 adds reading progress; the backend serves original figures only to authenticated members.

@@ -62,7 +62,10 @@ class StudyRetakeTest {
   void privateTranslationsDoNotLeakKeysOrWorkedSolutions() {
     String publicJson = new ObjectMapper().writeValueAsString(catalog.subjectsView());
     assertThat(publicJson).contains("titleHu", "retakeGuide", "Korábbi");
-    assertThat(publicJson).doesNotContain("\"expected\"", "\"explanation\"", "\"steps\"");
+    assertThat(publicJson).doesNotContain("\"expected\"", "\"steps\"");
+    for (var exercises : new ObjectMapper().readTree(publicJson).findValues("exercises"))
+      assertThat(exercises.toString())
+          .doesNotContain("\"expected\"", "\"explanation\"", "\"steps\"");
     assertThat(publicJson)
         .doesNotContain("The intended answer concerns the carbon and hydrogen in coal.");
   }

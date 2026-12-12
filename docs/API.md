@@ -144,3 +144,9 @@ Contract 11 extends Chemistry module sections with formulaTex (authored TeX) and
 ## Contract 12: Chemistry retake
 
 `GET /study/subjects` advertises Chemistry midterm `2` with optional bilingual `hu`, `source`, `retakeGuide` and paper `titleHu`/`descriptionHu` metadata. Public translations contain no expected values, explanations or steps. `POST /study/attempts` uses the existing request shape; retake MOCK requires a valid `paperId` and its exact ordered 13 theory + 2 calculation IDs. English option values remain canonical in either language. Retake theory earns +2/−1/0 (correct/wrong/blank); numeric fields use their weights without negative marks. Result fields add `awarded` and nullable `explanationHu`; exercise results add nullable `stepsHu`. Old snapshots remain readable. Progress accepts `subjectId=chemistry&midtermId=2` and preserves signed best/total scores. No schema migration. See STUDY_CHEMISTRY_RETAKE.md.
+
+## Aviation / reading API (contract 13)
+
+Subject `basics-of-aviation-and-meteorology`, midterm `1`, has 120 original tasks and exact papers of 88/13/15/4 items. Attempt submission bound is now 120; old subject-specific rules remain. `numeric-alternatives` uses enumerated private values; `reflection` has zero automatic points.
+
+`GET /study/reading?subjectId=...` returns `{subjectId,version,location,pages}`; `PUT /study/reading` accepts the same state (CSRF required). Page values are `{completed,bookmarked,note,reviewStage,due}`. Known page IDs only; max200 pages, max4000 note characters, stage0–5. Stale versions return409 `READING_STATE_CHANGED`; invalid page returns400. Notes are private and absent from audit payloads. `GET /study/figures/{name}` serves five allowlisted PNGs, session required, no-store. See [STUDY_AVIATION.md](STUDY_AVIATION.md) for precise invariants.

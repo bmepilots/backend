@@ -104,6 +104,97 @@ class StudyIntegrationTest {
   }
 
   @Test
+  void aviationFullPaperReadingOwnershipConcurrencyAndFigures() throws Exception {
+    var c = member();
+    var other = member();
+    String subject = "basics-of-aviation-and-meteorology";
+    var bank = catalog.bank(subject, "1");
+    var paper = bank.papers().getFirst();
+    var submissions =
+        paper.exerciseIds().stream()
+            .map(
+                id -> {
+                  var q = catalog.exercise(subject, "1", id);
+                  return submission(id, Map.of("answer", q.fields().getFirst().expected()));
+                })
+            .toList();
+    var body = attempt("MOCK", submissions);
+    body.put("subjectId", subject);
+    body.put("version", bank.version());
+    body.put("paperId", paper.id());
+    var result = c.request("POST", "/study/attempts", body, 200);
+    assertThat(result.get("earned").asInt()).isEqualTo(88);
+    assertThat(result.get("possible").asInt()).isEqualTo(88);
+    assertThat(c.request("POST", "/study/attempts", body, 200)).isEqualTo(result);
+    other.request("GET", "/study/attempts/" + result.get("id").asText(), null, 404);
+    body.put("requestId", UUID.randomUUID().toString());
+    body.put("submissions", submissions.subList(0, 87));
+    c.request("POST", "/study/attempts", body, 400);
+    var initial = c.request("GET", "/study/reading?subjectId=" + subject, null, 200);
+    assertThat(initial.get("version").asInt()).isZero();
+    String page = "av-foundations/0";
+    var state =
+        new HashMap<String, Object>(
+            Map.of(
+                "subjectId",
+                subject,
+                "version",
+                0,
+                "location",
+                page,
+                "pages",
+                Map.of(
+                    page,
+                    Map.of(
+                        "completed",
+                        true,
+                        "bookmarked",
+                        true,
+                        "note",
+                        "My private note",
+                        "reviewStage",
+                        1,
+                        "due",
+                        "2027-01-01"))));
+    var saved = c.request("PUT", "/study/reading", state, 200);
+    assertThat(saved.get("version").asInt()).isEqualTo(1);
+    assertThat(c.request("GET", "/study/reading?subjectId=" + subject, null, 200)).isEqualTo(saved);
+    assertThat(
+            other
+                .request("GET", "/study/reading?subjectId=" + subject, null, 200)
+                .get("pages")
+                .size())
+        .isZero();
+    c.request("PUT", "/study/reading", state, 409);
+    state.put("version", 1);
+    state.put("location", "unknown-page");
+    c.request("PUT", "/study/reading", state, 400);
+    state.put("location", page);
+    state.put(
+        "pages",
+        Map.of(
+            page,
+            Map.of(
+                "completed",
+                true,
+                "bookmarked",
+                true,
+                "note",
+                "x".repeat(4001),
+                "reviewStage",
+                1)));
+    c.request("PUT", "/study/reading", state, 400);
+    new Client().request("GET", "/study/reading?subjectId=" + subject, null, 401);
+    new Client().request("GET", "/study/figures/figure1.png", null, 401);
+    var figure = c.send("GET", "/study/figures/figure1.png", null, false);
+    assertThat(figure.statusCode()).isEqualTo(200);
+    assertThat(figure.headers().firstValue("Content-Type").orElse("")).startsWith("image/png");
+    assertThat(figure.headers().firstValue("Cache-Control").orElse("")).contains("no-store");
+    c.request("GET", "/study/figures/missing.png", null, 404);
+    assertThat(other.send("PUT", "/study/reading", state, false).statusCode()).isEqualTo(403);
+  }
+
+  @Test
   void retakeScoresNegativeMarksAndPersistsBilingualPrivateSnapshots() throws Exception {
     var c = member();
     var bank = catalog.bank("chemistry", "2");
