@@ -310,3 +310,9 @@ The coordinated local backup 20261216T133910Z had a COMPLETE marker. Flyway hist
 ## 2026-12-16 — Bilingual numerical walkthroughs
 
 Updated all 38 Chemistry retake calculations with 166 paired steps. No other parsed bank fields changed. Local Maven verify passed all 80 tests using an isolated tmpfs MariaDB on loopback 13308 and an ignored project copy with only test JDBC ports adjusted. The temporary test database and network were removed. Spotless passed. All 314 embedded expressions in these steps rendered with strict KaTeX. No change to schema, contract or grading version.
+
+## 2026-12-16 — Guided review release verified
+
+[Backend b55f5af](https://github.com/bmepilots/backend/actions/runs/49821797413) and [frontend 695412a](https://github.com/bmepilots/frontend/actions/runs/49824802296) passed CI and image publication. The automatic updater recorded this pair at 14:59:55 UTC with a completed local backup at 20261216T145932Z. All four services were healthy, Flyway history was unchanged, both timers were active and the gateway check passed. The public calculation and formula links returned 200, StudyPage-C2Me1ihR.js matched the local build and anonymous API access remained 401.
+
+Rendered the 38 real calculation reviews with the React formula and math components in each language. Each set contained 166 steps, 283 symbol rows and 498 MathML expressions with no formula fallback. No signed-in browser or production answer submission was used. Historical attempts store a snapshot of the original worked solution. Start a new attempt to see revised numerical steps.
