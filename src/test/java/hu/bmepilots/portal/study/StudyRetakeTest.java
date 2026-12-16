@@ -23,8 +23,8 @@ class StudyRetakeTest {
 
   @Test
   void observedTheoryIsCompleteAndOriginalPapersHaveTheObservedBlueprint() {
-    assertThat(bank.exercises()).hasSize(75);
-    assertThat(bank.papers()).hasSize(5);
+    assertThat(bank.exercises()).hasSize(103);
+    assertThat(bank.papers()).hasSize(6);
     for (String group : List.of("a", "b", "c", "d", "e")) {
       var questions =
           bank.exercises().stream()
@@ -56,6 +56,43 @@ class StudyRetakeTest {
       assertThat(ChemistryRetakeRules.validMock(bank, paper.id(), swapped)).isFalse();
     }
     assertThat(catalog.bank("chemistry", "1").exercises()).hasSize(216);
+  }
+
+  @Test
+  void lectureCalculationsPreserveSourceGivensAndGradingAndCoverAllModules() {
+    var first = catalog.bank("chemistry", "1");
+    for (var module : first.modules()) {
+      assertThat(module.practiceIds()).isNotEmpty();
+      for (var id : module.practiceIds()) {
+        var source = catalog.exercise("chemistry", "1", id);
+        var task =
+            catalog.exercise("chemistry", "2", id.replaceFirst("^chem-", "chem-retake-review-"));
+        assertThat(task.prompt()).isEqualTo(source.prompt());
+        assertThat(task.hu().prompt()).isNotBlank();
+        assertThat(task.fields())
+            .extracting(f -> List.of(f.id(), f.unit(), f.expected()))
+            .containsExactlyElementsOf(
+                source.fields().stream()
+                    .map(f -> List.of(f.id(), f.unit(), f.expected()))
+                    .toList());
+      }
+    }
+  }
+
+  @Test
+  void newPaperSeparatesPurityAndGibbsFromEnthalpy() {
+    var paper =
+        bank.papers().stream().filter(p -> p.id().equals("retake-f")).findFirst().orElseThrow();
+    assertThat(paper.exerciseIds()).endsWith("chem-retake-lime-purity", "chem-retake-methanol-g");
+    assertThat(answer("lime-purity", "dose")).isEqualTo(224);
+    assertThat(answer("lime-purity", "pure")).isEqualTo(448);
+    assertThat(answer("lime-purity", "commercial") * 0.8).isEqualTo(448);
+    assertThat(answer("methanol-g", "reaction")).isEqualTo(-25.1);
+    assertThat(answer("methanol-h", "reaction")).isEqualTo(-91.0);
+    var deltaG = catalog.exercise("chemistry", "2", "chem-retake-methanol-g").fields().getLast();
+    assertThat(StudyGrader.correct(deltaG, "-25,1 kJ/mol", Map.of())).isTrue();
+    assertThat(StudyGrader.correct(deltaG, "-91", Map.of())).isFalse();
+    assertThat(StudyGrader.correct(deltaG, "25.1", Map.of())).isFalse();
   }
 
   @Test

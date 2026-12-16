@@ -4558,6 +4558,2193 @@
           "Negatív ΔG az előrehaladásnak kedvez rögzített T és p mellett; önmagában nem mond semmit a sebességről."
         ]
       }
+    },
+    {
+      "id": "chem-retake-lime-purity",
+      "title": "Quicklime dose and commercial purity",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "For 2,000 m³ of raw water per day, carbonate hardness is 3.5 mmol CaO/L and free CO₂ is 0.5 mmol/L. Each mmol of hardness or free CO₂ requires one mmol of CaO (56 g/mol). Ignore other demands. Commercial quicklime is 80% CaO by mass. Find the pure dose, daily pure mass and daily commercial mass.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "lime",
+        "title": "Quicklime dose and commercial purity",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "reconstructed",
+        "reference": "L7 · 28"
+      },
+      "fields": [
+        {
+          "id": "dose",
+          "label": "Pure CaO dose",
+          "kind": "numeric",
+          "unit": "g/m³",
+          "options": [],
+          "expected": "224",
+          "points": 2,
+          "explanation": "1 mmol/L equals 1 mol/m³. Add both demands before multiplying by 56."
+        },
+        {
+          "id": "pure",
+          "label": "Pure CaO per day",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "448",
+          "points": 2,
+          "explanation": "Multiply by daily volume and convert grams to kilograms."
+        },
+        {
+          "id": "commercial",
+          "label": "Commercial quicklime per day",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "560",
+          "points": 4,
+          "explanation": "Only 0.80 kg of each kilogram is active. Divide by 0.80."
+        }
+      ],
+      "steps": [
+        "Both bicarbonate removal and dissolved CO₂ consume lime. \\(D=56(3.5+0.5)=224\\ \\mathrm{g/m^3}\\).",
+        "\\(m=224\\times2000/1000=448\\ \\mathrm{kg/day}\\) of pure CaO.",
+        "\\(0.80m_{\\rm commercial}=448\\), so buy \\(448/0.80=560\\ \\mathrm{kg/day}\\). Check that the less pure material weighs more."
+      ],
+      "hu": {
+        "title": "Vízlágyítás és az égetett mész tisztasága",
+        "topic": "Számolások",
+        "prompt": "Naponta 2000 m³ nyersvizet lágyítunk. A karbonátkeménység 3,5 mmol CaO/l, a szabad CO₂ koncentrációja 0,5 mmol/l. A keménység és a szabad CO₂ minden mmol-jára egy mmol CaO kell (56 g/mol). Egyéb mészigénnyel ne számolj. Az égetett mész 80 tömeg% CaO-t tartalmaz. Mennyi a tiszta adag, a napi tiszta tömeg és a napi kereskedelmi mennyiség?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "dose",
+            "label": "Tiszta CaO adagja",
+            "options": [],
+            "explanation": "1 mmol/l ugyanannyi, mint 1 mol/m³. Összeadás után szorozz 56-tal."
+          },
+          {
+            "id": "pure",
+            "label": "Tiszta CaO naponta",
+            "options": [],
+            "explanation": "Szorozz a napi térfogattal, majd a grammot váltsd kilogrammra."
+          },
+          {
+            "id": "commercial",
+            "label": "Kereskedelmi égetett mész naponta",
+            "options": [],
+            "explanation": "Kilogrammonként csak 0,80 kg a hatóanyag. Ossz 0,80-nal."
+          }
+        ],
+        "steps": [
+          "A hidrogén-karbonát és a szabad CO₂ is fogyaszt meszet. \\(D=56(3{,}5+0{,}5)=224\\ \\mathrm{g/m^3}\\).",
+          "A napi tiszta igény \\(224\\times2000/1000=448\\ \\mathrm{kg}\\). Az osztás a grammot váltja kilogrammra.",
+          "A kereskedelmi tömeg 80%-a adja a 448 kg hatóanyagot. \\(m=448/0{,}80=560\\ \\mathrm{kg}\\) naponta. Ellenőrzésként a kevésbé tiszta anyagból több kell."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-methanol-g",
+      "title": "Methanol synthesis · ΔG°",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "At 298 K consider CO(g) + 2H₂(g) → CH₃OH(g). Standard formation values ΔfG° are CO(g) -137.2, H₂(g) 0, CH₃OH(g) -162.3 kJ/mol. Find the weighted reactant sum and the standard reaction Gibbs energy per mole of methanol. Keep the sign.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "formation",
+        "title": "Methanol synthesis · ΔG°",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "reconstructed",
+        "reference": "L3 · 20–25"
+      },
+      "fields": [
+        {
+          "id": "reactants",
+          "label": "Weighted reactant sum",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "-137.2",
+          "points": 2,
+          "explanation": "H₂ is an element in its reference state. Its formation value is zero."
+        },
+        {
+          "id": "reaction",
+          "label": "Reaction ΔG°",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "-25.1",
+          "points": 4,
+          "explanation": "Subtract the signed reactant sum from the product sum. Use gaseous methanol."
+        }
+      ],
+      "steps": [
+        "Use the Gibbs energy column for every species. \\(\\Delta_r G^\\circ=\\sum_{p}\\nu\\Delta_f G^\\circ-\\sum_{r}\\nu\\Delta_f G^\\circ\\).",
+        "CO has coefficient 1 and H₂ has coefficient 2. The reactant sum is -137.2 + 2 × 0. The product is gaseous methanol.",
+        "\\(-162.3-(-137.2+2\\times0)=-25.1\\ \\mathrm{kJ/mol}\\).",
+        "Negative ΔG° favours products under standard conditions. It does not predict speed."
+      ],
+      "hu": {
+        "title": "Metanolszintézis · ΔG°",
+        "topic": "Számolások",
+        "prompt": "298 K-en a reakció CO(g) + 2H₂(g) → CH₃OH(g). A standard képződési értékek (ΔfG°) a következők. CO(g) -137,2, H₂(g) 0, CH₃OH(g) -162,3 kJ/mol. Add meg a kiindulási anyagok együtthatókkal súlyozott összegét és a standard reakcióváltozást (ΔrG°) egy mol metanolra, előjellel.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "reactants",
+            "label": "Kiindulási anyagok súlyozott összege",
+            "options": [],
+            "explanation": "A H₂ referenciaállapotú elem, ezért a képződési értéke nulla."
+          },
+          {
+            "id": "reaction",
+            "label": "Reakció ΔG°",
+            "options": [],
+            "explanation": "A termékek összegéből vond ki a kiindulási anyagok előjeles összegét. Gázhalmazállapotú metanollal számolj."
+          }
+        ],
+        "steps": [
+          "A keresett mennyiség a Gibbs-szabadenergia. Minden anyagnál ugyanazt az oszlopot használd. \\(\\Delta_r G^\\circ=\\sum_{p}\\nu\\Delta_f G^\\circ-\\sum_{r}\\nu\\Delta_f G^\\circ\\).",
+          "A CO együtthatója 1, a H₂-é 2. A kiindulási oldal összege -137.2 + 2 × 0. A termék gázhalmazállapotú metanol.",
+          "\\(-162.3-(-137.2+2\\times0)=-25.1\\ \\mathrm{kJ/mol}\\).",
+          "A negatív ΔG° standard körülmények között a termékképződésnek kedvez. A sebességet ebből nem tudjuk meg."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-methanol-h",
+      "title": "Hess’s law · methanol synthesis ΔH°",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "At 298 K consider CO(g) + 2H₂(g) → CH₃OH(g). Standard formation values ΔfH° are CO(g) -110.5, H₂(g) 0, CH₃OH(g) -201.5 kJ/mol. Find the weighted reactant sum and the standard reaction enthalpy per mole of methanol. Keep the sign.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "formation",
+        "title": "Hess’s law · methanol synthesis ΔH°",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "original",
+        "reference": "L3 · 20–25"
+      },
+      "fields": [
+        {
+          "id": "reactants",
+          "label": "Weighted reactant sum",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "-110.5",
+          "points": 2,
+          "explanation": "H₂ is an element in its reference state. Its formation value is zero."
+        },
+        {
+          "id": "reaction",
+          "label": "Reaction ΔH°",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "-91.0",
+          "points": 4,
+          "explanation": "Subtract the signed reactant sum from the product sum. Use gaseous methanol."
+        }
+      ],
+      "steps": [
+        "Use the enthalpy column for every species. \\(\\Delta_r H^\\circ=\\sum_{p}\\nu\\Delta_f H^\\circ-\\sum_{r}\\nu\\Delta_f H^\\circ\\).",
+        "CO has coefficient 1 and H₂ has coefficient 2. The reactant sum is -110.5 + 2 × 0. The product is gaseous methanol.",
+        "\\(-201.5-(-110.5+2\\times0)=-91.0\\ \\mathrm{kJ/mol}\\).",
+        "Negative ΔH° means the reaction releases heat at constant pressure. It does not determine spontaneity by itself."
+      ],
+      "hu": {
+        "title": "Hess-törvény · metanolszintézis ΔH°",
+        "topic": "Számolások",
+        "prompt": "298 K-en a reakció CO(g) + 2H₂(g) → CH₃OH(g). A standard képződési értékek (ΔfH°) a következők. CO(g) -110,5, H₂(g) 0, CH₃OH(g) -201,5 kJ/mol. Add meg a kiindulási anyagok együtthatókkal súlyozott összegét és a standard reakcióváltozást (ΔrH°) egy mol metanolra, előjellel.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "reactants",
+            "label": "Kiindulási anyagok súlyozott összege",
+            "options": [],
+            "explanation": "A H₂ referenciaállapotú elem, ezért a képződési értéke nulla."
+          },
+          {
+            "id": "reaction",
+            "label": "Reakció ΔH°",
+            "options": [],
+            "explanation": "A termékek összegéből vond ki a kiindulási anyagok előjeles összegét. Gázhalmazállapotú metanollal számolj."
+          }
+        ],
+        "steps": [
+          "A keresett mennyiség a reakcióentalpia. Minden anyagnál ugyanazt az oszlopot használd. \\(\\Delta_r H^\\circ=\\sum_{p}\\nu\\Delta_f H^\\circ-\\sum_{r}\\nu\\Delta_f H^\\circ\\).",
+          "A CO együtthatója 1, a H₂-é 2. A kiindulási oldal összege -110.5 + 2 × 0. A termék gázhalmazállapotú metanol.",
+          "\\(-201.5-(-110.5+2\\times0)=-91.0\\ \\mathrm{kJ/mol}\\).",
+          "A negatív ΔH° állandó nyomáson hőleadást jelent. Önmagában nem dönti el a spontaneitást."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-calc-1-1",
+      "title": "Mass to amount",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Original foundation extension: 54 g water, M = 18.0 g/mol. Find amount and mass of oxygen atoms in this sample (O = 16.0 g/mol).",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "amount",
+        "title": "Mass to amount",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "extension",
+        "reference": "L1"
+      },
+      "fields": [
+        {
+          "id": "amount",
+          "label": "Amount of water",
+          "kind": "numeric",
+          "unit": "mol",
+          "options": [],
+          "expected": "3.0",
+          "points": 2,
+          "explanation": "Divide mass by molar mass."
+        },
+        {
+          "id": "oxygen",
+          "label": "Mass of oxygen",
+          "kind": "numeric",
+          "unit": "g",
+          "options": [],
+          "expected": "48.0",
+          "points": 4,
+          "explanation": "One mole H2O contains one mole oxygen atoms."
+        }
+      ],
+      "steps": [
+        "Convert mass to mol using 18.0 g/mol.",
+        "n = 3 mol; oxygen mass = n × 16 = 48 g."
+      ],
+      "hu": {
+        "title": "Anyagmennyiség és oxigéntömeg",
+        "topic": "Számolások",
+        "prompt": "54 g vízben mennyi a víz anyagmennyisége és az oxigénatomok össztömege? M(H₂O) = 18,0 g/mol, M(O) = 16,0 g/mol.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "amount",
+            "label": "Víz anyagmennyisége",
+            "options": [],
+            "explanation": "A tömeget oszd a moláris tömeggel."
+          },
+          {
+            "id": "oxygen",
+            "label": "Oxigén tömege",
+            "options": [],
+            "explanation": "Minden vízmolekulában egy oxigénatom van."
+          }
+        ],
+        "steps": [
+          "\\(n=54/18=3\\ \\mathrm{mol}\\).",
+          "Az oxigénatomok anyagmennyisége ugyanennyi, ezért \\(m_O=3\\times16=48\\ \\mathrm g\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-calc-2-1",
+      "title": "Concrete mix audit",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Original materials extension: 300 kg cement, target w/c = 0.48. An extra 15 kg water is then added. Find target water mass and actual w/c.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "ratio",
+        "title": "Concrete mix audit",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "extension",
+        "reference": "L2"
+      },
+      "fields": [
+        {
+          "id": "water",
+          "label": "Target water mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "144.0",
+          "points": 2,
+          "explanation": "Multiply cement mass by target ratio."
+        },
+        {
+          "id": "ratio",
+          "label": "Actual w/c after adding water",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "0.53",
+          "points": 4,
+          "explanation": "Include all water in the mass ratio."
+        }
+      ],
+      "steps": [
+        "Use a mass ratio, not a volume ratio.",
+        "Target water = 144 kg; actual ratio = (144 + 15)/300."
+      ],
+      "hu": {
+        "title": "Víz–cement arány",
+        "topic": "Számolások",
+        "prompt": "300 kg cementhez a tervezett víz–cement tömegarány 0,48. Keveréskor még 15 kg víz kerül bele. Mennyi volt a tervezett víztömeg, és mekkora lett a tényleges arány?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "water",
+            "label": "Tervezett víztömeg",
+            "options": [],
+            "explanation": "A cement tömegét szorozd a tervezett aránnyal."
+          },
+          {
+            "id": "ratio",
+            "label": "Tényleges víz–cement arány",
+            "options": [],
+            "explanation": "Az összes víz tömegét oszd a cementével."
+          }
+        ],
+        "steps": [
+          "\\(m=0{,}48\\times300=144\\ \\mathrm{kg}\\).",
+          "A cement tömege változatlan. \\(w/c=(144+15)/300=0{,}53\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-3-gibbs",
+      "title": "Audit three Gibbs-energy examples",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 3, page 24 (balance corrections). Use illustrative formation Gibbs energies in kJ/mol: CO2 −394, H2O −228, glucose −910, NH3 −16, CH4 −50, methylamine +32, glycine −370; H2 and O2 zero. Find reaction Gibbs energies for the BALANCED reactions: 6CO2 + 6H2O → C6H12O6 + 6O2; NH3 + CH4 → CH3NH2 + H2; NH3 + 2CO2 + 3H2 → NH2CH2COOH + 2H2O. Use these supplied values consistently, without inferring unspecified phases. The last reaction corrects an unbalanced source line.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "formation",
+        "title": "Audit three Gibbs-energy examples",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L3 · 24"
+      },
+      "fields": [
+        {
+          "id": "glucose",
+          "label": "Glucose reaction ΔG",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "2822",
+          "points": 2,
+          "explanation": "Products minus reactants; include six waters and six carbon dioxides."
+        },
+        {
+          "id": "amine",
+          "label": "Methylamine reaction ΔG",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "98",
+          "points": 2,
+          "explanation": "32 − (−16 − 50)."
+        },
+        {
+          "id": "glycine",
+          "label": "Corrected glycine reaction ΔG",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "-22",
+          "points": 4,
+          "explanation": "The balanced correction needs two CO2 and two product waters. The printed +40 is for an unbalanced line."
+        }
+      ],
+      "steps": [
+        "First conserve C, H, O and N. Only then use \\(\\Delta_rG^\\circ=\\sum\\nu\\Delta_fG^\\circ(\\mathrm{products})-\\sum\\nu\\Delta_fG^\\circ(\\mathrm{reactants})\\).",
+        "Glucose: \\(-910-6(-394)-6(-228)=2822\\ \\mathrm{kJ/mol}\\). Positive means non-spontaneous under the stated standard model; external energy can drive it.",
+        "Methylamine: \\(32-(-16)-(-50)=98\\ \\mathrm{kJ/mol}\\).",
+        "Corrected glycine: \\(-370+2(-228)-(-16)-2(-394)=-22\\ \\mathrm{kJ/mol}\\). This is a corrected teaching exercise, not endorsement of the slide’s unbalanced +40 result."
+      ],
+      "hu": {
+        "title": "Három reakció Gibbs-szabadenergiája",
+        "topic": "Számolások",
+        "prompt": "A megadott képződési szabadenergiák kJ/mol-ban adottak. CO₂ −394, H₂O −228, glükóz −910, NH₃ −16, CH₄ −50, metil-amin +32, glicin −370, H₂ és O₂ 0. Számítsd ki a ΔG értékeket a rendezett egyenletekre. ① 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. ② NH₃ + CH₄ → CH₃NH₂ + H₂. ③ NH₃ + 2CO₂ + 3H₂ → NH₂CH₂COOH + 2H₂O. A harmadik egyenlet a dia javított változata.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "glucose",
+            "label": "Glükóz ΔG",
+            "options": [],
+            "explanation": "Mindkét kiindulási anyag együtthatója hat."
+          },
+          {
+            "id": "amine",
+            "label": "Metil-amin ΔG",
+            "options": [],
+            "explanation": "A H₂ képződési értéke nulla."
+          },
+          {
+            "id": "glycine",
+            "label": "Glicin ΔG",
+            "options": [],
+            "explanation": "Két CO₂ és két termékoldali víz kell az atommérleghez."
+          }
+        ],
+        "steps": [
+          "Összegezd az együtthatóval szorzott értékeket oldalanként. A termékekéből vond ki a kiindulási oldalét.",
+          "Glükózra \\(-910-6(-394)-6(-228)=2822\\ \\mathrm{kJ/mol}\\).",
+          "Metil-aminra \\(32-(-16)-(-50)=98\\ \\mathrm{kJ/mol}\\).",
+          "Glicinre \\(-370+2(-228)-(-16)-2(-394)=-22\\ \\mathrm{kJ/mol}\\). A dián szereplő +40 rendezetlen egyenletből adódik."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-3-propane",
+      "title": "One kilogram of propane",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 3, page 25. Completely burn 1.000 kg propane (M = 44.09 g/mol) to CO2(g) and H2O(l). Formation enthalpies: propane −103.8, CO2 −393.5, H2O(l) −285.8, O2 zero kJ/mol. Find molar reaction enthalpy and the positive magnitude of heat released.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "formation",
+        "title": "One kilogram of propane",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L3 · 25"
+      },
+      "fields": [
+        {
+          "id": "enthalpy",
+          "label": "Molar reaction enthalpy",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "-2219.8999999999996",
+          "points": 2,
+          "explanation": "Balance C3H8 + 5O2 → 3CO2 + 4H2O(l)."
+        },
+        {
+          "id": "heat",
+          "label": "Heat released",
+          "kind": "numeric",
+          "unit": "MJ",
+          "options": [],
+          "expected": "50.34928555227942",
+          "points": 4,
+          "explanation": "Convert 1 kg to 1000 g, then kJ to MJ."
+        }
+      ],
+      "steps": [
+        "\\(\\mathrm{C_3H_8+5O_2\\to3CO_2+4H_2O(l)}\\). The water phase determines the answer.",
+        "\\(\\Delta_rH=3(-393.5)+4(-285.8)-(-103.8)=-2219.9\\ \\mathrm{kJ/mol}\\).",
+        "\\(n=1000/44.09=22.6809\\ \\mathrm{mol}\\); \\(Q_{\\mathrm{released}}=-n\\Delta_rH=50.3493\\ \\mathrm{MJ}\\). A released-heat magnitude is positive; the reaction enthalpy is negative."
+      ],
+      "hu": {
+        "title": "Hess-törvény egy kilogramm propánra",
+        "topic": "Számolások",
+        "prompt": "1,000 kg propán (44,09 g/mol) tökéletesen elég CO₂(g) és H₂O(l) keletkezésével. A képződéshők kJ/mol-ban rendre propán −103,8, CO₂ −393,5, folyékony víz −285,8 és O₂ 0. Számítsd ki a moláris reakcióentalpiát és a felszabaduló hő pozitív nagyságát.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "enthalpy",
+            "label": "Moláris reakcióentalpia",
+            "options": [],
+            "explanation": "A CO₂ együtthatója 3, a vízé 4."
+          },
+          {
+            "id": "heat",
+            "label": "Felszabaduló hő",
+            "options": [],
+            "explanation": "A tömeget grammban használd, a kJ-t váltsd MJ-ra."
+          }
+        ],
+        "steps": [
+          "\\(\\mathrm{C_3H_8+5O_2\\to3CO_2+4H_2O(l)}\\). A folyékony víz adatát válaszd.",
+          "\\(\\Delta_r H=3(-393.5)+4(-285.8)-(-103.8)=-2219.9\\ \\mathrm{kJ/mol}\\).",
+          "\\(Q=-(1000/44.09)\\Delta_r H/1000=50.3493\\ \\mathrm{MJ}\\). A hőleadás nagysága pozitív."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-3-diamond",
+      "title": "Keep the earlier Hess example",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Earlier lecture 3, page 36; retained extra practice. Combustion to the same CO2 product releases 393.5 kJ/mol from graphite and 395.4 kJ/mol from diamond. Find ΔH for graphite → diamond.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "hess",
+        "title": "Keep the earlier Hess example",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L3 · 36 (I)"
+      },
+      "fields": [
+        {
+          "id": "enthalpy",
+          "label": "Graphite to diamond ΔH",
+          "kind": "numeric",
+          "unit": "kJ/mol",
+          "options": [],
+          "expected": "1.9",
+          "points": 6,
+          "explanation": "Reverse diamond combustion and add graphite combustion."
+        }
+      ],
+      "steps": [
+        "Write \\(\\mathrm{C_{graphite}+O_2\\to CO_2}\\), \\(\\Delta H=-393.5\\). Reverse diamond combustion: \\(\\mathrm{CO_2\\to C_{diamond}+O_2}\\), \\(\\Delta H=+395.4\\).",
+        "Cancel identical species: \\(\\Delta H=-393.5+395.4=+1.9\\ \\mathrm{kJ/mol}\\)."
+      ],
+      "hu": {
+        "title": "Hess-törvény grafitra és gyémántra",
+        "topic": "Számolások",
+        "prompt": "A korábbi diasorban a grafit és a gyémánt égése ugyanahhoz a CO₂ végállapothoz vezet. A felszabaduló hő rendre 393,5 és 395,4 kJ/mol. Mennyi a grafit → gyémánt átalakulás ΔH értéke?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "enthalpy",
+            "label": "Átalakulási entalpia",
+            "options": [],
+            "explanation": "Fordítsd meg a gyémánt égését, és az előjelét is váltsd át."
+          }
+        ],
+        "steps": [
+          "A grafit égését hagyd meg, a gyémántét fordítsd meg. A CO₂ és az O₂ a két oldalról kiesik.",
+          "\\(\\Delta H=-393.5+395.4=+1.9\\ \\mathrm{kJ/mol}\\). A pozitív előjel hőfelvételt jelent."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-calc-new-gas-pressure",
+      "title": "Heating a sealed gas cylinder",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 4, page 8. A sealed rigid ideal-gas cylinder starts at 10.0 bar ABSOLUTE and 20°C. It warms to 100°C. Find both absolute temperatures and final pressure. Interpret the source pressure as absolute; a gauge reading would require adding atmospheric pressure first.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "gas",
+        "title": "Heating a sealed gas cylinder",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L4 · 8"
+      },
+      "fields": [
+        {
+          "id": "t1",
+          "label": "Initial absolute temperature",
+          "kind": "numeric",
+          "unit": "K",
+          "options": [],
+          "expected": "293.15",
+          "points": 2,
+          "explanation": "Add 273.15."
+        },
+        {
+          "id": "t2",
+          "label": "Final absolute temperature",
+          "kind": "numeric",
+          "unit": "K",
+          "options": [],
+          "expected": "373.15",
+          "points": 2,
+          "explanation": "Add 273.15."
+        },
+        {
+          "id": "pressure",
+          "label": "Final absolute pressure",
+          "kind": "numeric",
+          "unit": "bar",
+          "options": [],
+          "expected": "12.728978338734438",
+          "points": 4,
+          "explanation": "Fixed amount and volume: p/T is constant."
+        }
+      ],
+      "steps": [
+        "Convert first: \\(T_1=293.15\\ \\mathrm K\\), \\(T_2=373.15\\ \\mathrm K\\).",
+        "\\(p_1V=nRT_1\\), \\(p_2V=nRT_2\\). Divide to cancel n, R and V.",
+        "\\(p_2=10\\frac{373.15}{293.15}=12.7290\\ \\mathrm{bar}\\). Using 100/20 would incorrectly predict five times the pressure."
+      ],
+      "hu": {
+        "title": "Zárt gázpalack nyomása",
+        "topic": "Számolások",
+        "prompt": "Egy merev, zárt palackban 20 °C-on 10,0 bar az abszolút nyomás. A gázt 100 °C-ra melegítjük. Ideális gázt feltételezve add meg a két abszolút hőmérsékletet és a végső abszolút nyomást.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "t1",
+            "label": "Kezdeti hőmérséklet",
+            "options": [],
+            "explanation": "Adj hozzá 273,15-öt."
+          },
+          {
+            "id": "t2",
+            "label": "Végső hőmérséklet",
+            "options": [],
+            "explanation": "A második hőmérsékletet is kelvinre váltsd."
+          },
+          {
+            "id": "pressure",
+            "label": "Végső nyomás",
+            "options": [],
+            "explanation": "Állandó térfogat és anyagmennyiség mellett p/T állandó."
+          }
+        ],
+        "steps": [
+          "\\(T_1=293.15\\ \\mathrm K,\\quad T_2=373.15\\ \\mathrm K\\).",
+          "Az ideális gáztörvényből \\(p_2=p_1T_2/T_1=12.729\\ \\mathrm{bar}\\). Celsius-fokokból nem képezhető ilyen arány."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-4-first-order",
+      "title": "Cyclobutane decomposition",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 4, page 21. At 450°C a first-order reaction has k = 8.2 × 10⁻³ s⁻¹. Find the time for cyclobutane to reach 20% of its initial concentration, in seconds and minutes.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "kinetics",
+        "title": "Cyclobutane decomposition",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L4 · 21"
+      },
+      "fields": [
+        {
+          "id": "seconds",
+          "label": "Time",
+          "kind": "numeric",
+          "unit": "s",
+          "options": [],
+          "expected": "196.2729161505",
+          "points": 2,
+          "explanation": "Use the remaining fraction, not the decomposed 80%."
+        },
+        {
+          "id": "minutes",
+          "label": "Time in minutes",
+          "kind": "numeric",
+          "unit": "min",
+          "options": [],
+          "expected": "3.2712152691750003",
+          "points": 4,
+          "explanation": "Divide seconds by 60."
+        }
+      ],
+      "steps": [
+        "\\([A]/[A]_0=e^{-kt}\\), hence \\(t=-\\ln(0.20)/0.0082\\).",
+        "\\(t=196.273\\ \\mathrm s=3.27122\\ \\mathrm{min}\\). The units of k determine the time unit. Temperature is already accounted for in the given k."
+      ],
+      "hu": {
+        "title": "A ciklobután bomlása",
+        "topic": "Számolások",
+        "prompt": "450 °C-on az elsőrendű bomlás sebességi állandója 8,2 × 10⁻³ s⁻¹. Mikor marad a kezdeti ciklobután-koncentráció 20%-a? Add meg másodpercben és percben.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "seconds",
+            "label": "Eltelt idő másodpercben",
+            "options": [],
+            "explanation": "A megmaradt hányad 0,20."
+          },
+          {
+            "id": "minutes",
+            "label": "Eltelt idő percben",
+            "options": [],
+            "explanation": "A másodpercek számát oszd 60-nal."
+          }
+        ],
+        "steps": [
+          "\\([A]/[A]_0=e^{-kt}=0.20\\). Vedd mindkét oldal természetes logaritmusát.",
+          "\\(t=-\\ln(0.20)/0.0082=196.273\\ \\mathrm s=3.2712\\ \\mathrm{min}\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-4-ice",
+      "title": "Build an equilibrium ICE table",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 4, page 22. N2O4 ⇌ 2NO2 has Kc = 4.63 × 10⁻³ at 25°C, using concentrations in mol/L. Initially [N2O4] = 1.00 mol/L and [NO2] = 0. Find x (N2O4 dissociated), and both equilibrium concentrations. Keep at least four significant figures: the slide rounds x too early.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "ice",
+        "title": "Build an equilibrium ICE table",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L4 · 22"
+      },
+      "fields": [
+        {
+          "id": "x",
+          "label": "Dissociated N2O4",
+          "kind": "numeric",
+          "unit": "mol/L",
+          "options": [],
+          "expected": "0.03344822388194401",
+          "points": 2,
+          "explanation": "Solve 4x²/(1−x) = 0.00463 using the positive physical root."
+        },
+        {
+          "id": "n2o4",
+          "label": "Equilibrium N2O4",
+          "kind": "numeric",
+          "unit": "mol/L",
+          "options": [],
+          "expected": "0.966551776118056",
+          "points": 2,
+          "explanation": "Subtract x from the initial 1.00."
+        },
+        {
+          "id": "no2",
+          "label": "Equilibrium NO2",
+          "kind": "numeric",
+          "unit": "mol/L",
+          "options": [],
+          "expected": "0.06689644776388802",
+          "points": 4,
+          "explanation": "Stoichiometry produces 2x."
+        }
+      ],
+      "steps": [
+        "\\(\\begin{array}{c|cc}&\\mathrm{N_2O_4}&\\mathrm{NO_2}\\\\\\hline I&1&0\\\\ C&-x&+2x\\\\ E&1-x&2x\\end{array}\\)",
+        "\\(K_c=(2x)^2/(1-x)\\), so \\(4x^2+0.00463x-0.00463=0\\).",
+        "The physical root is x = 0.03344822 mol/L; N2O4 = 0.96655178, NO2 = 0.06689645 mol/L. Reject the negative root. Substitute the unrounded values back into Kc; the source’s 0.066 NO2 is prematurely rounded."
+      ],
+      "hu": {
+        "title": "Egyensúlyi koncentrációk ICE-táblával",
+        "topic": "Számolások",
+        "prompt": "N₂O₄ ⇌ 2NO₂ esetén 25 °C-on Kc = 4,63 × 10⁻³, a koncentrációkat mol/l-ben mérjük. Kezdetben [N₂O₄] = 1,00 mol/l, [NO₂] = 0. Mennyi N₂O₄ bomlik el literenként, és mekkora a két egyensúlyi koncentráció? Tarts meg legalább négy értékes jegyet.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "x",
+            "label": "Elbomlott N₂O₄",
+            "options": [],
+            "explanation": "A pozitív gyököt válaszd."
+          },
+          {
+            "id": "n2o4",
+            "label": "Egyensúlyi N₂O₄",
+            "options": [],
+            "explanation": "Az induló értékből vond ki x-et."
+          },
+          {
+            "id": "no2",
+            "label": "Egyensúlyi NO₂",
+            "options": [],
+            "explanation": "Minden elbomló molekulából kettő keletkezik."
+          }
+        ],
+        "steps": [
+          "Ha x bomlik el, az egyensúlyi értékek \\(1-x\\) és \\(2x\\).",
+          "\\(K_c=(2x)^2/(1-x)\\), így \\(4x^2+0.00463x-0.00463=0\\).",
+          "A negatív gyök nem fizikai. \\(x=0.0334482\\), így a két koncentráció 0,966552 és 0,0668964 mol/l. Csak a végén kerekíts."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-5-lhv",
+      "title": "Tatabánya coal: from HHV to LHV",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 5, page 35. Use the stated HHV = 22,600 kJ/kg, hydrogen 4.70 mass%, moisture 14.5 mass%, and vaporisation correction 2500 kJ/kg water. Find total water per kg fuel and LHV. Keep the supplied heating-value basis consistent.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "lhv",
+        "title": "Tatabánya coal: from HHV to LHV",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L5 · 35"
+      },
+      "fields": [
+        {
+          "id": "water",
+          "label": "Water per kg fuel",
+          "kind": "numeric",
+          "unit": "kg/kg",
+          "options": [],
+          "expected": "0.568",
+          "points": 2,
+          "explanation": "Hydrogen yields 9 × 0.047 kg water; add 0.145 moisture."
+        },
+        {
+          "id": "lhv",
+          "label": "Lower heating value",
+          "kind": "numeric",
+          "unit": "kJ/kg",
+          "options": [],
+          "expected": "21180",
+          "points": 4,
+          "explanation": "Subtract 2500 × 0.568 from 22600."
+        }
+      ],
+      "steps": [
+        "On a 1 kg fuel basis, \\(m_w=9(0.047)+0.145=0.568\\ \\mathrm{kg}\\).",
+        "\\(\\Delta H=2500(0.568)=1420\\ \\mathrm{kJ/kg}\\); \\(\\mathrm{LHV}=22600-1420=21180\\ \\mathrm{kJ/kg}\\).",
+        "LHV omits condensation recovery. The subtraction is about 6.3% of HHV for this fuel; it is not a universal percentage."
+      ],
+      "hu": {
+        "title": "Tatabányai szén fűtőértéke",
+        "topic": "Számolások",
+        "prompt": "Az égéshő 22 600 kJ/kg, a hidrogéntartalom 4,70 tömeg%, a nedvességtartalom 14,5 tömeg%. A párolgási korrekció 2500 kJ/kg víz. Mennyi víz jut egy kilogramm tüzelőanyagra, és mekkora a fűtőérték?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "water",
+            "label": "Összes víz kilogrammonként",
+            "options": [],
+            "explanation": "A hidrogén tömegének kilencszerese a keletkező vízé."
+          },
+          {
+            "id": "lhv",
+            "label": "Fűtőérték",
+            "options": [],
+            "explanation": "Az égéshőből vond le a víz párolgási hőjét."
+          }
+        ],
+        "steps": [
+          "1 kg szénre \\(m_w=9(0.047)+0.145=0.568\\ \\mathrm{kg}\\). A kilences szorzó a víz és a benne lévő hidrogén tömegaránya.",
+          "\\(\\mathrm{LHV}=22600-2500(0.568)=21180\\ \\mathrm{kJ/kg}\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-calc-new-boiler",
+      "title": "Fuel for hourly steam production",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 5, page 36. Produce 2000 kg/h saturated steam at 168°C (6.5 bar gauge) from water at 15°C. Use average cp = 4.181 kJ/(kg K), latent heat 2048 kJ/kg, coal heating value 15.0 MJ/kg and overall efficiency 68%. Find hourly sensible heat, total useful heat and coal consumption. Use the supplied steam data; no steam-table lookup is needed.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "boiler",
+        "title": "Fuel for hourly steam production",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L5 · 36"
+      },
+      "fields": [
+        {
+          "id": "sensible",
+          "label": "Sensible heat per hour",
+          "kind": "numeric",
+          "unit": "MJ",
+          "options": [],
+          "expected": "1279.386",
+          "points": 2,
+          "explanation": "m cp ΔT, converted from kJ to MJ."
+        },
+        {
+          "id": "useful",
+          "label": "Total useful heat per hour",
+          "kind": "numeric",
+          "unit": "MJ",
+          "options": [],
+          "expected": "5375.386",
+          "points": 2,
+          "explanation": "Add sensible and latent heat."
+        },
+        {
+          "id": "coal",
+          "label": "Hourly coal mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "526.9986274509804",
+          "points": 4,
+          "explanation": "Divide useful heat by efficiency and heating value."
+        }
+      ],
+      "steps": [
+        "\\(Q_s=2000(4.181)(168-15)=1279386\\ \\mathrm{kJ}=1279.386\\ \\mathrm{MJ}\\).",
+        "\\(Q_L=2000(2048)=4096\\ \\mathrm{MJ}\\). Add: \\(Q=5375.386\\ \\mathrm{MJ}\\).",
+        "\\(Q_{\\mathrm{fuel}}=5375.386/0.68=7904.9794\\ \\mathrm{MJ}\\). Then \\(m=7904.9794/15=526.9986\\ \\mathrm{kg/h}\\).",
+        "The source rounds intermediate heat values (and has a small multiplication discrepancy); using its stated constants gives about 527 kg/h. Dividing by efficiency increases the required input."
+      ],
+      "hu": {
+        "title": "Kazán óránkénti szénigénye",
+        "topic": "Számolások",
+        "prompt": "Egy óra alatt 2000 kg telített gőzt állítunk elő 15 °C-os vízből 168 °C-on, 6,5 bar túlnyomáson. A fajhő 4,181 kJ/(kg·K), a párolgáshő 2048 kJ/kg, a szén fűtőértéke 15 MJ/kg, a hatásfok 68%. Mennyi hő kell a melegítéshez, mennyi a teljes hasznos hő és mennyi szén fogy egy óra alatt?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "sensible",
+            "label": "Melegítési hő",
+            "options": [],
+            "explanation": "A tömeget, a fajhőt és a hőmérséklet-változást szorozd össze."
+          },
+          {
+            "id": "useful",
+            "label": "Összes hasznos hő",
+            "options": [],
+            "explanation": "Add hozzá az elpárologtatás hőjét."
+          },
+          {
+            "id": "coal",
+            "label": "Egy óra szénigénye",
+            "options": [],
+            "explanation": "Ossz a hatásfokkal és a fűtőértékkel."
+          }
+        ],
+        "steps": [
+          "\\(Q_1=2000(4.181)(168-15)/1000=1279.386\\ \\mathrm{MJ}\\).",
+          "\\(Q_2=2000(2048)/1000=4096\\ \\mathrm{MJ}\\). Így \\(Q=5375.386\\ \\mathrm{MJ}\\).",
+          "Csak a bevitt energia 68%-a hasznosul. \\(m=5375.386/(0.68\\times15)\\approx527\\ \\mathrm{kg}\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-calc-new-excess-air",
+      "title": "Excess air from wet flue gas",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 5, page 37. Wet flue-gas volume percentages: CO2 10.78%, H2O 13.55%, N2 73.48%, O2 1.77%. Assume complete combustion, no fuel nitrogen, and air with 21% O2 / 79% N2. Use the exact oxygen/nitrogen ratio method to find lambda and percentage excess air. The reported components sum to 99.58% due to source rounding; their O2/N2 ratio is sufficient.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "air",
+        "title": "Excess air from wet flue gas",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L5 · 37"
+      },
+      "fields": [
+        {
+          "id": "lambda",
+          "label": "Excess-air factor",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "1.0996472474612509",
+          "points": 2,
+          "explanation": "λ = 21/(21 − 79 × O2/N2), with both gases on the same basis."
+        },
+        {
+          "id": "excess",
+          "label": "Excess air",
+          "kind": "numeric",
+          "unit": "%",
+          "options": [],
+          "expected": "9.964724746125086",
+          "points": 4,
+          "explanation": "Percentage above stoichiometric is 100(λ − 1), not 100λ."
+        }
+      ],
+      "steps": [
+        "From nitrogen, incoming oxygen is \\(y_{N_2}(21/79)\\). Subtract residual oxygen to obtain oxygen consumed.",
+        "\\(\\lambda=\\frac{21}{21-79(1.77/73.48)}\\approx1.09965\\). Hence excess air is about \\(9.965\\%\\).",
+        "Do not insert wet-gas oxygen directly into the dry oxygen-only shortcut. The slide’s direct shortcut gives about 9.2%, rounded there to 10%; the exact ratio method is the requested answer."
+      ],
+      "hu": {
+        "title": "Légfelesleg nedves füstgázból",
+        "topic": "Számolások",
+        "prompt": "A nedves füstgáz térfogatszázalékai CO₂ 10,78%, H₂O 13,55%, N₂ 73,48%, O₂ 1,77%. A levegő 21% O₂-t és 79% N₂-t tartalmaz. Teljes égést és nitrogénmentes tüzelőanyagot feltételezve az O₂/N₂ arányból számítsd ki a légtényezőt és a légfelesleget. A dián a százalékok összege 99,58%, az arány így is használható.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "lambda",
+            "label": "Légtényező",
+            "options": [],
+            "explanation": "A nitrogénből következtess a bevitt oxigénre."
+          },
+          {
+            "id": "excess",
+            "label": "Légfelesleg",
+            "options": [],
+            "explanation": "Az 1 fölötti részt szorozd százzal."
+          }
+        ],
+        "steps": [
+          "A bevitt oxigén \\(73.48\\times21/79\\). Ebből vonj le 1,77-et az elfogyott oxigénhez.",
+          "\\(\\lambda=\\frac{21}{21-79(1.77/73.48)}=1.09965\\), tehát \\(100(\\lambda-1)\\approx9.965\\%\\).",
+          "A dia rövid közelítése \\(\\lambda\\approx21/(21-O_2\\%)\\). A nedves értékkel ez 9,2% légfelesleget ad. A feladat a pontosabb, nitrogénes módszert kéri."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-calc-new-bernoulli",
+      "title": "Pressure in a rising pipe",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 5, page 28 (numerical diagram). Steady incompressible lossless water flow: p1 = 150000 Pa, v1 = 5.0 m/s, h1 = 0; v2 = 10 m/s, h2 = 2.0 m; density 1000 kg/m³ and g = 9.8 m/s². Find A2/A1 from continuity and p2 from Bernoulli. Use the same pressure reference at both stations.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "flow",
+        "title": "Pressure in a rising pipe",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L5 · 28"
+      },
+      "fields": [
+        {
+          "id": "ratio",
+          "label": "Area ratio A2/A1",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "0.5",
+          "points": 2,
+          "explanation": "A1 v1 = A2 v2."
+        },
+        {
+          "id": "pressure",
+          "label": "Downstream pressure",
+          "kind": "numeric",
+          "unit": "Pa",
+          "options": [],
+          "expected": "92900",
+          "points": 4,
+          "explanation": "p2 = p1 + ρ(v1²−v2²)/2 + ρg(h1−h2)."
+        }
+      ],
+      "steps": [
+        "\\(A_2/A_1=v_1/v_2=5/10=0.50\\).",
+        "\\(p_2=150000+\\frac{1000}{2}(25-100)+1000(9.8)(0-2)=92900\\ \\mathrm{Pa}\\).",
+        "Both acceleration and increased elevation reduce static pressure here. Real friction would cause an additional pressure loss."
+      ],
+      "hu": {
+        "title": "Nyomás emelkedő csőben",
+        "topic": "Számolások",
+        "prompt": "Állandósult, veszteségmentes, összenyomhatatlan vízáramlásnál p₁ = 150 000 Pa, v₁ = 5 m/s, h₁ = 0, v₂ = 10 m/s, h₂ = 2 m. A sűrűség 1000 kg/m³, g = 9,8 m/s². Mekkora az A₂/A₁ arány és a második pont nyomása azonos vonatkoztatási alapon?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "ratio",
+            "label": "A₂/A₁ keresztmetszetarány",
+            "options": [],
+            "explanation": "Állandó térfogatáramnál a terület és a sebesség fordítottan arányos."
+          },
+          {
+            "id": "pressure",
+            "label": "Kilépő nyomás",
+            "options": [],
+            "explanation": "A gyorsulás és az emelkedés is csökkenti a nyomást."
+          }
+        ],
+        "steps": [
+          "\\(A_2/A_1=v_1/v_2=5/10=0.5\\).",
+          "\\(p_2=p_1+\\rho(v_1^2-v_2^2)/2+\\rho g(h_1-h_2)\\).",
+          "\\(150000-37500-19600=92900\\ \\mathrm{Pa}\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-6-vi",
+      "title": "The lecture oil’s viscosity index",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 6, page 32. Oil viscosity is 126 mm²/s at 40°C and 11.6 mm²/s at 100°C. Matching reference oils have L = 166 and H = 119.5 mm²/s at 40°C. Use the classic VI formula to find the index.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "viscosity",
+        "title": "The lecture oil’s viscosity index",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L6 · 32"
+      },
+      "fields": [
+        {
+          "id": "vi",
+          "label": "Viscosity index",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "86.02150537634408",
+          "points": 6,
+          "explanation": "Use U = 126, not the 100°C viscosity."
+        }
+      ],
+      "steps": [
+        "\\(U=126\\), \\(L=166\\), \\(H=119.5\\); the 100°C value selects the matching references.",
+        "\\(\\mathrm{VI}=100\\frac{166-126}{166-119.5}=86.0215\\). It is dimensionless and is not an SAE grade."
+      ],
+      "hu": {
+        "title": "Az olaj viszkozitási indexe",
+        "topic": "Számolások",
+        "prompt": "Az olaj kinematikai viszkozitása 40 °C-on 126 mm²/s, 100 °C-on 11,6 mm²/s. A hozzá illő referenciaolajok 40 °C-os értékei L = 166 és H = 119,5 mm²/s. Mennyi a klasszikus viszkozitási index?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "vi",
+            "label": "Viszkozitási index",
+            "options": [],
+            "explanation": "U az olaj 40 °C-on mért értéke."
+          }
+        ],
+        "steps": [
+          "A 100 °C-os adat alapján választjuk ki a referenciaolajokat. A képletbe a három 40 °C-os érték kerül.",
+          "\\(\\mathrm{VI}=100\\frac{L-U}{L-H}=100\\frac{166-126}{166-119.5}=86.02\\). Az index dimenzió nélküli."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-7-hardness",
+      "title": "Separate temporary and permanent hardness",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 7, page 27. Water contains Ca(HCO3)2 243 mg/L, MgSO4 90 mg/L and NaCl 120 mg/L. Use molar masses 162, 120 and CaO 56 g/mol. Find temporary, permanent and total hardness as mg CaO/L.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "hardness",
+        "title": "Separate temporary and permanent hardness",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L7 · 27"
+      },
+      "fields": [
+        {
+          "id": "temporary",
+          "label": "Temporary hardness",
+          "kind": "numeric",
+          "unit": "mg/L",
+          "options": [],
+          "expected": "84",
+          "points": 2,
+          "explanation": "243/162 = 1.5 mmol/L; multiply by 56."
+        },
+        {
+          "id": "permanent",
+          "label": "Permanent hardness",
+          "kind": "numeric",
+          "unit": "mg/L",
+          "options": [],
+          "expected": "42",
+          "points": 2,
+          "explanation": "90/120 = 0.75 mmol/L; multiply by 56."
+        },
+        {
+          "id": "total",
+          "label": "Total hardness",
+          "kind": "numeric",
+          "unit": "mg/L",
+          "options": [],
+          "expected": "126",
+          "points": 4,
+          "explanation": "Add calcium and magnesium equivalents; NaCl does not cause hardness."
+        }
+      ],
+      "steps": [
+        "\\(c_{\\mathrm{Ca}}=243/162=1.50\\ \\mathrm{mmol/L}\\); \\(H_T=1.50(56)=84\\ \\mathrm{mg\\ CaO/L}\\).",
+        "\\(c_{\\mathrm{Mg}}=90/120=0.75\\ \\mathrm{mmol/L}\\); \\(H_P=42\\ \\mathrm{mg\\ CaO/L}\\).",
+        "\\(H=84+42=126\\ \\mathrm{mg\\ CaO/L}\\). Sodium chloride changes dissolved salts but not Ca/Mg hardness."
+      ],
+      "hu": {
+        "title": "Karbonát-, nemkarbonát- és összes keménység",
+        "topic": "Számolások",
+        "prompt": "Egy liter vízben 243 mg Ca(HCO₃)₂, 90 mg MgSO₄ és 120 mg NaCl van. A két keménységet okozó só moláris tömege rendre 162 és 120 g/mol, a CaO-é 56 g/mol. Add meg a változó, az állandó és az összes keménységet mg CaO/l egységben.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "temporary",
+            "label": "Változó keménység",
+            "options": [],
+            "explanation": "A hidrogén-karbonátot számítsd át CaO-egyenértékre."
+          },
+          {
+            "id": "permanent",
+            "label": "Állandó keménység",
+            "options": [],
+            "explanation": "A magnézium-szulfát egy móljára egy mol CaO-egyenérték jut."
+          },
+          {
+            "id": "total",
+            "label": "Összes keménység",
+            "options": [],
+            "explanation": "A NaCl egyik keménységhez sem járul hozzá."
+          }
+        ],
+        "steps": [
+          "Az első só \\(243/162=1.5\\ \\mathrm{mmol/L}\\). A karbonátkeménység \\(1.5\\times56=84\\ \\mathrm{mg/L}\\) CaO-ban.",
+          "A szulfátból \\(90/120=0.75\\ \\mathrm{mmol/L}\\), így \\(0.75\\times56=42\\ \\mathrm{mg/L}\\).",
+          "Összesen \\(84+42=126\\ \\mathrm{mg/L}\\) CaO-egyenérték. A nátrium nem Ca²⁺ vagy Mg²⁺ ion."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-7-lime-new",
+      "title": "The revised decarbonisation example",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 7, page 28. Use the lecture’s simplified pure-CaO-equivalent model: D = 56(CH + free CO2) g/m³. CH = 2.2 mmol CaO/L; free CO2 = 0.3 mmol/L; flow = 1000 m³/day. Find dose and daily pure CaO mass. No separate Mg correction is specified in this version.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "lime",
+        "title": "The revised decarbonisation example",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L7 · 28"
+      },
+      "fields": [
+        {
+          "id": "dose",
+          "label": "Pure CaO-equivalent dose",
+          "kind": "numeric",
+          "unit": "g/m3",
+          "options": [],
+          "expected": "140",
+          "points": 2,
+          "explanation": "56 × (2.2 + 0.3)."
+        },
+        {
+          "id": "daily",
+          "label": "Daily pure CaO equivalent",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "140",
+          "points": 4,
+          "explanation": "140 g/m³ × 1000 m³/day ÷ 1000 g/kg."
+        }
+      ],
+      "steps": [
+        "\\(D=56(2.2+0.3)=140\\ \\mathrm{g/m^3}\\). Numerically, 1 mg/L equals 1 g/m³.",
+        "\\(m=140(1000)/1000=140\\ \\mathrm{kg/day}\\).",
+        "This is pure CaO equivalent, not wet slurry mass. For commercial reagent divide by the active mass fraction; lime milk contains slaked Ca(OH)2 and water. The older MgK exercise uses different stated assumptions."
+      ],
+      "hu": {
+        "title": "A vízlágyításhoz szükséges tiszta CaO",
+        "topic": "Számolások",
+        "prompt": "A karbonátkeménység 2,2 mmol CaO/l, a szabad CO₂ 0,3 mmol/l, a napi víztérfogat 1000 m³. A dia egyszerűsített modelljében D = 56(CH + CO₂) g/m³. Számold ki az adagot és a napi tiszta CaO-tömeget. Nincs külön magnéziumkorrekció.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "dose",
+            "label": "Tiszta CaO adagja",
+            "options": [],
+            "explanation": "Az összeget szorozd a CaO moláris tömegével."
+          },
+          {
+            "id": "daily",
+            "label": "Napi tiszta CaO-tömeg",
+            "options": [],
+            "explanation": "Az adag és a térfogat szorzatát váltsd grammról kilogrammra."
+          }
+        ],
+        "steps": [
+          "\\(D=56(2.2+0.3)=140\\ \\mathrm{g/m^3}\\). Az 1 mg/l és az 1 g/m³ azonos.",
+          "\\(m=140(1000)/1000=140\\ \\mathrm{kg}\\) naponta. Kereskedelmi mésznél ezt még osztani kellene a tisztaság tört alakjával."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-lime-magnesium",
+      "title": "Earlier lime model with magnesium",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "In the earlier L7 model use D = 56(KK + MgK + CO₂) g/m³. Carbonate hardness KK is 1.8, the separate magnesium term MgK is 0.4 and free CO₂ is 0.3, all in mmol/L. For 1000 m³/day, find the pure dose and daily pure CaO mass.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "lime",
+        "title": "Earlier lime model with magnesium",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L7 · 23 (I)"
+      },
+      "fields": [
+        {
+          "id": "dose",
+          "label": "Pure CaO dose",
+          "kind": "numeric",
+          "unit": "g/m³",
+          "options": [],
+          "expected": "140",
+          "points": 2,
+          "explanation": "Include the explicitly given Mg term."
+        },
+        {
+          "id": "daily",
+          "label": "Pure CaO per day",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "140",
+          "points": 4,
+          "explanation": "Convert g to kg after scaling by volume."
+        }
+      ],
+      "steps": [
+        "\\(D=56(1.8+0.4+0.3)=140\\ \\mathrm{g/m^3}\\). This version explicitly adds magnesium.",
+        "\\(m=140\\times1000/1000=140\\ \\mathrm{kg/day}\\)."
+      ],
+      "hu": {
+        "title": "Korábbi mészadagolási modell magnéziummal",
+        "topic": "Számolások",
+        "prompt": "A korábbi modellben D = 56(KK + MgK + CO₂) g/m³. A karbonátkeménység 1,8, a külön magnéziumtag 0,4, a szabad CO₂ 0,3 mmol/l. A víztérfogat 1000 m³ naponta. Mennyi a tiszta adag és a napi tiszta CaO-tömeg?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "dose",
+            "label": "Tiszta CaO adagja",
+            "options": [],
+            "explanation": "A feladat előírja a külön Mg-tagot."
+          },
+          {
+            "id": "daily",
+            "label": "Tiszta CaO naponta",
+            "options": [],
+            "explanation": "A térfogattal való szorzás után válts kilogrammra."
+          }
+        ],
+        "steps": [
+          "\\(D=56(1.8+0.4+0.3)=140\\ \\mathrm{g/m^3}\\). Ez a változat külön megadja a magnéziumtagot.",
+          "\\(m=140\\times1000/1000=140\\ \\mathrm{kg}\\) naponta."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-8-sodium",
+      "title": "Sodium from the lecture electrolyser",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Unchanged lecture 8, page 12. Molten NaCl is electrolysed at 10000 A for 2.00 h with 100% current efficiency. Use M(Na) = 23 g/mol, F = 96487 C/mol. Find total charge and sodium mass in kg.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "faraday",
+        "title": "Sodium from the lecture electrolyser",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L8 · 12"
+      },
+      "fields": [
+        {
+          "id": "charge",
+          "label": "Passed charge",
+          "kind": "numeric",
+          "unit": "C",
+          "options": [],
+          "expected": "72000000",
+          "points": 2,
+          "explanation": "10000 × 2 × 3600."
+        },
+        {
+          "id": "mass",
+          "label": "Sodium mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "17.162933866738523",
+          "points": 4,
+          "explanation": "One electron per Na; convert grams to kg."
+        }
+      ],
+      "steps": [
+        "\\(\\mathrm{Na^++e^-\\to Na}\\), so \\(n=1\\).",
+        "\\(Q=10000(2)(3600)=72000000\\ \\mathrm C\\).",
+        "\\(m=\\frac{QM}{nF}=\\frac{72000000(23)}{96487}=17162.934\\ \\mathrm g\\approx17.163\\ \\mathrm{kg}\\). This model is molten salt, not aqueous electrolysis."
+      ],
+      "hu": {
+        "title": "Nátrium előállítása olvadékból",
+        "topic": "Számolások",
+        "prompt": "Olvadt NaCl elektrolízise során 10 000 A folyik 2 órán át. Az áramhatásfok 100%, M(Na) = 23 g/mol, F = 96 487 C/mol. Mennyi töltés halad át, és hány kg nátrium keletkezik?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "charge",
+            "label": "Áthaladt töltés",
+            "options": [],
+            "explanation": "Az idő másodpercben kell."
+          },
+          {
+            "id": "mass",
+            "label": "Nátrium tömege",
+            "options": [],
+            "explanation": "Egy Na⁺ ion egy elektront vesz fel."
+          }
+        ],
+        "steps": [
+          "\\(Q=It=10000\\times2\\times3600=72000000\\ \\mathrm C\\).",
+          "\\(\\mathrm{Na^++e^-\\to Na}\\), tehát \\(z=1\\).",
+          "\\(m=QM/(zF)=17162.93\\ \\mathrm g=17.163\\ \\mathrm{kg}\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-9-penetration",
+      "title": "Annual aluminium penetration",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 9, page 30. Uniform aluminium dissolution: j = 1.00 mA/cm², density 2.70 g/cm³, M = 27.0 g/mol, n = 3, F = 96500 C/mol, 365 days/year, 100% dissolution efficiency. Use 1 cm². Find annual charge, mass loss and penetration.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "corrosion",
+        "title": "Annual aluminium penetration",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L9 · 30"
+      },
+      "fields": [
+        {
+          "id": "charge",
+          "label": "Annual charge per 1 cm²",
+          "kind": "numeric",
+          "unit": "C",
+          "options": [],
+          "expected": "31536",
+          "points": 2,
+          "explanation": "0.001 A × 365 × 24 × 3600 s."
+        },
+        {
+          "id": "mass",
+          "label": "Annual mass per 1 cm²",
+          "kind": "numeric",
+          "unit": "g",
+          "options": [],
+          "expected": "2.941181347150259",
+          "points": 2,
+          "explanation": "Apply m = QM/(nF)."
+        },
+        {
+          "id": "depth",
+          "label": "Annual penetration",
+          "kind": "numeric",
+          "unit": "mm",
+          "options": [],
+          "expected": "10.893264248704664",
+          "points": 4,
+          "explanation": "Divide mass by density and area; cm to mm."
+        }
+      ],
+      "steps": [
+        "\\(Q=0.001(365)(24)(3600)=31536\\ \\mathrm C\\).",
+        "\\(m=31536(27)/(3\\times96500)=2.94118\\ \\mathrm g\\).",
+        "\\(d=\\frac{2.94118}{2.70(1)}=1.08933\\ \\mathrm{cm}=10.8933\\ \\mathrm{mm/year}\\). This average model does not bound local pit depth."
+      ],
+      "hu": {
+        "title": "Az alumínium éves vastagságvesztesége",
+        "topic": "Számolások",
+        "prompt": "Az alumínium egyenletes oldódásánál j = 1,00 mA/cm², ρ = 2,70 g/cm³, M = 27,0 g/mol, z = 3, F = 96 500 C/mol. Számolj 1 cm² felülettel, 365 nappal és 100% áramhatásfokkal. Mennyi az éves töltés, tömegveszteség és vastagságveszteség?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "charge",
+            "label": "Éves töltés 1 cm²-en",
+            "options": [],
+            "explanation": "1 cm²-en az áram 0,001 A."
+          },
+          {
+            "id": "mass",
+            "label": "Éves tömegveszteség",
+            "options": [],
+            "explanation": "Az alumínium atomonként három elektront ad le."
+          },
+          {
+            "id": "depth",
+            "label": "Éves vastagságveszteség",
+            "options": [],
+            "explanation": "Ossz a sűrűséggel és a felülettel, majd válts milliméterre."
+          }
+        ],
+        "steps": [
+          "\\(Q=0.001(365)(24)(3600)=31536\\ \\mathrm C\\).",
+          "\\(m=31536(27)/(3\\times96500)=2.94118\\ \\mathrm g\\).",
+          "\\(d=m/(\\rho A)=1.08933\\ \\mathrm{cm}=10.8933\\ \\mathrm{mm}\\). Ez egyenletes anyagveszteség."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-9-nernst",
+      "title": "Nonstandard copper–zinc cell",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Revised lecture 9, page 31. At 25°C: E°Cu = +0.34 V, E°Zn = −0.76 V; [Zn2+] = 0.50, [Cu2+] = 0.15 mol/L. Treat activities ideally. Use E = E° − (0.059/2) log10(Q) for Zn + Cu2+ → Zn2+ + Cu. Find E°, Q and E.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "nernst",
+        "title": "Nonstandard copper–zinc cell",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L9 · 31"
+      },
+      "fields": [
+        {
+          "id": "standard",
+          "label": "Standard cell voltage",
+          "kind": "numeric",
+          "unit": "V",
+          "options": [],
+          "expected": "1.1",
+          "points": 2,
+          "explanation": "Cathode reduction potential minus anode reduction potential."
+        },
+        {
+          "id": "quotient",
+          "label": "Reaction quotient",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "3.3333333333333335",
+          "points": 2,
+          "explanation": "Omit pure solids."
+        },
+        {
+          "id": "voltage",
+          "label": "Cell voltage",
+          "kind": "numeric",
+          "unit": "V",
+          "options": [],
+          "expected": "1.0845750770142302",
+          "points": 4,
+          "explanation": "Use base-10 logarithm and the given constant."
+        }
+      ],
+      "steps": [
+        "\\(E^\\circ=0.34-(-0.76)=1.10\\ \\mathrm V\\).",
+        "\\(Q=[\\mathrm{Zn^{2+}}]/[\\mathrm{Cu^{2+}}]=0.50/0.15=3.33333\\).",
+        "\\(E=1.10-\\frac{0.059}{2}\\log_{10}(3.33333)=1.08458\\ \\mathrm V\\). This equilibrium voltage does not specify corrosion rate."
+      ],
+      "hu": {
+        "title": "Réz–cink cella és a Nernst-egyenlet",
+        "topic": "Számolások",
+        "prompt": "25 °C-on E°Cu = +0,34 V, E°Zn = −0,76 V. A Zn²⁺ koncentrációja 0,50, a Cu²⁺ koncentrációja 0,15 mol/l. Ideális oldatban Zn + Cu²⁺ → Zn²⁺ + Cu. Az E = E° − (0,059/2) log₁₀(Q) összefüggéssel határozd meg E°, Q és E értékét.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "standard",
+            "label": "Standard cellafeszültség",
+            "options": [],
+            "explanation": "A katód redukciós potenciáljából vond ki az anódét."
+          },
+          {
+            "id": "quotient",
+            "label": "Reakcióhányados",
+            "options": [],
+            "explanation": "A tiszta szilárd fémek aktivitása egy."
+          },
+          {
+            "id": "voltage",
+            "label": "Cellafeszültség",
+            "options": [],
+            "explanation": "Tízes alapú logaritmust használj."
+          }
+        ],
+        "steps": [
+          "\\(E^\\circ=0.34-(-0.76)=1.10\\ \\mathrm V\\).",
+          "\\(Q=0.50/0.15=3.33333\\). A termékion kerül a számlálóba.",
+          "\\(E=1.10-(0.059/2)\\log_{10}(3.33333)=1.08458\\ \\mathrm V\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-10-wash",
+      "title": "Wash the lecture coal sample",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Lecture 10, page 23 (same example in both archives). Separate 1000 kg coal containing 25.0% ash into clean coal with 10.0% ash and reject with 65.0% ash. No other mass streams. Find both product masses.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "wash",
+        "title": "Wash the lecture coal sample",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L10 · 23"
+      },
+      "fields": [
+        {
+          "id": "clean",
+          "label": "Clean coal mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "727.2727272727273",
+          "points": 2,
+          "explanation": "Use total mass and ash balances."
+        },
+        {
+          "id": "reject",
+          "label": "Reject mass",
+          "kind": "numeric",
+          "unit": "kg",
+          "options": [],
+          "expected": "272.7272727272727",
+          "points": 4,
+          "explanation": "Reject carries the excess ash."
+        }
+      ],
+      "steps": [
+        "\\(C+R=1000\\), \\(0.10C+0.65R=250\\).",
+        "Substitute \\(C=1000-R\\): \\(0.55R=150\\), so \\(R=272.727\\ \\mathrm{kg}\\) and \\(C=727.273\\ \\mathrm{kg}\\).",
+        "Check ash: \\(0.10(727.273)+0.65(272.727)=250\\ \\mathrm{kg}\\)."
+      ],
+      "hu": {
+        "title": "Szénmosás és hamumérleg",
+        "topic": "Számolások",
+        "prompt": "1000 kg, 25% hamut tartalmazó szenet szétválasztunk 10% hamutartalmú mosott szénre és 65% hamutartalmú meddőre. Más tömegáram nincs. Mekkora a két termék tömege?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "clean",
+            "label": "Mosott szén",
+            "options": [],
+            "explanation": "A teljes tömeg és a hamu tömege is megmarad."
+          },
+          {
+            "id": "reject",
+            "label": "Meddő",
+            "options": [],
+            "explanation": "A meddő hamutartalma a nagyobb."
+          }
+        ],
+        "steps": [
+          "Jelölje C a mosott szén és R a meddő tömegét. \\(C+R=1000\\) és \\(0.10C+0.65R=250\\).",
+          "Behelyettesítve \\(0.55R=150\\), tehát \\(R=272.727\\ \\mathrm{kg}\\) és \\(C=727.273\\ \\mathrm{kg}\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-10-producer",
+      "title": "Producer gas from ten tonnes",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Lecture 10, page 24 (rounding corrected). Coal mass 10.0 tonnes, carbon 55.0 mass%. Convert carbon completely using 2C + O2 → 2CO; other coal matter is inert. Dry air is 21% O2 and 79% N2; M(C) = 12 kg/kmol; normal molar volume 22.41 Nm³/kmol. Find CO, required air and total CO + N2 volumes. Keep full precision until the end.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "producer",
+        "title": "Producer gas from ten tonnes",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L10 · 24"
+      },
+      "fields": [
+        {
+          "id": "co",
+          "label": "CO volume",
+          "kind": "numeric",
+          "unit": "Nm3",
+          "options": [],
+          "expected": "10271.25",
+          "points": 2,
+          "explanation": "One kmol carbon gives one kmol CO."
+        },
+        {
+          "id": "air",
+          "label": "Required air",
+          "kind": "numeric",
+          "unit": "Nm3",
+          "options": [],
+          "expected": "24455.35714285714",
+          "points": 2,
+          "explanation": "Half as many kmol O2 as carbon; divide by 0.21."
+        },
+        {
+          "id": "total",
+          "label": "Total dry producer gas",
+          "kind": "numeric",
+          "unit": "Nm3",
+          "options": [],
+          "expected": "29590.982142857145",
+          "points": 4,
+          "explanation": "CO plus nitrogen from the supplied air."
+        }
+      ],
+      "steps": [
+        "\\(m_C=10000(0.55)=5500\\ \\mathrm{kg}\\); \\(n_C=5500/12=458.3333\\ \\mathrm{kmol}\\).",
+        "\\(V_{CO}=458.3333(22.41)=10271.25\\ \\mathrm{Nm^3}\\); \\(V_{air}=24455.3571\\ \\mathrm{Nm^3}\\).",
+        "Inert nitrogen = 19319.7321 Nm³; total = 29590.9821 Nm³. The slide changes rounded CO values in its final line; compute from the original givens, not the printed 2.98 × 10⁴ shortcut."
+      ],
+      "hu": {
+        "title": "Generátorgáz térfogata",
+        "topic": "Számolások",
+        "prompt": "10,0 tonna szén 55 tömeg% elemi szenet tartalmaz. Ez teljesen átalakul a 2C + O₂ → 2CO reakcióban, a többi összetevő közömbös. A száraz levegő 21% O₂ és 79% N₂. M(C) = 12 kg/kmol, a normál moláris térfogat 22,41 Nm³/kmol. Mennyi a CO, a szükséges levegő és a száraz CO + N₂ térfogata?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "co",
+            "label": "CO térfogata",
+            "options": [],
+            "explanation": "Minden mol szénből egy mol CO lesz."
+          },
+          {
+            "id": "air",
+            "label": "Szükséges levegő",
+            "options": [],
+            "explanation": "A szén felének megfelelő anyagmennyiségű O₂ kell, a levegőnek csak 21%-a O₂."
+          },
+          {
+            "id": "total",
+            "label": "Száraz generátorgáz",
+            "options": [],
+            "explanation": "A CO-hoz csak a levegő nitrogénjét add."
+          }
+        ],
+        "steps": [
+          "\\(n_C=10000(0.55)/12=458.3333\\ \\mathrm{kmol}\\).",
+          "\\(V_{CO}=n_C(22.41)=10271.25\\ \\mathrm{Nm^3}\\), \\(V_{air}=V_{CO}/(2\\times0.21)=24455.36\\ \\mathrm{Nm^3}\\).",
+          "\\(V=V_{CO}+0.79V_{air}=29590.98\\ \\mathrm{Nm^3}\\). Az eredeti adatokkal számolj, közben ne kerekíts."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-10-watergas",
+      "title": "Water gas from ten tonnes",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Lecture 10, page 25. Use 10.0 tonnes coal containing 55.0% carbon; other matter is inert. Reaction C + H2O → CO + H2; all carbon reacts. M(C) = 12 kg/kmol and normal molar volume 22.41 Nm³/kmol. Find carbon amount and total dry water-gas volume.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "watergas",
+        "title": "Water gas from ten tonnes",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L10 · 25"
+      },
+      "fields": [
+        {
+          "id": "carbon",
+          "label": "Carbon amount",
+          "kind": "numeric",
+          "unit": "kmol",
+          "options": [],
+          "expected": "458.3333333333333",
+          "points": 2,
+          "explanation": "5500 kg divided by 12 kg/kmol."
+        },
+        {
+          "id": "gas",
+          "label": "Total CO + H2",
+          "kind": "numeric",
+          "unit": "Nm3",
+          "options": [],
+          "expected": "20542.5",
+          "points": 4,
+          "explanation": "Two kmol product per kmol carbon."
+        }
+      ],
+      "steps": [
+        "\\(n_C=10000(0.55)/12=458.3333\\ \\mathrm{kmol}\\).",
+        "\\(V_{CO}=V_{H_2}=10271.25\\ \\mathrm{Nm^3}\\); total \\(20542.5\\ \\mathrm{Nm^3}\\). Unlike producer gas with air, this ideal steam-only product has no added nitrogen."
+      ],
+      "hu": {
+        "title": "Vízgáz térfogata",
+        "topic": "Számolások",
+        "prompt": "10,0 tonna szén 55 tömeg% elemi szenet tartalmaz. Minden elemi szén reagál a C + H₂O → CO + H₂ egyenlet szerint. A többi összetevő közömbös. M(C) = 12 kg/kmol, a normál moláris térfogat 22,41 Nm³/kmol. Mennyi az elemi szén anyagmennyisége és a száraz vízgáz térfogata?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "carbon",
+            "label": "Elemi szén anyagmennyisége",
+            "options": [],
+            "explanation": "A szén tömegét oszd a moláris tömegével."
+          },
+          {
+            "id": "gas",
+            "label": "CO és H₂ együttes térfogata",
+            "options": [],
+            "explanation": "Egy mol szénből két mol gáz lesz."
+          }
+        ],
+        "steps": [
+          "\\(n_C=10000(0.55)/12=458.3333\\ \\mathrm{kmol}\\).",
+          "A CO és a H₂ térfogata azonos. \\(V=2n_C(22.41)=20542.5\\ \\mathrm{Nm^3}\\). Nincs levegőből származó nitrogén."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-slide-10-mixedgas",
+      "title": "Balance the gasifier heat",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Lecture 10, page 26 (reaction bases made explicit). Use the lecture’s simplified heat values on consistent bases: 2C + O2 → 2CO releases 246 kJ per mol O2; C + H2O → CO + H2 consumes 118.6 kJ per mol steam. Ignore heat losses and sensible heat. Air is 21% O2; normal molar volume 22.41 Nm³/kmol; M(H2O) = 18 kg/kmol. Find steam/O2 molar ratio and steam mass per normal cubic metre of air.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "mixedgas",
+        "title": "Balance the gasifier heat",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "lecture",
+        "reference": "L10 · 26"
+      },
+      "fields": [
+        {
+          "id": "ratio",
+          "label": "Steam per mol O2",
+          "kind": "numeric",
+          "unit": "",
+          "options": [],
+          "expected": "2.0741989881956155",
+          "points": 2,
+          "explanation": "Equate released and absorbed heat."
+        },
+        {
+          "id": "steam",
+          "label": "Steam per normal air volume",
+          "kind": "numeric",
+          "unit": "kg/Nm3",
+          "options": [],
+          "expected": "0.34986488957516404",
+          "points": 4,
+          "explanation": "Use matching kmol bases for mass and gas volume."
+        }
+      ],
+      "steps": [
+        "\\(246n_{O_2}=118.6n_{H_2O}\\), hence \\(n_{H_2O}/n_{O_2}=2.07420\\).",
+        "For 1 kmol oxygen: steam mass \\(=2.07420(18)\\ \\mathrm{kg}\\); air volume \\(=22.41/0.21\\ \\mathrm{Nm^3}\\).",
+        "\\(m_{steam}/V_{air}=\\frac{246}{118.6}\\frac{18(0.21)}{22.41}=0.349865\\ \\mathrm{kg/Nm^3}\\). These are the specified teaching heat values, not a full gasifier design balance."
+      ],
+      "hu": {
+        "title": "Kevert gáz hőmérlege",
+        "topic": "Számolások",
+        "prompt": "A dia közelítésében 2C + O₂ → 2CO esetén mol O₂-enként 246 kJ szabadul fel. A C + H₂O → CO + H₂ reakció mol vízgőzönként 118,6 kJ-t igényel. Más hőigény vagy veszteség nincs. A levegő 21% O₂, a normál moláris térfogat 22,41 Nm³/kmol, M(H₂O) = 18 kg/kmol. Hőegyensúlyban mennyi a gőz/O₂ mólarány és a gőz tömege normál köbméter levegőnként?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "ratio",
+            "label": "Gőz és O₂ mólaránya",
+            "options": [],
+            "explanation": "Tedd egyenlővé a leadott és felvett hőt."
+          },
+          {
+            "id": "steam",
+            "label": "Gőztömeg egységnyi levegőtérfogatra",
+            "options": [],
+            "explanation": "Egy kmol oxigénhez 1/0,21 kmol levegő kell."
+          }
+        ],
+        "steps": [
+          "\\(246n_{O_2}=118.6n_{H_2O}\\), így \\(r=246/118.6=2.0742\\).",
+          "1 kmol O₂-re \\(m=18r\\ \\mathrm{kg}\\), a levegő térfogata \\(22.41/0.21\\ \\mathrm{Nm^3}\\).",
+          "\\(m/V=18r(0.21)/22.41=0.349865\\ \\mathrm{kg/Nm^3}\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-calc-11-1",
+      "title": "Parent-isotope decay",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Original nuclear extension: parent activity starts at 1600 Bq, half-life 4 h. Ignore daughter activity. Find activity after 12 h and time until 25% remains.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "decay",
+        "title": "Parent-isotope decay",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "extension",
+        "reference": "L11"
+      },
+      "fields": [
+        {
+          "id": "activity",
+          "label": "Remaining parent activity",
+          "kind": "numeric",
+          "unit": "Bq",
+          "options": [],
+          "expected": "200",
+          "points": 2,
+          "explanation": "Three half-lives leave 1600/8 = 200 Bq."
+        },
+        {
+          "id": "time",
+          "label": "Time until 25% remains",
+          "kind": "numeric",
+          "unit": "h",
+          "options": [],
+          "expected": "8",
+          "points": 4,
+          "explanation": "One quarter corresponds to two half-lives."
+        }
+      ],
+      "steps": [
+        "Use A/A0 = 2^(−t/t_half).",
+        "After 12 h, A = 200 Bq. One quarter remains after 8 h."
+      ],
+      "hu": {
+        "title": "Az anyaizotóp aktivitása",
+        "topic": "Számolások",
+        "prompt": "Az anyaizotóp kezdeti aktivitása 1600 Bq, felezési ideje 4 óra. A leányelemek aktivitását hagyd figyelmen kívül. Mennyi marad 12 óra után, és mikor marad 25%?",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "activity",
+            "label": "Megmaradt aktivitás",
+            "options": [],
+            "explanation": "12 óra három felezési idő."
+          },
+          {
+            "id": "time",
+            "label": "A 25%-ig eltelt idő",
+            "options": [],
+            "explanation": "Negyedrészhez kétszer kell felezni."
+          }
+        ],
+        "steps": [
+          "\\(A=1600\\times2^{-12/4}=200\\ \\mathrm{Bq}\\).",
+          "\\(0.25=2^{-2}\\), ezért \\(t=2\\times4=8\\ \\mathrm h\\)."
+        ]
+      }
+    },
+    {
+      "id": "chem-retake-review-calc-12-1",
+      "title": "Two-stream thrust",
+      "topic": "Calculations",
+      "difficulty": "Developing",
+      "prompt": "Original jet extension: total air flow 180 kg/s, bypass ratio 5 (bypass/core), flight speed 200 m/s, core exit 500 m/s, bypass exit 260 m/s. Neglect fuel mass and pressure thrust. Find both mass flows and total thrust.",
+      "hint": "State the assumptions, convert units, then substitute into the relevant law.",
+      "circuit": null,
+      "constants": {},
+      "visual": {
+        "kind": "thrust",
+        "title": "Two-stream thrust",
+        "caption": "",
+        "values": {},
+        "samples": [],
+        "charts": []
+      },
+      "source": {
+        "origin": "extension",
+        "reference": "L12"
+      },
+      "fields": [
+        {
+          "id": "core",
+          "label": "Core mass flow",
+          "kind": "numeric",
+          "unit": "kg/s",
+          "options": [],
+          "expected": "30.0",
+          "points": 2,
+          "explanation": "Total flow equals (1 + BPR) times core flow."
+        },
+        {
+          "id": "bypass",
+          "label": "Bypass mass flow",
+          "kind": "numeric",
+          "unit": "kg/s",
+          "options": [],
+          "expected": "150.0",
+          "points": 2,
+          "explanation": "Bypass flow = BPR × core flow."
+        },
+        {
+          "id": "thrust",
+          "label": "Total thrust",
+          "kind": "numeric",
+          "unit": "N",
+          "options": [],
+          "expected": "18000.0",
+          "points": 4,
+          "explanation": "Sum both mass flow × velocity-change terms."
+        }
+      ],
+      "steps": [
+        "Split the air using the conventional bypass/core definition.",
+        "Core = 30 kg/s; bypass = 150 kg/s.",
+        "Thrust = 30 × 300 + 150 × 60 = 18000 N."
+      ],
+      "hu": {
+        "title": "Kétáramú hajtómű tolóereje",
+        "topic": "Számolások",
+        "prompt": "A hajtómű teljes légárama 180 kg/s. A külső és belső tömegáram aránya 5. A repülés sebessége 200 m/s, a belső kilépő sebesség 500 m/s, a külső 260 m/s. A tüzelőanyag tömegét és a nyomásból eredő tolóerőt hanyagold el. Add meg a két tömegáramot és a teljes tolóerőt.",
+        "hint": "Rögzítsd a feltételezéseket, válts mértékegységet, majd helyettesíts be a megfelelő törvénybe.",
+        "fields": [
+          {
+            "id": "core",
+            "label": "Belső tömegáram",
+            "options": [],
+            "explanation": "Az összesen hat rész közül egy a belső áram."
+          },
+          {
+            "id": "bypass",
+            "label": "Külső tömegáram",
+            "options": [],
+            "explanation": "Ötszörözd a belső áramot."
+          },
+          {
+            "id": "thrust",
+            "label": "Teljes tolóerő",
+            "options": [],
+            "explanation": "Mindkét tömegáramot a saját sebességváltozásával szorozd."
+          }
+        ],
+        "steps": [
+          "\\(\\dot m_c=180/(1+5)=30\\ \\mathrm{kg/s}\\).",
+          "\\(\\dot m_b=5\\times30=150\\ \\mathrm{kg/s}\\).",
+          "\\(F=30(500-200)+150(260-200)=18000\\ \\mathrm N\\)."
+        ]
+      }
     }
   ],
   "papers": [
@@ -4680,6 +6867,30 @@
         "chem-retake-copper",
         "chem-retake-gibbs"
       ]
+    },
+    {
+      "id": "retake-f",
+      "title": "F · Mixed theory and two reconstructed calculations",
+      "titleHu": "F · Vegyes elmélet és két rekonstruált számolás",
+      "description": "45 minutes, 40 points. Thirteen selected questions from A–E and two photo-based calculations with practice data. Each wrong theory answer costs one point.",
+      "descriptionHu": "45 perc, 40 pont. Tizenhárom válogatott kérdés az A–E sorokból, majd két, a fotó alapján készített számolás gyakorlóadatokkal. Hibás elméleti válaszonként egy pont levonás jár.",
+      "exerciseIds": [
+        "chem-retake-a-1",
+        "chem-retake-b-2",
+        "chem-retake-c-3",
+        "chem-retake-d-4",
+        "chem-retake-e-5",
+        "chem-retake-a-6",
+        "chem-retake-b-7",
+        "chem-retake-c-8",
+        "chem-retake-d-9",
+        "chem-retake-e-10",
+        "chem-retake-a-11",
+        "chem-retake-b-12",
+        "chem-retake-c-13",
+        "chem-retake-lime-purity",
+        "chem-retake-methanol-g"
+      ]
     }
   ],
   "modules": [],
@@ -4691,6 +6902,20 @@
       "text": "Three theory variants contain 13 questions each. The photographed calculation page has 8 + 6 points; headers specify 45 minutes and 40 points. The B document has no calculation page. C has clipped line endings, so wording is normalized. There is no official answer key here: keys are checked against the slides, with ambiguities explained after grading.",
       "textHu": "Három elméleti változatban 13-13 kérdés van. A lefotózott számolási oldal 8 + 6 pontos; a fejlécek 45 percet és 40 pontot írnak. A B dokumentumból hiányzik a számolási oldal. C-n mondatvégek hiányoznak, ezért a szöveg tartalmilag rendezett. Nincs hivatalos kulcsunk: a válaszokat a diákhoz ellenőriztem, a bizonytalanságokat kiértékeléskor jelzem.",
       "formula": ""
+    },
+    {
+      "title": "Water hardness and lime purity",
+      "titleHu": "Vízkeménység és a mész tisztasága",
+      "text": "Identify the demand in mmol/L. The revised L7 example uses carbonate hardness plus free CO₂. Multiply by 56 for g CaO/m³, scale by flow and convert g to kg. Divide by the active mass fraction for commercial lime. Add a separate Mg term only if the stated model calls for it.",
+      "textHu": "Az új 7. előadásban a karbonátkeménységhez a szabad CO₂-t kell hozzáadni mmol/l-ben. Az 56-os szorzóval g CaO/m³-t kapsz. Szorozz a napi víztérfogattal, válts kilogrammra és ossz a tisztaság tört alakjával. Külön Mg-tagot csak akkor adj hozzá, ha a feladat modellje kéri.",
+      "formula": "m=\\frac{56(c_{\\rm CH}+c_{\\rm CO_2})V}{1000\\,w}"
+    },
+    {
+      "title": "Read the symbol before choosing the table",
+      "titleHu": "Először nézd meg, melyik mennyiséget kérik",
+      "text": "The photo asks for Gibbs energy. Use ΔfG° for ΔrG°. For a Hess enthalpy problem use ΔfH° for ΔrH°. Match phases and multiply by the balanced coefficients before subtracting the reactant sum from the product sum. These exercises supply fresh data where the photo is unclear.",
+      "textHu": "A fotó Gibbs-szabadenergiát kér, ehhez ΔfG° adatok kellenek. A Hess-törvényes entalpiafeladathoz ΔfH° értékeket használj. Ellenőrizd a halmazállapotot, szorozz az együtthatókkal, majd a termékek összegéből vond ki a kiindulási anyagokét. Ahol a fotó homályos, gyakorlóadatokat adunk.",
+      "formula": "\\Delta_r X^\\circ=\\sum_p\\nu\\Delta_f X^\\circ-\\sum_r\\nu\\Delta_f X^\\circ,\\quad X=H,G"
     },
     {
       "title": "Pattern 1 · definitions and near-neighbour traps",

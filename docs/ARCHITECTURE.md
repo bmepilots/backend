@@ -130,3 +130,7 @@ Chemistry midterm 2 adds bilingual English/Hungarian preparation, 39 observed an
 ## Aviation reading state and source bank
 
 Contract 13 adds a versioned Aviation subject to StudyCatalog. StudyReadingService owns per-user bounded state with a user-row lock and optimistic version; Flyway V14 creates its table. Scored source exercises use existing immutable attempts; formative book checks are separate. Allowlisted source figures require authentication/no-store. See [STUDY_AVIATION.md](STUDY_AVIATION.md).
+
+## Chemistry retake calculations (2026-12-16)
+
+Chemistry midterm 2 now has 103 tasks including 38 calculations and six 40-point papers. Open [Calculations](https://bmepilots2026.com/study?subject=chemistry&midterm=2&section=calculations) or the [Formula sheet](https://bmepilots2026.com/study?subject=chemistry&midterm=2&section=formulas). EN/HU applies within the retake. Contract 14 coordinates the catalog and interface. No schema migration. See [retake guide](STUDY_CHEMISTRY_RETAKE.md).

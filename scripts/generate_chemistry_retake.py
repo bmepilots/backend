@@ -5,6 +5,7 @@ See docs/STUDY_CHEMISTRY_RETAKE.md for evidence, ambiguities and the blueprint.
 """
 import json
 from pathlib import Path
+from chemistry_retake_calculations import extend
 
 OUT = Path(__file__).resolve().parents[1] / 'src/main/resources/study/chemistry-retake-v1.json'
 exercises = []
@@ -595,11 +596,12 @@ guides = [
       textHu='1. Emlékezetből magyarázz el egy fogalompárt. 2. Oldj meg hozzá kérdést súgó nélkül. 3. Ellenőrizd, miért rossz minden zavaró válasz. 4. Másnap más példával ismételd a hibás témákat. 5. Írj jegyzet nélkül 45 perces próbaZH-t. A minták a felkészülést segítik: nem ismerjük az oktató rejtett kérdésalkotó algoritmusát, és nincs garancia a pótZH kérdéseire.',formula='')
 ]
 
+extend(calc, exercises, papers, guides)
 bank=dict(id='chemistry',title='Chemistry retake preparation',version='chemistry-retake-2026-12-12-v1',
           lessons=[],exercises=exercises,papers=papers,modules=[],mockCalculationIds=[],retakeGuide=guides)
-assert len(exercises)==75 and len({e['id'] for e in exercises})==75
+assert len(exercises)==len({e['id'] for e in exercises})==103
 for p in papers:
     tasks=[next(e for e in exercises if e['id']==id) for id in p['exerciseIds']]
     assert len(tasks)==15 and sum(sum(f['points'] for f in e['fields']) for e in tasks)==40
 OUT.write_text(json.dumps(bank,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-print(f'Wrote {len(exercises)} tasks: 39 observed MCQs, 26 new MCQs, 10 calculations; 5 papers.')
+print(f'Wrote {len(exercises)} tasks: 39 observed MCQs, 26 new MCQs, 38 calculations, {len(papers)} papers.')

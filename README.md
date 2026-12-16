@@ -166,3 +166,7 @@ Chemistry midterm 2 adds bilingual English/Hungarian preparation, 39 observed an
 ## Aviation textbook (contract 13)
 
 Exam prep now includes Basics of Aviation & Meteorology: 96 pages, 120 original source exercises, four source mocks and private reading state. See [Aviation implementation](docs/STUDY_AVIATION.md). Flyway V14 adds reading progress; the backend serves original figures only to authenticated members.
+
+## Chemistry retake calculations (2026-12-16)
+
+Chemistry midterm 2 now has 103 tasks including 38 calculations and six 40-point papers. Open [Calculations](https://bmepilots2026.com/study?subject=chemistry&midterm=2&section=calculations) or the [Formula sheet](https://bmepilots2026.com/study?subject=chemistry&midterm=2&section=formulas). EN/HU applies within the retake. Contract 14 coordinates the catalog and interface. No schema migration. See [retake guide](docs/STUDY_CHEMISTRY_RETAKE.md).

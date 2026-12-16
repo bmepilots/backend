@@ -150,3 +150,7 @@ Contract 11 extends Chemistry module sections with formulaTex (authored TeX) and
 Subject `basics-of-aviation-and-meteorology`, midterm `1`, has 120 original tasks and exact papers of 88/13/15/4 items. Attempt submission bound is now 120; old subject-specific rules remain. `numeric-alternatives` uses enumerated private values; `reflection` has zero automatic points.
 
 `GET /study/reading?subjectId=...` returns `{subjectId,version,location,pages}`; `PUT /study/reading` accepts the same state (CSRF required). Page values are `{completed,bookmarked,note,reviewStage,due}`. Known page IDs only; max200 pages, max4000 note characters, stage0–5. Stale versions return409 `READING_STATE_CHANGED`; invalid page returns400. Notes are private and absent from audit payloads. `GET /study/figures/{name}` serves five allowlisted PNGs, session required, no-store. See [STUDY_AVIATION.md](STUDY_AVIATION.md) for precise invariants.
+
+## Chemistry calculation collection (contract 14)
+
+The retake bank adds lecture and extension values for source.origin and 28 extra numerical tasks. Paper retake-f uses 13 existing questions and two reconstructed calculations, with the same ordered whole-paper validation. Exercise visual.kind selects the client reference. Expected results and worked steps remain private until submission. The original grading version, API endpoints and database schema are unchanged.

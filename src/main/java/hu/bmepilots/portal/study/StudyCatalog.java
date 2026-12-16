@@ -291,7 +291,9 @@ public class StudyCatalog {
                 "title",
                 "Retake preparation / PótZH",
                 "description",
-                "English + Magyar · 13 theory + 2 calculations · 5 mock papers",
+                "English + Magyar · 13 theory + 2 calculations · "
+                    + retake.papers().size()
+                    + " mock papers",
                 "subject",
                 bankView(retake))));
     var aviationView = new LinkedHashMap<String, Object>(bankView(aviation));
