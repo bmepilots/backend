@@ -298,3 +298,11 @@ Public `/study?subject=basics-of-aviation-and-meteorology&midterm=1` returned 20
 Added 28 bilingual calculation exercises, paper F, separate calculation browsing and 26 formula references with units. See [scope and evidence](STUDY_CHEMISTRY_RETAKE.md). The checked-in first bank is unchanged. All original 75 retake exercises and five papers compare equal after generation, and rerunning the generator produces identical bytes. Isolated MariaDB verification passed 79 tests on 13308. The temporary project was removed without touching the other databases. All 224 embedded retake expressions passed strict rendering. Reference coverage was verified for all 38 calculations in both languages. Frontend and release evidence follows separately.
 
 Frontend build and 113 tests passed. The reference equations were moved into their own data module to address Fast Refresh lint warnings. No browser walkthrough or production test attempt was performed.
+
+## 2026-12-16 — Chemistry retake production verification
+
+Released at 13:39:45 UTC (14:39:45 Budapest). The published images came from [backend 59b8477](https://github.com/bmepilots/backend/actions/runs/49807535773) and [frontend d743dd0](https://github.com/bmepilots/frontend/actions/runs/49807699649). Both passed CI. Local checks included 79 backend tests with isolated MariaDB, frontend build, lint with no warnings and 113 frontend tests.
+
+GitHub's success-filtered list omitted the successful backend retry. The API compatibility check blocked the stale pair. The installed updater now checks the most recent 100 main push runs per repository, with success and origin checked locally. All 14 operations tests passed, including the retry regression. The VM check resolved the intended pair on API contract 14. Both timers remained active.
+
+The coordinated local backup 20261216T133910Z had a COMPLETE marker. Flyway history fingerprint 49be28d5189e9b82b480d6bc18c7ae7ef1dc54f3095b8ee5d334fc37bf96dcbb was unchanged. All four services were healthy, the gateway check passed and no failure gate was present. Both public study links returned HTTP 200 and the served StudyPage bundle matched the local build byte for byte. Anonymous catalog access returned HTTP 401. No signed-in browser walkthrough or production study submission was performed.
