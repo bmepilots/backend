@@ -170,3 +170,5 @@ Exam prep now includes Basics of Aviation & Meteorology: 96 pages, 120 original 
 ## Chemistry retake calculations (2026-12-16)
 
 Chemistry midterm 2 now has 103 tasks including 38 calculations and six 40-point papers. Open [Calculations](https://bmepilots2026.com/study?subject=chemistry&midterm=2&section=calculations) or the [Formula sheet](https://bmepilots2026.com/study?subject=chemistry&midterm=2&section=formulas). EN/HU applies within the retake. Contract 14 coordinates the catalog and interface. No schema migration. See [retake guide](docs/STUDY_CHEMISTRY_RETAKE.md).
+
+Chemistry retake results include step-by-step numerical explanations in both languages. See [retake authoring](docs/STUDY_CHEMISTRY_RETAKE.md) for regeneration and verification.

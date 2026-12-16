@@ -6,6 +6,7 @@ See docs/STUDY_CHEMISTRY_RETAKE.md for evidence, ambiguities and the blueprint.
 import json
 from pathlib import Path
 from chemistry_retake_calculations import extend
+from chemistry_retake_solutions import explain
 
 OUT = Path(__file__).resolve().parents[1] / 'src/main/resources/study/chemistry-retake-v1.json'
 exercises = []
@@ -597,6 +598,7 @@ guides = [
 ]
 
 extend(calc, exercises, papers, guides)
+explain(exercises)
 bank=dict(id='chemistry',title='Chemistry retake preparation',version='chemistry-retake-2026-12-12-v1',
           lessons=[],exercises=exercises,papers=papers,modules=[],mockCalculationIds=[],retakeGuide=guides)
 assert len(exercises)==len({e['id'] for e in exercises})==103

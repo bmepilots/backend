@@ -3765,9 +3765,12 @@
         }
       ],
       "steps": [
-        "\\(Q=jt=0.0008\\times31536000=25228.8\\ \\mathrm{C}\\) on 1 cm².",
-        "\\(m=\\frac{QM}{zF}=7.29413\\ \\mathrm{g}\\).",
-        "\\(d=\\frac{m}{\\rho A}\\times10=9.26827\\ \\mathrm{mm/year}\\). This is a uniform-loss model, not a pitting-depth prediction."
+        "Take a patch of one square centimetre. Multiply by its area and convert milliamps to amps. \\(I=jS/1000=0.8\\cdot1/1000=0.0008\\ \\mathrm A\\)",
+        "An ampere is a coulomb per second. Count the seconds of exposure. \\(t=365\\cdot24\\cdot3600=31\\,536\\,000\\ \\mathrm s\\)",
+        "At constant current, add up the charge over the whole year. \\(Q=It=0.0008\\cdot31536000=25228.8\\ \\mathrm C\\)",
+        "Divide by F for moles of electrons and by z for moles of metal. Multiply by the molar mass. \\(m=\\frac{25228.8\\cdot 55.8}{2\\cdot96500}\\approx 7.29413\\ \\mathrm g\\)",
+        "Mass divided by density gives volume. Spread that loss evenly over the patch to obtain depth. \\(d=\\frac{m}{\\rho S}\\approx\\frac{7.29413}{7.87\\cdot1}\\approx 0.926827\\ \\mathrm{cm}\\)",
+        "Convert centimetres to millimetres. This is the average loss in one year. Local pits can be deeper. \\(d\\approx 9.26827\\ \\mathrm{mm}\\)"
       ],
       "hu": {
         "title": "Egyenletes korróziós veszteség",
@@ -3795,9 +3798,12 @@
           }
         ],
         "steps": [
-          "\\(Q=jt=0.0008\\times31536000=25228.8\\ \\mathrm{C}\\) az 1 cm² felületen.",
-          "\\(m=\\frac{QM}{zF}=7.29413\\ \\mathrm{g}\\).",
-          "\\(d=\\frac{m}{\\rho A}\\times10=9.26827\\ \\mathrm{mm/year}\\). Ez egyenletes veszteségmodell, nem a lyukkorrózió mélységét jósolja."
+          "Válassz egy négyzetcentiméteres felületet. Szorozd meg vele az áramsűrűséget, majd a milliampert váltsd amperre. \\(I=jS/1000=0.8\\cdot1/1000=0.0008\\ \\mathrm A\\)",
+          "Egy amper másodpercenként egy coulomb töltést jelent. Ezért kell az évet másodpercre átváltani. \\(t=365\\cdot24\\cdot3600=31\\,536\\,000\\ \\mathrm s\\)",
+          "Állandó áramnál az idővel szorozva kapod meg az egy év alatt átment töltést. \\(Q=It=0.0008\\cdot31536000=25228.8\\ \\mathrm C\\)",
+          "F-fel osztva az elektronok mólszámát kapod. Egy fématom z elektront ad le, ezért ossz z-vel is, majd szorozz a moláris tömeggel. \\(m=\\frac{25228.8\\cdot 55.8}{2\\cdot96500}\\approx 7.29413\\ \\mathrm g\\)",
+          "A tömeget a sűrűséggel osztva térfogatot kapsz. Oszd el a felülettel, így a hiányzó réteg vastagsága marad. \\(d=\\frac{m}{\\rho S}\\approx\\frac{7.29413}{7.87\\cdot1}\\approx 0.926827\\ \\mathrm{cm}\\)",
+          "Egy centiméter tíz milliméter. Ez az éves átlagos veszteség, a helyi korróziós gödrök mélyebbek is lehetnek. \\(d\\approx 9.26827\\ \\mathrm{mm}\\)"
         ]
       }
     },
@@ -3849,9 +3855,10 @@
         }
       ],
       "steps": [
-        "\\(T_1=298.15\\ \\mathrm{K},\\quad T_2=423.15\\ \\mathrm{K}\\).",
-        "\\(p_2=p_1\\frac{T_2}{T_1}=15\\frac{423.15}{298.15}=21.2888\\ \\mathrm{bar}\\).",
-        "Never divide Celsius temperatures. Gauge pressure would first need an atmospheric-pressure correction."
+        "Celsius zero is arbitrary. Convert the initial temperature to the absolute scale before forming a ratio. \\(T_1=25+273.15=298.15\\ \\mathrm K\\)",
+        "Convert the final temperature on the same scale. \\(T_2=150+273.15=423.15\\ \\mathrm K\\)",
+        "The pressure is already absolute. Multiply by the temperature ratio, with the hotter state on top. \\(p_2=15\\frac{423.15}{298.15}\\approx 21.2888\\ \\mathrm{bar}\\)",
+        "The kelvins cancel. Heating at fixed volume must raise the pressure, so a lower result signals an inverted ratio."
       ],
       "hu": {
         "title": "Zárt palack melegítése",
@@ -3873,9 +3880,10 @@
           }
         ],
         "steps": [
-          "\\(T_1=298.15\\ \\mathrm{K},\\quad T_2=423.15\\ \\mathrm{K}\\).",
-          "\\(p_2=p_1\\frac{T_2}{T_1}=15\\frac{423.15}{298.15}=21.2888\\ \\mathrm{bar}\\).",
-          "Celsius-hőmérsékleteket ne ossz egymással. Túlnyomás esetén előbb a légköri nyomást is figyelembe kellene venni."
+          "A Celsius-skála nullája nem az abszolút nulla. Hányadoshoz először a kezdőhőmérsékletet váltsd kelvinre. \\(T_1=25+273.15=298.15\\ \\mathrm K\\)",
+          "A végső hőmérséklethez is add hozzá ugyanazt az eltolást. \\(T_2=150+273.15=423.15\\ \\mathrm K\\)",
+          "A nyomás már abszolút. Szorozd meg a hőmérsékletek arányával. A végállapot kerüljön a számlálóba. \\(p_2=15\\frac{423.15}{298.15}\\approx 21.2888\\ \\mathrm{bar}\\)",
+          "A kelvin kiesik, így bar marad. Melegítéskor merev palackban nő a nyomás. Ha kisebb értéket kaptál, ellenőrizd a tört sorrendjét."
         ]
       }
     },
@@ -3935,9 +3943,9 @@
         }
       ],
       "steps": [
-        "\\(n=\\frac{t}{T_{1/2}}=\\frac{10.54}{5.27}=2\\).",
-        "\\(A=A_0\\,2^{-t/T_{1/2}}=800\\times2^{-2}=200\\ \\mathrm{MBq}\\).",
-        "A half-life halves activity; it does not replace the source or reduce every nucleus’s mass by half."
+        "Use the same time unit above and below. The quotient counts half-lives. \\(n=10.54/5.27=2\\)",
+        "Each interval halves what remains. Multiply by one half repeatedly. \\(f=(1/2)^2=0.25\\)",
+        "Scale the initial activity by the remaining fraction. The activity unit stays the same. \\(A=800\\cdot 0.25=200\\ \\mathrm{MBq}\\)"
       ],
       "hu": {
         "title": "Aktivitás felezési idők után",
@@ -3965,9 +3973,9 @@
           }
         ],
         "steps": [
-          "\\(n=\\frac{t}{T_{1/2}}=\\frac{10.54}{5.27}=2\\).",
-          "\\(A=A_0\\,2^{-t/T_{1/2}}=800\\times2^{-2}=200\\ \\mathrm{MBq}\\).",
-          "A felezési idő az aktivitás felére csökkenését jelenti; nem forráscserét és nem minden atommag tömegének felezését."
+          "Az időket azonos egységben oszd el egymással. A hányados az eltelt felezési idők száma. \\(n=10.54/5.27=2\\)",
+          "Minden időszakban a még meglévő aktivitás feleződik. Ezért kell többször egyketteddel szorozni. \\(f=(1/2)^2=0.25\\)",
+          "A kezdeti aktivitást a megmaradt hányaddal szorozd. Az aktivitás egysége változatlan. \\(A=800\\cdot 0.25=200\\ \\mathrm{MBq}\\)"
         ]
       }
     },
@@ -4020,10 +4028,11 @@
         }
       ],
       "steps": [
-        "For 100 mol wet gas, \\(n_{O_2,in}=73.075\\frac{21}{79}=19.425\\ \\mathrm{mol}\\).",
-        "\\(n_{O_2,used}=19.425-1.925=17.5\\ \\mathrm{mol}\\).",
-        "\\(\\lambda=\\frac{n_{O_2,in}}{n_{O_2,used}}=1.11,\\quad 100(\\lambda-1)=11\\%\\).",
-        "N₂ and O₂ must be on the same wet/dry basis. Do not insert wet O₂ into a dry-gas shortcut; CO₂ and H₂O are not the excess oxygen."
+        "Read both wet percentages as proportional mole amounts. A common rescaling cancels in their ratio. \\(N_2:O_2=73.075:1.925\\)",
+        "Every 79 parts of nitrogen came with 21 parts of oxygen. Recover the oxygen originally supplied. \\(n_{\\rm in}=73.075\\cdot21/79\\approx 19.425\\)",
+        "The measured free oxygen did not react. Subtract it to recover the theoretical demand for complete combustion. \\(n_{\\rm used}=n_{\\rm in}-1.925\\approx 17.5\\)",
+        "The oxygen fraction of the incoming air is fixed. The same ratio therefore applies to air. Keep unrounded amounts. \\(\\lambda=n_{\\rm in}/n_{\\rm used}\\approx 1.11\\)",
+        "One represents exactly the air required. Convert only the part above one to percent. \\(E=100(\\lambda-1)\\approx 11\\%\\)"
       ],
       "hu": {
         "title": "Légfelesleg a füstgázból",
@@ -4045,10 +4054,11 @@
           }
         ],
         "steps": [
-          "100 mol nedves gázra: \\(n_{O_2,in}=73.075\\frac{21}{79}=19.425\\ \\mathrm{mol}\\).",
-          "\\(n_{O_2,used}=19.425-1.925=17.5\\ \\mathrm{mol}\\).",
-          "\\(\\lambda=\\frac{n_{O_2,in}}{n_{O_2,used}}=1.11,\\quad100(\\lambda-1)=11\\%\\).",
-          "A N₂ és O₂ azonos nedves/száraz alapon legyen. Nedves O₂-t ne helyettesíts szárazgázos közelítésbe; a CO₂ és H₂O nem a maradék oxigén."
+          "A két nedves térfogatszázalékot a mólszámokkal arányos értékként használd. A közös átskálázás az arányból kiesik. \\(N_2:O_2=73.075:1.925\\)",
+          "A levegőben 79 rész nitrogénnel 21 rész oxigén érkezett. A megmaradt nitrogénből így számítható vissza a bevitt oxigén. \\(n_{\\rm in}=73.075\\cdot21/79\\approx 19.425\\)",
+          "A füstgázban mért szabad oxigén nem reagált. Vond le a bevittből, így megkapod a teljes égés elméleti oxigénigényét. \\(n_{\\rm used}=n_{\\rm in}-1.925\\approx 17.5\\)",
+          "A levegő oxigénaránya állandó, így a két oxigénmennyiség aránya a levegő arányát is megadja. Használd a kerekítetlen értékeket. \\(\\lambda=n_{\\rm in}/n_{\\rm used}\\approx 1.11\\)",
+          "Az 1 a pontosan szükséges levegőt jelenti. Csak az ezen felüli részt váltsd százalékra. \\(E=100(\\lambda-1)\\approx 11\\%\\)"
         ]
       }
     },
@@ -4108,9 +4118,12 @@
         }
       ],
       "steps": [
-        "\\(Q=jt=0.00035\\times31536000=11037.6\\ \\mathrm{C}\\) on 1 cm².",
-        "\\(m=\\frac{QM}{zF}=3.7402\\ \\mathrm{g}\\).",
-        "\\(d=\\frac{m}{\\rho A}\\times10=5.23838\\ \\mathrm{mm/year}\\). This is a uniform-loss model, not a pitting-depth prediction."
+        "Take a patch of one square centimetre. Multiply by its area and convert milliamps to amps. \\(I=jS/1000=0.35\\cdot1/1000=0.00035\\ \\mathrm A\\)",
+        "An ampere is a coulomb per second. Count the seconds of exposure. \\(t=365\\cdot24\\cdot3600=31\\,536\\,000\\ \\mathrm s\\)",
+        "At constant current, add up the charge over the whole year. \\(Q=It=0.00035\\cdot31536000=11037.6\\ \\mathrm C\\)",
+        "Divide by F for moles of electrons and by z for moles of metal. Multiply by the molar mass. \\(m=\\frac{11037.6\\cdot 65.4}{2\\cdot96500}\\approx 3.7402\\ \\mathrm g\\)",
+        "Mass divided by density gives volume. Spread that loss evenly over the patch to obtain depth. \\(d=\\frac{m}{\\rho S}\\approx\\frac{3.7402}{7.14\\cdot1}\\approx 0.523838\\ \\mathrm{cm}\\)",
+        "Convert centimetres to millimetres. This is the average loss in one year. Local pits can be deeper. \\(d\\approx 5.23838\\ \\mathrm{mm}\\)"
       ],
       "hu": {
         "title": "Egyenletes korróziós veszteség",
@@ -4138,9 +4151,12 @@
           }
         ],
         "steps": [
-          "\\(Q=jt=0.00035\\times31536000=11037.6\\ \\mathrm{C}\\) az 1 cm² felületen.",
-          "\\(m=\\frac{QM}{zF}=3.7402\\ \\mathrm{g}\\).",
-          "\\(d=\\frac{m}{\\rho A}\\times10=5.23838\\ \\mathrm{mm/year}\\). Ez egyenletes veszteségmodell, nem a lyukkorrózió mélységét jósolja."
+          "Válassz egy négyzetcentiméteres felületet. Szorozd meg vele az áramsűrűséget, majd a milliampert váltsd amperre. \\(I=jS/1000=0.35\\cdot1/1000=0.00035\\ \\mathrm A\\)",
+          "Egy amper másodpercenként egy coulomb töltést jelent. Ezért kell az évet másodpercre átváltani. \\(t=365\\cdot24\\cdot3600=31\\,536\\,000\\ \\mathrm s\\)",
+          "Állandó áramnál az idővel szorozva kapod meg az egy év alatt átment töltést. \\(Q=It=0.00035\\cdot31536000=11037.6\\ \\mathrm C\\)",
+          "F-fel osztva az elektronok mólszámát kapod. Egy fématom z elektront ad le, ezért ossz z-vel is, majd szorozz a moláris tömeggel. \\(m=\\frac{11037.6\\cdot 65.4}{2\\cdot96500}\\approx 3.7402\\ \\mathrm g\\)",
+          "A tömeget a sűrűséggel osztva térfogatot kapsz. Oszd el a felülettel, így a hiányzó réteg vastagsága marad. \\(d=\\frac{m}{\\rho S}\\approx\\frac{3.7402}{7.14\\cdot1}\\approx 0.523838\\ \\mathrm{cm}\\)",
+          "Egy centiméter tíz milliméter. Ez az éves átlagos veszteség, a helyi korróziós gödrök mélyebbek is lehetnek. \\(d\\approx 5.23838\\ \\mathrm{mm}\\)"
         ]
       }
     },
@@ -4192,9 +4208,10 @@
         }
       ],
       "steps": [
-        "\\(T_1=293.15\\ \\mathrm{K},\\quad T_2=353.15\\ \\mathrm{K}\\).",
-        "\\(p_2=p_1\\frac{T_2}{T_1}=12\\frac{353.15}{293.15}=14.4561\\ \\mathrm{bar}\\).",
-        "Never divide Celsius temperatures. Gauge pressure would first need an atmospheric-pressure correction."
+        "Celsius zero is arbitrary. Convert the initial temperature to the absolute scale before forming a ratio. \\(T_1=20+273.15=293.15\\ \\mathrm K\\)",
+        "Convert the final temperature on the same scale. \\(T_2=80+273.15=353.15\\ \\mathrm K\\)",
+        "The pressure is already absolute. Multiply by the temperature ratio, with the hotter state on top. \\(p_2=12\\frac{353.15}{293.15}\\approx 14.4561\\ \\mathrm{bar}\\)",
+        "The kelvins cancel. Heating at fixed volume must raise the pressure, so a lower result signals an inverted ratio."
       ],
       "hu": {
         "title": "Zárt palack melegítése",
@@ -4216,9 +4233,10 @@
           }
         ],
         "steps": [
-          "\\(T_1=293.15\\ \\mathrm{K},\\quad T_2=353.15\\ \\mathrm{K}\\).",
-          "\\(p_2=p_1\\frac{T_2}{T_1}=12\\frac{353.15}{293.15}=14.4561\\ \\mathrm{bar}\\).",
-          "Celsius-hőmérsékleteket ne ossz egymással. Túlnyomás esetén előbb a légköri nyomást is figyelembe kellene venni."
+          "A Celsius-skála nullája nem az abszolút nulla. Hányadoshoz először a kezdőhőmérsékletet váltsd kelvinre. \\(T_1=20+273.15=293.15\\ \\mathrm K\\)",
+          "A végső hőmérséklethez is add hozzá ugyanazt az eltolást. \\(T_2=80+273.15=353.15\\ \\mathrm K\\)",
+          "A nyomás már abszolút. Szorozd meg a hőmérsékletek arányával. A végállapot kerüljön a számlálóba. \\(p_2=12\\frac{353.15}{293.15}\\approx 14.4561\\ \\mathrm{bar}\\)",
+          "A kelvin kiesik, így bar marad. Melegítéskor merev palackban nő a nyomás. Ha kisebb értéket kaptál, ellenőrizd a tört sorrendjét."
         ]
       }
     },
@@ -4278,9 +4296,9 @@
         }
       ],
       "steps": [
-        "\\(n=\\frac{t}{T_{1/2}}=\\frac{15.81}{5.27}=3\\).",
-        "\\(A=A_0\\,2^{-t/T_{1/2}}=960\\times2^{-3}=120\\ \\mathrm{MBq}\\).",
-        "A half-life halves activity; it does not replace the source or reduce every nucleus’s mass by half."
+        "Use the same time unit above and below. The quotient counts half-lives. \\(n=15.81/5.27=3\\)",
+        "Each interval halves what remains. Multiply by one half repeatedly. \\(f=(1/2)^3=0.125\\)",
+        "Scale the initial activity by the remaining fraction. The activity unit stays the same. \\(A=960\\cdot 0.125=120\\ \\mathrm{MBq}\\)"
       ],
       "hu": {
         "title": "Aktivitás felezési idők után",
@@ -4308,9 +4326,9 @@
           }
         ],
         "steps": [
-          "\\(n=\\frac{t}{T_{1/2}}=\\frac{15.81}{5.27}=3\\).",
-          "\\(A=A_0\\,2^{-t/T_{1/2}}=960\\times2^{-3}=120\\ \\mathrm{MBq}\\).",
-          "A felezési idő az aktivitás felére csökkenését jelenti; nem forráscserét és nem minden atommag tömegének felezését."
+          "Az időket azonos egységben oszd el egymással. A hányados az eltelt felezési idők száma. \\(n=15.81/5.27=3\\)",
+          "Minden időszakban a még meglévő aktivitás feleződik. Ezért kell többször egyketteddel szorozni. \\(f=(1/2)^3=0.125\\)",
+          "A kezdeti aktivitást a megmaradt hányaddal szorozd. Az aktivitás egysége változatlan. \\(A=960\\cdot 0.125=120\\ \\mathrm{MBq}\\)"
         ]
       }
     },
@@ -4363,10 +4381,11 @@
         }
       ],
       "steps": [
-        "For 100 mol wet gas, \\(n_{O_2,in}=72.68\\frac{21}{79}=19.32\\ \\mathrm{mol}\\).",
-        "\\(n_{O_2,used}=19.32-3.32=16\\ \\mathrm{mol}\\).",
-        "\\(\\lambda=\\frac{n_{O_2,in}}{n_{O_2,used}}=1.2075,\\quad 100(\\lambda-1)=20.75\\%\\).",
-        "N₂ and O₂ must be on the same wet/dry basis. Do not insert wet O₂ into a dry-gas shortcut; CO₂ and H₂O are not the excess oxygen."
+        "Read both wet percentages as proportional mole amounts. A common rescaling cancels in their ratio. \\(N_2:O_2=72.68:3.32\\)",
+        "Every 79 parts of nitrogen came with 21 parts of oxygen. Recover the oxygen originally supplied. \\(n_{\\rm in}=72.68\\cdot21/79\\approx 19.32\\)",
+        "The measured free oxygen did not react. Subtract it to recover the theoretical demand for complete combustion. \\(n_{\\rm used}=n_{\\rm in}-3.32\\approx 16\\)",
+        "The oxygen fraction of the incoming air is fixed. The same ratio therefore applies to air. Keep unrounded amounts. \\(\\lambda=n_{\\rm in}/n_{\\rm used}\\approx 1.2075\\)",
+        "One represents exactly the air required. Convert only the part above one to percent. \\(E=100(\\lambda-1)\\approx 20.75\\%\\)"
       ],
       "hu": {
         "title": "Légfelesleg a füstgázból",
@@ -4388,10 +4407,11 @@
           }
         ],
         "steps": [
-          "100 mol nedves gázra: \\(n_{O_2,in}=72.68\\frac{21}{79}=19.32\\ \\mathrm{mol}\\).",
-          "\\(n_{O_2,used}=19.32-3.32=16\\ \\mathrm{mol}\\).",
-          "\\(\\lambda=\\frac{n_{O_2,in}}{n_{O_2,used}}=1.2075,\\quad100(\\lambda-1)=20.75\\%\\).",
-          "A N₂ és O₂ azonos nedves/száraz alapon legyen. Nedves O₂-t ne helyettesíts szárazgázos közelítésbe; a CO₂ és H₂O nem a maradék oxigén."
+          "A két nedves térfogatszázalékot a mólszámokkal arányos értékként használd. A közös átskálázás az arányból kiesik. \\(N_2:O_2=72.68:3.32\\)",
+          "A levegőben 79 rész nitrogénnel 21 rész oxigén érkezett. A megmaradt nitrogénből így számítható vissza a bevitt oxigén. \\(n_{\\rm in}=72.68\\cdot21/79\\approx 19.32\\)",
+          "A füstgázban mért szabad oxigén nem reagált. Vond le a bevittből, így megkapod a teljes égés elméleti oxigénigényét. \\(n_{\\rm used}=n_{\\rm in}-3.32\\approx 16\\)",
+          "A levegő oxigénaránya állandó, így a két oxigénmennyiség aránya a levegő arányát is megadja. Használd a kerekítetlen értékeket. \\(\\lambda=n_{\\rm in}/n_{\\rm used}\\approx 1.2075\\)",
+          "Az 1 a pontosan szükséges levegőt jelenti. Csak az ezen felüli részt váltsd százalékra. \\(E=100(\\lambda-1)\\approx 20.75\\%\\)"
         ]
       }
     },
@@ -4449,9 +4469,11 @@
         }
       ],
       "steps": [
-        "\\(Q=It=2.5\\times40\\times60=6000\\ \\mathrm{C}\\).",
-        "\\(m_{th}=QM/(2F)=1.97409\\ \\mathrm{g}\\).",
-        "\\(m=0.90m_{th}=1.77668\\ \\mathrm{g}\\)."
+        "Convert the operating time to seconds so that amperes times seconds give coulombs. \\(t=40\\cdot60=2400\\ \\mathrm s\\)",
+        "Accumulate the charge carried by the steady current. \\(Q=2.5\\cdot 2400=6000\\ \\mathrm C\\)",
+        "Balance the ion charge with electrons. The electron coefficient determines the divisor z. \\(\\mathrm{Cu^{2+}+2e^-\\to Cu},\\quad z=2\\)",
+        "Q/F gives moles of electrons. Divide by z and multiply by grams per mole of metal. \\(m_{\\rm th}=\\frac{6000\\cdot 63.5}{2\\cdot 96500}\\approx 1.974093\\ \\mathrm g\\)",
+        "Only 90% of the charge deposits copper. The actual mass must be smaller. \\(m=0.90\\,m_{\\rm th}\\approx1.77668\\ \\mathrm g\\)"
       ],
       "hu": {
         "title": "Réz elektrolitikus leválasztása",
@@ -4479,9 +4501,11 @@
           }
         ],
         "steps": [
-          "\\(Q=It=2.5\\times40\\times60=6000\\ \\mathrm{C}\\).",
-          "\\(m_{elm}=QM/(2F)=1.97409\\ \\mathrm{g}\\).",
-          "\\(m=0.90m_{elm}=1.77668\\ \\mathrm{g}\\)."
+          "Az időt másodpercre váltsd, mert az amper és a másodperc szorzata ad coulombot. \\(t=40\\cdot60=2400\\ \\mathrm s\\)",
+          "Szorozd az állandó áramot az idővel, így megkapod a teljes áthaladt töltést. \\(Q=2.5\\cdot 2400=6000\\ \\mathrm C\\)",
+          "Annyi elektront adj az ionhoz, hogy semleges atom keletkezzen. Az elektron együtthatója lesz a z osztó. \\(\\mathrm{Cu^{2+}+2e^-\\to Cu},\\quad z=2\\)",
+          "Q/F az elektronok mólszáma. Ezt z-vel osztva a fém mólszámát kapod, majd a moláris tömegével szorozva grammot. \\(m_{\\rm th}=\\frac{6000\\cdot 63.5}{2\\cdot 96500}\\approx 1.974093\\ \\mathrm g\\)",
+          "A töltés 90%-a választ le rezet, ezért a tényleges tömeg az elméletinél kisebb. \\(m=0.90\\,m_{\\rm th}\\approx1.77668\\ \\mathrm g\\)"
         ]
       }
     },
@@ -4529,9 +4553,10 @@
         }
       ],
       "steps": [
-        "\\(T_* =\\Delta H/\\Delta S=45/0.150=300\\ \\mathrm{K}\\).",
-        "\\(\\Delta G=45-350(0.150)=-7.5\\ \\mathrm{kJ/mol}\\).",
-        "Negative ΔG favors the forward direction at fixed T and p; it says nothing by itself about reaction speed."
+        "Match the enthalpy unit before subtracting. Divide joules by 1000. \\(\\Delta S=150/1000=0.150\\ \\mathrm{kJ/(mol\\,K)}\\)",
+        "At the crossover the two terms cancel. Solve for temperature. \\(0=45-T_0(0.150)\\Rightarrow T_0=45/0.150=300\\ \\mathrm K\\)",
+        "Evaluate the entropy contribution at the requested temperature, which is already in kelvin. \\(T\\Delta S=350\\cdot0.150=52.5\\ \\mathrm{kJ/mol}\\)",
+        "Subtract it from enthalpy. Above the crossover this positive entropy change favours the forward direction. Speed is a separate question. \\(\\Delta G=45-52.5=-7.5\\ \\mathrm{kJ/mol}\\)"
       ],
       "hu": {
         "title": "Hőmérséklet és Gibbs-energia",
@@ -4553,9 +4578,10 @@
           }
         ],
         "steps": [
-          "\\(T_* =\\Delta H/\\Delta S=45/0.150=300\\ \\mathrm{K}\\).",
-          "\\(\\Delta G=45-350(0.150)=-7.5\\ \\mathrm{kJ/mol}\\).",
-          "Negatív ΔG az előrehaladásnak kedvez rögzített T és p mellett; önmagában nem mond semmit a sebességről."
+          "Kivonás előtt hozd az entrópiát az entalpiával összhangban kJ alapra. A joule értékét oszd ezerrel. \\(\\Delta S=150/1000=0.150\\ \\mathrm{kJ/(mol\\,K)}\\)",
+          "A határhőmérsékleten a két tag kiegyenlíti egymást. Rendezd az egyenletet T-re. \\(0=45-T_0(0.150)\\Rightarrow T_0=45/0.150=300\\ \\mathrm K\\)",
+          "Számold ki az entrópiás tagot a kérdezett hőmérsékleten. Ez már kelvinben adott. \\(T\\Delta S=350\\cdot0.150=52.5\\ \\mathrm{kJ/mol}\\)",
+          "Vond le az entalpiából. A pozitív entrópiaváltozás miatt a határ felett az előrehaladás kedvező. A sebesség ebből nem derül ki. \\(\\Delta G=45-52.5=-7.5\\ \\mathrm{kJ/mol}\\)"
         ]
       }
     },
@@ -4613,9 +4639,11 @@
         }
       ],
       "steps": [
-        "Both bicarbonate removal and dissolved CO₂ consume lime. \\(D=56(3.5+0.5)=224\\ \\mathrm{g/m^3}\\).",
-        "\\(m=224\\times2000/1000=448\\ \\mathrm{kg/day}\\) of pure CaO.",
-        "\\(0.80m_{\\rm commercial}=448\\), so buy \\(448/0.80=560\\ \\mathrm{kg/day}\\). Check that the less pure material weighs more."
+        "Both carbonate hardness and free carbon dioxide consume lime. Add their demands in the same unit.",
+        "The two factors of 1000 cancel when converting millimoles per litre to moles per cubic metre. \\(3.5+0.5=4\\ \\mathrm{mmol/L}=4\\ \\mathrm{mol/m^3}\\)",
+        "Each mole requires 56 g of pure CaO. Multiplying gives the dose per cubic metre. \\(D=56\\cdot 4=224\\ \\mathrm{g/m^3}\\)",
+        "Multiply by the daily water volume and convert grams to kilograms. \\(m_{\\rm CaO}=224\\cdot 2000/1000=448\\ \\mathrm{kg}\\)",
+        "Only 0.80 kg of each kilogram is active. Divide by the fraction and multiply back to check. \\(m_{\\rm mix}=448/0.80=560\\ \\mathrm{kg},\\quad560\\cdot0.80=448\\)"
       ],
       "hu": {
         "title": "Vízlágyítás és az égetett mész tisztasága",
@@ -4643,9 +4671,11 @@
           }
         ],
         "steps": [
-          "A hidrogén-karbonát és a szabad CO₂ is fogyaszt meszet. \\(D=56(3{,}5+0{,}5)=224\\ \\mathrm{g/m^3}\\).",
-          "A napi tiszta igény \\(224\\times2000/1000=448\\ \\mathrm{kg}\\). Az osztás a grammot váltja kilogrammra.",
-          "A kereskedelmi tömeg 80%-a adja a 448 kg hatóanyagot. \\(m=448/0{,}80=560\\ \\mathrm{kg}\\) naponta. Ellenőrzésként a kevésbé tiszta anyagból több kell."
+          "A karbonátkeménység és a szabad szén-dioxid is fogyaszt meszet. Add össze a két igényt azonos egységben.",
+          "Egy köbméter ezer liter, egy mol ezer millimol. A két ezres tényező kiesik. \\(3.5+0.5=4\\ \\mathrm{mmol/L}=4\\ \\mathrm{mol/m^3}\\)",
+          "Minden mol igényhez 56 g tiszta CaO kell. A szorzat az egy köbméterre jutó adag. \\(D=56\\cdot 4=224\\ \\mathrm{g/m^3}\\)",
+          "Szorozd az adagot a napi víztérfogattal. A köbméter kiesik, a maradó grammot váltsd kilogrammra. \\(m_{\\rm CaO}=224\\cdot 2000/1000=448\\ \\mathrm{kg}\\)",
+          "Minden kilogrammban 0,80 kg a hatóanyag. Oszd el a tiszta igényt ezzel a törttel. Visszaszorzással ellenőrizd a napi adagot. \\(m_{\\rm mix}=448/0.80=560\\ \\mathrm{kg},\\quad560\\cdot0.80=448\\)"
         ]
       }
     },
@@ -4693,10 +4723,11 @@
         }
       ],
       "steps": [
-        "Use the Gibbs energy column for every species. \\(\\Delta_r G^\\circ=\\sum_{p}\\nu\\Delta_f G^\\circ-\\sum_{r}\\nu\\Delta_f G^\\circ\\).",
-        "CO has coefficient 1 and H₂ has coefficient 2. The reactant sum is -137.2 + 2 × 0. The product is gaseous methanol.",
-        "\\(-162.3-(-137.2+2\\times0)=-25.1\\ \\mathrm{kJ/mol}\\).",
-        "Negative ΔG° favours products under standard conditions. It does not predict speed."
+        "Use the formation Gibbs energies throughout. Count molecules from the balanced reaction. \\(\\mathrm{CO(g)+2H_2(g)\\to CH_3OH(g)}\\)",
+        "One CO and two H₂ are consumed. Hydrogen is an element in its reference state, so its formation value is zero. \\(\\sum_r\\nu_i\\Delta_f G_i^\\circ=1(-137.2)+2(0)=-137.2\\ \\mathrm{kJ/mol}\\)",
+        "One mole of gaseous methanol forms. The liquid would have a different table entry. \\(\\sum_p\\nu_i\\Delta_f G_i^\\circ=1(-162.3)=-162.3\\ \\mathrm{kJ/mol}\\)",
+        "Subtract the entire reactant sum. Subtracting a negative number adds its magnitude. \\(\\Delta_r G^\\circ=-162.3-(-137.2)=-25.1\\ \\mathrm{kJ/mol}\\)",
+        "Negative standard Gibbs energy favours products under standard conditions. It does not predict speed."
       ],
       "hu": {
         "title": "Metanolszintézis · ΔG°",
@@ -4718,10 +4749,11 @@
           }
         ],
         "steps": [
-          "A keresett mennyiség a Gibbs-szabadenergia. Minden anyagnál ugyanazt az oszlopot használd. \\(\\Delta_r G^\\circ=\\sum_{p}\\nu\\Delta_f G^\\circ-\\sum_{r}\\nu\\Delta_f G^\\circ\\).",
-          "A CO együtthatója 1, a H₂-é 2. A kiindulási oldal összege -137.2 + 2 × 0. A termék gázhalmazállapotú metanol.",
-          "\\(-162.3-(-137.2+2\\times0)=-25.1\\ \\mathrm{kJ/mol}\\).",
-          "A negatív ΔG° standard körülmények között a termékképződésnek kedvez. A sebességet ebből nem tudjuk meg."
+          "Végig a képződési Gibbs-energiákat használd. Olvasd le a rendezett reakció együtthatóit. \\(\\mathrm{CO(g)+2H_2(g)\\to CH_3OH(g)}\\)",
+          "Egy mol CO és két mol H₂ fogy. A hidrogén referenciaállapotú elem, ezért a képződési értéke nulla. \\(\\sum_r\\nu_i\\Delta_f G_i^\\circ=1(-137.2)+2(0)=-137.2\\ \\mathrm{kJ/mol}\\)",
+          "Egy mol gázhalmazállapotú metanol keletkezik. A folyadékhoz más táblázati érték tartozna. \\(\\sum_p\\nu_i\\Delta_f G_i^\\circ=1(-162.3)=-162.3\\ \\mathrm{kJ/mol}\\)",
+          "A teljes kiindulási összeget vond ki. A zárójel fontos, mert negatív szám kivonásakor annak abszolút értékét hozzáadod. \\(\\Delta_r G^\\circ=-162.3-(-137.2)=-25.1\\ \\mathrm{kJ/mol}\\)",
+          "A negatív standard Gibbs-energia standard körülmények között a termékeknek kedvez. A sebességet ebből nem tudjuk meg."
         ]
       }
     },
@@ -4769,10 +4801,11 @@
         }
       ],
       "steps": [
-        "Use the enthalpy column for every species. \\(\\Delta_r H^\\circ=\\sum_{p}\\nu\\Delta_f H^\\circ-\\sum_{r}\\nu\\Delta_f H^\\circ\\).",
-        "CO has coefficient 1 and H₂ has coefficient 2. The reactant sum is -110.5 + 2 × 0. The product is gaseous methanol.",
-        "\\(-201.5-(-110.5+2\\times0)=-91.0\\ \\mathrm{kJ/mol}\\).",
-        "Negative ΔH° means the reaction releases heat at constant pressure. It does not determine spontaneity by itself."
+        "Use formation enthalpies throughout. Count molecules from the balanced reaction. \\(\\mathrm{CO(g)+2H_2(g)\\to CH_3OH(g)}\\)",
+        "One CO and two H₂ are consumed. Hydrogen is an element in its reference state, so its formation value is zero. \\(\\sum_r\\nu_i\\Delta_f H_i^\\circ=1(-110.5)+2(0)=-110.5\\ \\mathrm{kJ/mol}\\)",
+        "One mole of gaseous methanol forms. The liquid would have a different table entry. \\(\\sum_p\\nu_i\\Delta_f H_i^\\circ=1(-201.5)=-201.5\\ \\mathrm{kJ/mol}\\)",
+        "Subtract the entire reactant sum. Subtracting a negative number adds its magnitude. \\(\\Delta_r H^\\circ=-201.5-(-110.5)=-91.0\\ \\mathrm{kJ/mol}\\)",
+        "The negative sign means heat is released at constant pressure. Keep the sign for reaction enthalpy."
       ],
       "hu": {
         "title": "Hess-törvény · metanolszintézis ΔH°",
@@ -4794,10 +4827,11 @@
           }
         ],
         "steps": [
-          "A keresett mennyiség a reakcióentalpia. Minden anyagnál ugyanazt az oszlopot használd. \\(\\Delta_r H^\\circ=\\sum_{p}\\nu\\Delta_f H^\\circ-\\sum_{r}\\nu\\Delta_f H^\\circ\\).",
-          "A CO együtthatója 1, a H₂-é 2. A kiindulási oldal összege -110.5 + 2 × 0. A termék gázhalmazállapotú metanol.",
-          "\\(-201.5-(-110.5+2\\times0)=-91.0\\ \\mathrm{kJ/mol}\\).",
-          "A negatív ΔH° állandó nyomáson hőleadást jelent. Önmagában nem dönti el a spontaneitást."
+          "Végig a képződési entalpiákat használd. Olvasd le a rendezett reakció együtthatóit. \\(\\mathrm{CO(g)+2H_2(g)\\to CH_3OH(g)}\\)",
+          "Egy mol CO és két mol H₂ fogy. A hidrogén referenciaállapotú elem, ezért a képződési értéke nulla. \\(\\sum_r\\nu_i\\Delta_f H_i^\\circ=1(-110.5)+2(0)=-110.5\\ \\mathrm{kJ/mol}\\)",
+          "Egy mol gázhalmazállapotú metanol keletkezik. A folyadékhoz más táblázati érték tartozna. \\(\\sum_p\\nu_i\\Delta_f H_i^\\circ=1(-201.5)=-201.5\\ \\mathrm{kJ/mol}\\)",
+          "A teljes kiindulási összeget vond ki. A zárójel fontos, mert negatív szám kivonásakor annak abszolút értékét hozzáadod. \\(\\Delta_r H^\\circ=-201.5-(-110.5)=-91.0\\ \\mathrm{kJ/mol}\\)",
+          "A negatív előjel állandó nyomáson hőleadást jelent. A reakcióentalpia válaszában tartsd meg az előjelet."
         ]
       }
     },
@@ -4845,8 +4879,9 @@
         }
       ],
       "steps": [
-        "Convert mass to mol using 18.0 g/mol.",
-        "n = 3 mol; oxygen mass = n × 16 = 48 g."
+        "One mole of water weighs 18 g. Divide the sample mass by that mass per mole. \\(n=54/18=3\\ \\mathrm{mol}\\)",
+        "Only H has a subscript of two. Each molecule contains one oxygen atom. \\(n_{\\rm O}=1\\cdot3=3\\ \\mathrm{mol}\\)",
+        "Use the atomic mass of oxygen. The remaining 6 g belongs to hydrogen. \\(m_{\\rm O}=3\\cdot16=48\\ \\mathrm g\\)"
       ],
       "hu": {
         "title": "Anyagmennyiség és oxigéntömeg",
@@ -4868,8 +4903,9 @@
           }
         ],
         "steps": [
-          "\\(n=54/18=3\\ \\mathrm{mol}\\).",
-          "Az oxigénatomok anyagmennyisége ugyanennyi, ezért \\(m_O=3\\times16=48\\ \\mathrm g\\)."
+          "Egy mol víz 18 gramm. Oszd el a mintatömeget az egy molra jutó tömeggel. \\(n=54/18=3\\ \\mathrm{mol}\\)",
+          "A kettes index csak a hidrogénhez tartozik. Egy vízmolekulában egy oxigénatom van. \\(n_{\\rm O}=1\\cdot3=3\\ \\mathrm{mol}\\)",
+          "Az oxigénatom moláris tömegével szorozz. A maradék 6 gramm a hidrogén tömege. \\(m_{\\rm O}=3\\cdot16=48\\ \\mathrm g\\)"
         ]
       }
     },
@@ -4917,8 +4953,9 @@
         }
       ],
       "steps": [
-        "Use a mass ratio, not a volume ratio.",
-        "Target water = 144 kg; actual ratio = (144 + 15)/300."
+        "The ratio gives kilograms of water per kilogram of cement. Scale up to the batch. \\(W=0.48\\cdot300=144\\ \\mathrm{kg}\\)",
+        "Only water was added, so only the numerator changes. \\(W+\\Delta W=144+15=159\\ \\mathrm{kg}\\)",
+        "Divide by the unchanged cement mass. Kilograms cancel and the ratio increases. \\(r'=159/300=0.53\\)"
       ],
       "hu": {
         "title": "Víz–cement arány",
@@ -4940,8 +4977,9 @@
           }
         ],
         "steps": [
-          "\\(m=0{,}48\\times300=144\\ \\mathrm{kg}\\).",
-          "A cement tömege változatlan. \\(w/c=(144+15)/300=0{,}53\\)."
+          "Az arány megadja, hány kg víz kell egy kg cementhez. Szorozd a teljes cementtömeggel. \\(W=0.48\\cdot300=144\\ \\mathrm{kg}\\)",
+          "Csak vizet adtunk hozzá, így csak a számláló változik. \\(W+\\Delta W=144+15=159\\ \\mathrm{kg}\\)",
+          "Oszd el a változatlan cementtömeggel. A kg kiesik, és az arány a tervezettnél nagyobb. \\(r'=159/300=0.53\\)"
         ]
       }
     },
@@ -4999,10 +5037,12 @@
         }
       ],
       "steps": [
-        "First conserve C, H, O and N. Only then use \\(\\Delta_rG^\\circ=\\sum\\nu\\Delta_fG^\\circ(\\mathrm{products})-\\sum\\nu\\Delta_fG^\\circ(\\mathrm{reactants})\\).",
-        "Glucose: \\(-910-6(-394)-6(-228)=2822\\ \\mathrm{kJ/mol}\\). Positive means non-spontaneous under the stated standard model; external energy can drive it.",
-        "Methylamine: \\(32-(-16)-(-50)=98\\ \\mathrm{kJ/mol}\\).",
-        "Corrected glycine: \\(-370+2(-228)-(-16)-2(-394)=-22\\ \\mathrm{kJ/mol}\\). This is a corrected teaching exercise, not endorsement of the slide’s unbalanced +40 result."
+        "For each balanced reaction sum products and reactants separately in kJ/mol. Elemental O₂ and H₂ contribute zero.",
+        "Glucose needs six CO₂ and six water molecules. Multiply both negative values by six. \\(6(-394)+6(-228)=-3732\\)",
+        "Subtract this from the glucose value. The positive change means the standard forward reaction is uphill. \\(-910-(-3732)=+2822\\ \\mathrm{kJ/mol}\\)",
+        "For methylamine each coefficient is one. Preserve both minus signs in the reactant sum. \\(32+0-[(-16)+(-50)]=+98\\ \\mathrm{kJ/mol}\\)",
+        "For glycine the balanced reaction produces two waters. Include them on the product side. \\(-370+2(-228)=-826\\)",
+        "Two CO₂ molecules are consumed. Subtract the reactants once. Only this reaction has a negative result. \\(-826-[(-16)+2(-394)+3(0)]=-22\\ \\mathrm{kJ/mol}\\)"
       ],
       "hu": {
         "title": "Három reakció Gibbs-szabadenergiája",
@@ -5030,10 +5070,12 @@
           }
         ],
         "steps": [
-          "Összegezd az együtthatóval szorzott értékeket oldalanként. A termékekéből vond ki a kiindulási oldalét.",
-          "Glükózra \\(-910-6(-394)-6(-228)=2822\\ \\mathrm{kJ/mol}\\).",
-          "Metil-aminra \\(32-(-16)-(-50)=98\\ \\mathrm{kJ/mol}\\).",
-          "Glicinre \\(-370+2(-228)-(-16)-2(-394)=-22\\ \\mathrm{kJ/mol}\\). A dián szereplő +40 rendezetlen egyenletből adódik."
+          "Minden rendezett egyenletnél külön összegezd a termékeket és a kiindulási anyagokat kJ/mol-ban. Az elemi O₂ és H₂ tagja nulla.",
+          "A glükózhoz hat CO₂ és hat vízmolekula kell. Mindkét negatív értéket szorozd hattal. \\(6(-394)+6(-228)=-3732\\)",
+          "Ezt vond ki a glükóz adatából. A pozitív eredmény standard körülmények között szabadenergia-növekedést jelent. \\(-910-(-3732)=+2822\\ \\mathrm{kJ/mol}\\)",
+          "A metil-aminnál minden együttható egy. Őrizd meg mindkét negatív előjelet a kiindulási összegben. \\(32+0-[(-16)+(-50)]=+98\\ \\mathrm{kJ/mol}\\)",
+          "A glicin rendezett egyenletében két vízmolekula keletkezik. Ezeket a termékoldalon számold el. \\(-370+2(-228)=-826\\)",
+          "Két CO₂ fogy. A kiindulási összeget egyszer vond ki. Csak ennél a reakciónál negatív az eredmény. \\(-826-[(-16)+2(-394)+3(0)]=-22\\ \\mathrm{kJ/mol}\\)"
         ]
       }
     },
@@ -5081,9 +5123,11 @@
         }
       ],
       "steps": [
-        "\\(\\mathrm{C_3H_8+5O_2\\to3CO_2+4H_2O(l)}\\). The water phase determines the answer.",
-        "\\(\\Delta_rH=3(-393.5)+4(-285.8)-(-103.8)=-2219.9\\ \\mathrm{kJ/mol}\\).",
-        "\\(n=1000/44.09=22.6809\\ \\mathrm{mol}\\); \\(Q_{\\mathrm{released}}=-n\\Delta_rH=50.3493\\ \\mathrm{MJ}\\). A released-heat magnitude is positive; the reaction enthalpy is negative."
+        "Balance carbon and hydrogen first. The ten oxygen atoms on the right require five O₂ molecules. \\(\\mathrm{C_3H_8+5O_2\\to3CO_2+4H_2O(l)}\\)",
+        "Use the liquid water entry. Multiply each formation enthalpy by its coefficient. \\(3(-393.5)+4(-285.8)=-2323.7\\ \\mathrm{kJ/mol}\\)",
+        "Subtract the propane and oxygen terms. Reference oxygen adds zero. \\(\\Delta_rH^\\circ=-2323.7-(-103.8+5\\cdot0)=-2219.9\\ \\mathrm{kJ/mol}\\)",
+        "Convert one kilogram to grams to match the molar mass. This gives the number of reaction units in moles. \\(1000/44.09\\approx22.681\\ \\mathrm{mol}\\)",
+        "The question asks for a positive heat release. Use the unrounded amount and divide kJ by 1000 for MJ. \\(Q_{\\rm out}=\\frac{1000}{44.09}\\frac{2219.9}{1000}\\approx50.3493\\ \\mathrm{MJ}\\)"
       ],
       "hu": {
         "title": "Hess-törvény egy kilogramm propánra",
@@ -5105,9 +5149,11 @@
           }
         ],
         "steps": [
-          "\\(\\mathrm{C_3H_8+5O_2\\to3CO_2+4H_2O(l)}\\). A folyékony víz adatát válaszd.",
-          "\\(\\Delta_r H=3(-393.5)+4(-285.8)-(-103.8)=-2219.9\\ \\mathrm{kJ/mol}\\).",
-          "\\(Q=-(1000/44.09)\\Delta_r H/1000=50.3493\\ \\mathrm{MJ}\\). A hőleadás nagysága pozitív."
+          "Előbb a szén- és a hidrogénatomokat egyenlítsd ki. A jobb oldali tíz oxigénatomhoz öt O₂ kell. \\(\\mathrm{C_3H_8+5O_2\\to3CO_2+4H_2O(l)}\\)",
+          "A folyékony víz adatát válaszd. Mindegyik képződéshőt szorozd a saját együtthatójával. \\(3(-393.5)+4(-285.8)=-2323.7\\ \\mathrm{kJ/mol}\\)",
+          "Vond ki a propán és az oxigén tagját. Az oxigén referenciaállapotban nulla értékkel szerepel. \\(\\Delta_rH^\\circ=-2323.7-(-103.8+5\\cdot0)=-2219.9\\ \\mathrm{kJ/mol}\\)",
+          "Az egy kilogrammot váltsd grammra, hogy illeszkedjen a moláris tömeghez. Így megkapod az elégett propán mólszámát. \\(1000/44.09\\approx22.681\\ \\mathrm{mol}\\)",
+          "A felszabaduló hő nagyságát pozitívan add meg. A kerekítetlen mólszámmal számolj, majd a kJ-t oszd ezerrel. \\(Q_{\\rm out}=\\frac{1000}{44.09}\\frac{2219.9}{1000}\\approx50.3493\\ \\mathrm{MJ}\\)"
         ]
       }
     },
@@ -5145,8 +5191,9 @@
         }
       ],
       "steps": [
-        "Write \\(\\mathrm{C_{graphite}+O_2\\to CO_2}\\), \\(\\Delta H=-393.5\\). Reverse diamond combustion: \\(\\mathrm{CO_2\\to C_{diamond}+O_2}\\), \\(\\Delta H=+395.4\\).",
-        "Cancel identical species: \\(\\Delta H=-393.5+395.4=+1.9\\ \\mathrm{kJ/mol}\\)."
+        "Combustion releases heat. Give both quoted magnitudes a negative sign in kJ/mol. \\(\\Delta_cH_A=-393.5,\\quad\\Delta_cH_B=-395.4\\)",
+        "Keep graphite combustion forward. Reverse diamond combustion so that diamond appears on the right. Reverse its sign too. \\(-\\Delta_cH_B=+395.4\\ \\mathrm{kJ/mol}\\)",
+        "Add the steps. Oxygen and carbon dioxide cancel. The positive remainder is energy absorbed. \\(\\Delta H_{A\\to B}=-393.5+395.4=+1.9\\ \\mathrm{kJ/mol}\\)"
       ],
       "hu": {
         "title": "Hess-törvény grafitra és gyémántra",
@@ -5162,8 +5209,9 @@
           }
         ],
         "steps": [
-          "A grafit égését hagyd meg, a gyémántét fordítsd meg. A CO₂ és az O₂ a két oldalról kiesik.",
-          "\\(\\Delta H=-393.5+395.4=+1.9\\ \\mathrm{kJ/mol}\\). A pozitív előjel hőfelvételt jelent."
+          "Égéskor hő szabadul fel. A megadott pozitív nagyságokból negatív égéshők lesznek kJ/mol-ban. \\(\\Delta_cH_A=-393.5,\\quad\\Delta_cH_B=-395.4\\)",
+          "A grafit égését hagyd meg. A gyémánt égését fordítsd meg, hogy a gyémánt a jobb oldalra kerüljön. Az előjelet is fordítsd meg. \\(-\\Delta_cH_B=+395.4\\ \\mathrm{kJ/mol}\\)",
+          "Add össze a két lépést. Az oxigén és a szén-dioxid kiesik. A pozitív maradék hőfelvétel. \\(\\Delta H_{A\\to B}=-393.5+395.4=+1.9\\ \\mathrm{kJ/mol}\\)"
         ]
       }
     },
@@ -5221,9 +5269,10 @@
         }
       ],
       "steps": [
-        "Convert first: \\(T_1=293.15\\ \\mathrm K\\), \\(T_2=373.15\\ \\mathrm K\\).",
-        "\\(p_1V=nRT_1\\), \\(p_2V=nRT_2\\). Divide to cancel n, R and V.",
-        "\\(p_2=10\\frac{373.15}{293.15}=12.7290\\ \\mathrm{bar}\\). Using 100/20 would incorrectly predict five times the pressure."
+        "Celsius zero is arbitrary. Convert the initial temperature to the absolute scale before forming a ratio. \\(T_1=20+273.15=293.15\\ \\mathrm K\\)",
+        "Convert the final temperature on the same scale. \\(T_2=100+273.15=373.15\\ \\mathrm K\\)",
+        "The pressure is already absolute. Multiply by the temperature ratio, with the hotter state on top. \\(p_2=10\\frac{373.15}{293.15}\\approx 12.729\\ \\mathrm{bar}\\)",
+        "The kelvins cancel. Heating at fixed volume must raise the pressure, so a lower result signals an inverted ratio."
       ],
       "hu": {
         "title": "Zárt gázpalack nyomása",
@@ -5251,8 +5300,10 @@
           }
         ],
         "steps": [
-          "\\(T_1=293.15\\ \\mathrm K,\\quad T_2=373.15\\ \\mathrm K\\).",
-          "Az ideális gáztörvényből \\(p_2=p_1T_2/T_1=12.729\\ \\mathrm{bar}\\). Celsius-fokokból nem képezhető ilyen arány."
+          "A Celsius-skála nullája nem az abszolút nulla. Hányadoshoz először a kezdőhőmérsékletet váltsd kelvinre. \\(T_1=20+273.15=293.15\\ \\mathrm K\\)",
+          "A végső hőmérséklethez is add hozzá ugyanazt az eltolást. \\(T_2=100+273.15=373.15\\ \\mathrm K\\)",
+          "A nyomás már abszolút. Szorozd meg a hőmérsékletek arányával. A végállapot kerüljön a számlálóba. \\(p_2=10\\frac{373.15}{293.15}\\approx 12.729\\ \\mathrm{bar}\\)",
+          "A kelvin kiesik, így bar marad. Melegítéskor merev palackban nő a nyomás. Ha kisebb értéket kaptál, ellenőrizd a tört sorrendjét."
         ]
       }
     },
@@ -5300,8 +5351,10 @@
         }
       ],
       "steps": [
-        "\\([A]/[A]_0=e^{-kt}\\), hence \\(t=-\\ln(0.20)/0.0082\\).",
-        "\\(t=196.273\\ \\mathrm s=3.27122\\ \\mathrm{min}\\). The units of k determine the time unit. Temperature is already accounted for in the given k."
+        "The rate constant already applies at 450 °C. Convert the remaining percentage to a fraction. If 80% had decomposed, the same 20% would remain. \\(f=[A]/[A]_0=20/100=0.20\\)",
+        "Take the natural logarithm to bring the unknown time down from the exponent. \\(f=e^{-kt}\\Rightarrow \\ln f=-kt\\)",
+        "Divide by the negative rate constant. The logarithm is negative, so elapsed time is positive. \\(t=\\frac{-\\ln(0.20)}{8.2\\cdot10^{-3}}\\approx196.273\\ \\mathrm s\\)",
+        "Sixty seconds make one minute. Divide the unrounded time by 60. \\(196.273/60\\approx3.2712\\ \\mathrm{min}\\)"
       ],
       "hu": {
         "title": "A ciklobután bomlása",
@@ -5323,8 +5376,10 @@
           }
         ],
         "steps": [
-          "\\([A]/[A]_0=e^{-kt}=0.20\\). Vedd mindkét oldal természetes logaritmusát.",
-          "\\(t=-\\ln(0.20)/0.0082=196.273\\ \\mathrm s=3.2712\\ \\mathrm{min}\\)."
+          "A sebességi állandó már 450 °C-ra vonatkozik. A megmaradt százalékot váltsd törtté. Ha 80% elbomlott volna, ugyanígy 20% maradna. \\(f=[A]/[A]_0=20/100=0.20\\)",
+          "Vedd mindkét oldal természetes logaritmusát, hogy az ismeretlen idő kikerüljön a kitevőből. \\(f=e^{-kt}\\Rightarrow \\ln f=-kt\\)",
+          "Ossz a sebességi állandó ellentettjével. A logaritmus negatív, így az eltelt idő pozitív lesz. \\(t=\\frac{-\\ln(0.20)}{8.2\\cdot10^{-3}}\\approx196.273\\ \\mathrm s\\)",
+          "Egy perc hatvan másodperc. A kerekítetlen időt oszd el hatvannal. \\(196.273/60\\approx3.2712\\ \\mathrm{min}\\)"
         ]
       }
     },
@@ -5382,9 +5437,11 @@
         }
       ],
       "steps": [
-        "\\(\\begin{array}{c|cc}&\\mathrm{N_2O_4}&\\mathrm{NO_2}\\\\\\hline I&1&0\\\\ C&-x&+2x\\\\ E&1-x&2x\\end{array}\\)",
-        "\\(K_c=(2x)^2/(1-x)\\), so \\(4x^2+0.00463x-0.00463=0\\).",
-        "The physical root is x = 0.03344822 mol/L; N2O4 = 0.96655178, NO2 = 0.06689645 mol/L. Reject the negative root. Substitute the unrounded values back into Kc; the source’s 0.066 NO2 is prematurely rounded."
+        "Let x be moles per litre of N₂O₄ consumed. Each unit lost gives two NO₂ units, starting from zero. \\([\\mathrm{N_2O_4}]=1-x,\\quad [\\mathrm{NO_2}]=2x\\)",
+        "The two in the balanced equation also becomes the exponent on the product concentration. \\(K_c=\\frac{(2x)^2}{1-x}=0.00463\\)",
+        "Multiply by the denominator and collect powers of x. This is quadratic, so keep both terms involving x. \\(4x^2+0.00463x-0.00463=0\\)",
+        "Only the positive root lies between zero and the initial concentration. \\(x=\\frac{\\sqrt{0.00463^2+16(0.00463)}-0.00463}{8}\\approx0.0334482\\ \\mathrm{mol/L}\\)",
+        "Subtract the loss once and count the product twice. Use full precision before rounding. \\(1-x\\approx0.966552\\ \\mathrm{mol/L},\\quad2x\\approx0.0668964\\ \\mathrm{mol/L}\\)"
       ],
       "hu": {
         "title": "Egyensúlyi koncentrációk ICE-táblával",
@@ -5412,9 +5469,11 @@
           }
         ],
         "steps": [
-          "Ha x bomlik el, az egyensúlyi értékek \\(1-x\\) és \\(2x\\).",
-          "\\(K_c=(2x)^2/(1-x)\\), így \\(4x^2+0.00463x-0.00463=0\\).",
-          "A negatív gyök nem fizikai. \\(x=0.0334482\\), így a két koncentráció 0,966552 és 0,0668964 mol/l. Csak a végén kerekíts."
+          "Legyen x a literenként elbomlott N₂O₄ mólszáma. Minden elbomló molekulából két NO₂ keletkezik, kezdetben ebből nulla volt. \\([\\mathrm{N_2O_4}]=1-x,\\quad [\\mathrm{NO_2}]=2x\\)",
+          "Az egyenletben a NO₂ kettes együtthatója az egyensúlyi kifejezésben kitevő is lesz. \\(K_c=\\frac{(2x)^2}{1-x}=0.00463\\)",
+          "Szorozz a nevezővel, majd rendezd egy oldalra az összes tagot. Ez másodfokú egyenlet, ezért az x-es tagot is tartsd meg. \\(4x^2+0.00463x-0.00463=0\\)",
+          "A két gyök közül csak a pozitív esik nulla és a kezdeti koncentráció közé. \\(x=\\frac{\\sqrt{0.00463^2+16(0.00463)}-0.00463}{8}\\approx0.0334482\\ \\mathrm{mol/L}\\)",
+          "A fogyást egyszer vond le, a terméket kétszer számold. Csak az eredményeket kerekítsd. \\(1-x\\approx0.966552\\ \\mathrm{mol/L},\\quad2x\\approx0.0668964\\ \\mathrm{mol/L}\\)"
         ]
       }
     },
@@ -5462,9 +5521,10 @@
         }
       ],
       "steps": [
-        "On a 1 kg fuel basis, \\(m_w=9(0.047)+0.145=0.568\\ \\mathrm{kg}\\).",
-        "\\(\\Delta H=2500(0.568)=1420\\ \\mathrm{kJ/kg}\\); \\(\\mathrm{LHV}=22600-1420=21180\\ \\mathrm{kJ/kg}\\).",
-        "LHV omits condensation recovery. The subtraction is about 6.3% of HHV for this fuel; it is not a universal percentage."
+        "Take one kilogram of fuel. Change both mass percentages to fractions. \\(h=0.047,\\quad w=0.145\\)",
+        "Two grams of hydrogen yield 18 grams of water. Add this newly formed water to the initial moisture. \\(W=9\\cdot0.047+0.145=0.568\\ \\mathrm{kg/kg}\\)",
+        "Find the heat retained by water vapour per kilogram of fuel. \\(2500\\cdot0.568=1420\\ \\mathrm{kJ/kg}\\)",
+        "Without condensation that heat cannot be recovered. The lower heating value must be smaller. \\(\\mathrm{LHV}=22600-1420=21180\\ \\mathrm{kJ/kg}\\)"
       ],
       "hu": {
         "title": "Tatabányai szén fűtőértéke",
@@ -5486,8 +5546,10 @@
           }
         ],
         "steps": [
-          "1 kg szénre \\(m_w=9(0.047)+0.145=0.568\\ \\mathrm{kg}\\). A kilences szorzó a víz és a benne lévő hidrogén tömegaránya.",
-          "\\(\\mathrm{LHV}=22600-2500(0.568)=21180\\ \\mathrm{kJ/kg}\\)."
+          "Válassz egy kg tüzelőanyagot. Mindkét tömegszázalékot oszd százzal. \\(h=0.047,\\quad w=0.145\\)",
+          "Két gramm hidrogénből 18 gramm víz lesz, ezért a szorzó kilenc. Az így keletkező vízhez add hozzá a kezdeti nedvességet. \\(W=9\\cdot0.047+0.145=0.568\\ \\mathrm{kg/kg}\\)",
+          "Számold ki, mennyi párolgáshőt visz el a vízgőz egy kg tüzelőanyagra vetítve. \\(2500\\cdot0.568=1420\\ \\mathrm{kJ/kg}\\)",
+          "Kondenzáció nélkül ezt a hőt nem nyerjük vissza. A fűtőérték ezért kisebb az égéshőnél. \\(\\mathrm{LHV}=22600-1420=21180\\ \\mathrm{kJ/kg}\\)"
         ]
       }
     },
@@ -5545,10 +5607,11 @@
         }
       ],
       "steps": [
-        "\\(Q_s=2000(4.181)(168-15)=1279386\\ \\mathrm{kJ}=1279.386\\ \\mathrm{MJ}\\).",
-        "\\(Q_L=2000(2048)=4096\\ \\mathrm{MJ}\\). Add: \\(Q=5375.386\\ \\mathrm{MJ}\\).",
-        "\\(Q_{\\mathrm{fuel}}=5375.386/0.68=7904.9794\\ \\mathrm{MJ}\\). Then \\(m=7904.9794/15=526.9986\\ \\mathrm{kg/h}\\).",
-        "The source rounds intermediate heat values (and has a small multiplication discrepancy); using its stated constants gives about 527 kg/h. Dividing by efficiency increases the required input."
+        "Use the specified boiling temperature and latent heat. No pressure lookup is needed. A degree of temperature rise equals one kelvin. \\(\\Delta T=168-15=153\\ \\mathrm K\\)",
+        "Heating liquid water requires its mass times specific heat times temperature rise. Convert kJ to MJ. \\(Q_s=2000\\cdot4.181\\cdot153/1000=1279.386\\ \\mathrm{MJ}\\)",
+        "Boiling needs additional heat even at constant temperature. Add that energy to the heating stage. \\(Q=1279.386+2000\\cdot2048/1000=5375.386\\ \\mathrm{MJ}\\)",
+        "Only 68% of each kilogram’s heating value reaches the water. Calculate useful energy per kilogram. \\(\\eta H=0.68\\cdot15=10.2\\ \\mathrm{MJ/kg}\\)",
+        "Divide total useful demand by that yield. MJ cancels and the result is coal consumed in one hour. \\(B=5375.386/10.2\\approx526.999\\ \\mathrm{kg}\\)"
       ],
       "hu": {
         "title": "Kazán óránkénti szénigénye",
@@ -5576,9 +5639,11 @@
           }
         ],
         "steps": [
-          "\\(Q_1=2000(4.181)(168-15)/1000=1279.386\\ \\mathrm{MJ}\\).",
-          "\\(Q_2=2000(2048)/1000=4096\\ \\mathrm{MJ}\\). Így \\(Q=5375.386\\ \\mathrm{MJ}\\).",
-          "Csak a bevitt energia 68%-a hasznosul. \\(m=5375.386/(0.68\\times15)\\approx527\\ \\mathrm{kg}\\)."
+          "A forráspont és a párolgáshő adott, ezért nem kell nyomásból táblázatot keresni. Egy Celsius-foknyi változás egy kelvin. \\(\\Delta T=168-15=153\\ \\mathrm K\\)",
+          "A folyékony víz felmelegítéséhez szorozd össze a tömeget, a fajhőt és a hőmérséklet-változást. A kJ-t váltsd MJ-ra. \\(Q_s=2000\\cdot4.181\\cdot153/1000=1279.386\\ \\mathrm{MJ}\\)",
+          "Forráskor a hőmérséklet már állandó, de a halmazállapot-változás még hőt igényel. Ezt add a melegítéshez. \\(Q=1279.386+2000\\cdot2048/1000=5375.386\\ \\mathrm{MJ}\\)",
+          "Egy kilogramm szén fűtőértékének csak 68%-a jut a vízbe. Először az egy kilogrammból hasznosuló energiát számold ki. \\(\\eta H=0.68\\cdot15=10.2\\ \\mathrm{MJ/kg}\\)",
+          "A teljes hasznos hőigényt oszd az egy kg-ból nyert hővel. Az MJ kiesik, az egy óra alatt elfogyó szén tömege marad. \\(B=5375.386/10.2\\approx526.999\\ \\mathrm{kg}\\)"
         ]
       }
     },
@@ -5626,9 +5691,11 @@
         }
       ],
       "steps": [
-        "From nitrogen, incoming oxygen is \\(y_{N_2}(21/79)\\). Subtract residual oxygen to obtain oxygen consumed.",
-        "\\(\\lambda=\\frac{21}{21-79(1.77/73.48)}\\approx1.09965\\). Hence excess air is about \\(9.965\\%\\).",
-        "Do not insert wet-gas oxygen directly into the dry oxygen-only shortcut. The slide’s direct shortcut gives about 9.2%, rounded there to 10%; the exact ratio method is the requested answer."
+        "Read both wet percentages as proportional mole amounts. A common rescaling cancels in their ratio. \\(N_2:O_2=73.48:1.77\\)",
+        "Every 79 parts of nitrogen came with 21 parts of oxygen. Recover the oxygen originally supplied. \\(n_{\\rm in}=73.48\\cdot21/79\\approx 19.53266\\)",
+        "The measured free oxygen did not react. Subtract it to recover the theoretical demand for complete combustion. \\(n_{\\rm used}=n_{\\rm in}-1.77\\approx 17.76266\\)",
+        "The oxygen fraction of the incoming air is fixed. The same ratio therefore applies to air. Keep unrounded amounts. \\(\\lambda=n_{\\rm in}/n_{\\rm used}\\approx 1.099647\\)",
+        "One represents exactly the air required. Convert only the part above one to percent. \\(E=100(\\lambda-1)\\approx 9.96472\\%\\)"
       ],
       "hu": {
         "title": "Légfelesleg nedves füstgázból",
@@ -5650,9 +5717,11 @@
           }
         ],
         "steps": [
-          "A bevitt oxigén \\(73.48\\times21/79\\). Ebből vonj le 1,77-et az elfogyott oxigénhez.",
-          "\\(\\lambda=\\frac{21}{21-79(1.77/73.48)}=1.09965\\), tehát \\(100(\\lambda-1)\\approx9.965\\%\\).",
-          "A dia rövid közelítése \\(\\lambda\\approx21/(21-O_2\\%)\\). A nedves értékkel ez 9,2% légfelesleget ad. A feladat a pontosabb, nitrogénes módszert kéri."
+          "A két nedves térfogatszázalékot a mólszámokkal arányos értékként használd. A közös átskálázás az arányból kiesik. \\(N_2:O_2=73.48:1.77\\)",
+          "A levegőben 79 rész nitrogénnel 21 rész oxigén érkezett. A megmaradt nitrogénből így számítható vissza a bevitt oxigén. \\(n_{\\rm in}=73.48\\cdot21/79\\approx 19.53266\\)",
+          "A füstgázban mért szabad oxigén nem reagált. Vond le a bevittből, így megkapod a teljes égés elméleti oxigénigényét. \\(n_{\\rm used}=n_{\\rm in}-1.77\\approx 17.76266\\)",
+          "A levegő oxigénaránya állandó, így a két oxigénmennyiség aránya a levegő arányát is megadja. Használd a kerekítetlen értékeket. \\(\\lambda=n_{\\rm in}/n_{\\rm used}\\approx 1.099647\\)",
+          "Az 1 a pontosan szükséges levegőt jelenti. Csak az ezen felüli részt váltsd százalékra. \\(E=100(\\lambda-1)\\approx 9.96472\\%\\)"
         ]
       }
     },
@@ -5700,9 +5769,10 @@
         }
       ],
       "steps": [
-        "\\(A_2/A_1=v_1/v_2=5/10=0.50\\).",
-        "\\(p_2=150000+\\frac{1000}{2}(25-100)+1000(9.8)(0-2)=92900\\ \\mathrm{Pa}\\).",
-        "Both acceleration and increased elevation reduce static pressure here. Real friction would cause an additional pressure loss."
+        "The same volume crosses each section per second. Twice the speed requires half the area. \\(A_1v_1=A_2v_2\\Rightarrow A_2/A_1=5/10=0.5\\)",
+        "The faster flow uses part of the static pressure to gain kinetic energy. Square both speeds before subtracting. \\(\\frac{1000}{2}(5^2-10^2)=-37500\\ \\mathrm{Pa}\\)",
+        "Lifting water also consumes pressure energy. The height term is negative because point two is higher. \\(1000\\cdot9.8(0-2)=-19600\\ \\mathrm{Pa}\\)",
+        "Add both signed changes. The decrease agrees with both physical effects. \\(p_2=150000-37500-19600=92900\\ \\mathrm{Pa}\\)"
       ],
       "hu": {
         "title": "Nyomás emelkedő csőben",
@@ -5724,9 +5794,10 @@
           }
         ],
         "steps": [
-          "\\(A_2/A_1=v_1/v_2=5/10=0.5\\).",
-          "\\(p_2=p_1+\\rho(v_1^2-v_2^2)/2+\\rho g(h_1-h_2)\\).",
-          "\\(150000-37500-19600=92900\\ \\mathrm{Pa}\\)."
+          "Másodpercenként ugyanannyi víz halad át a két keresztmetszeten. Kétszeres sebességhez feleakkora terület kell. \\(A_1v_1=A_2v_2\\Rightarrow A_2/A_1=5/10=0.5\\)",
+          "A gyorsuló víz mozgási energiája a statikus nyomás rovására nő. A sebességeket külön emeld négyzetre. \\(\\frac{1000}{2}(5^2-10^2)=-37500\\ \\mathrm{Pa}\\)",
+          "A víz emelése is energiát igényel. A második pont magasabban van, ezért a magassági tag negatív. \\(1000\\cdot9.8(0-2)=-19600\\ \\mathrm{Pa}\\)",
+          "Add az induló nyomáshoz a két előjeles változást. Mindkét hatás csökkentette a nyomást. \\(p_2=150000-37500-19600=92900\\ \\mathrm{Pa}\\)"
         ]
       }
     },
@@ -5764,8 +5835,9 @@
         }
       ],
       "steps": [
-        "\\(U=126\\), \\(L=166\\), \\(H=119.5\\); the 100°C value selects the matching references.",
-        "\\(\\mathrm{VI}=100\\frac{166-126}{166-119.5}=86.0215\\). It is dimensionless and is not an SAE grade."
+        "The 100 °C measurement selects the references. Compare the sample with them at 40 °C. \\(U=126,\\quad L=166,\\quad H=119.5\\quad(\\mathrm{mm^2/s})\\)",
+        "Measure the sample’s distance from the zero-index reference. \\(L-U=166-126=40\\ \\mathrm{mm^2/s}\\)",
+        "Divide by the full reference span and scale to 100. The units cancel and the result lies between the references. \\(\\mathrm{VI}=100\\cdot40/(166-119.5)\\approx86.02\\)"
       ],
       "hu": {
         "title": "Az olaj viszkozitási indexe",
@@ -5781,8 +5853,9 @@
           }
         ],
         "steps": [
-          "A 100 °C-os adat alapján választjuk ki a referenciaolajokat. A képletbe a három 40 °C-os érték kerül.",
-          "\\(\\mathrm{VI}=100\\frac{L-U}{L-H}=100\\frac{166-126}{166-119.5}=86.02\\). Az index dimenzió nélküli."
+          "A 100 °C-os mérés a referenciaolajok kiválasztásához kellett. A mintát 40 °C-on hasonlítsd össze velük. \\(U=126,\\quad L=166,\\quad H=119.5\\quad(\\mathrm{mm^2/s})\\)",
+          "Számold ki, mennyire tér el a minta a nulla indexű referenciaolajtól. \\(L-U=166-126=40\\ \\mathrm{mm^2/s}\\)",
+          "Ossz a két referencia különbségével, majd szorozz százzal. Az egységek kiesnek, az index a két referencia közé esik. \\(\\mathrm{VI}=100\\cdot40/(166-119.5)\\approx86.02\\)"
         ]
       }
     },
@@ -5840,9 +5913,10 @@
         }
       ],
       "steps": [
-        "\\(c_{\\mathrm{Ca}}=243/162=1.50\\ \\mathrm{mmol/L}\\); \\(H_T=1.50(56)=84\\ \\mathrm{mg\\ CaO/L}\\).",
-        "\\(c_{\\mathrm{Mg}}=90/120=0.75\\ \\mathrm{mmol/L}\\); \\(H_P=42\\ \\mathrm{mg\\ CaO/L}\\).",
-        "\\(H=84+42=126\\ \\mathrm{mg\\ CaO/L}\\). Sodium chloride changes dissolved salts but not Ca/Mg hardness."
+        "Each bicarbonate formula unit contains one calcium ion. Dividing mg/L by g/mol gives the numerical amount in mmol/L. \\(243/162=1.5\\ \\mathrm{mmol/L}\\)",
+        "Express that temporary hardness as equivalent CaO. One millimole corresponds to 56 mg. \\(H_{\\rm CH}=1.5\\cdot56=84\\ \\mathrm{mg/L}\\)",
+        "The sulfate contributes permanent hardness through its one magnesium ion. Convert on the same basis. \\(H_{\\rm NCH}=(90/120)\\cdot56=42\\ \\mathrm{mg/L}\\)",
+        "NaCl contains neither calcium nor magnesium. Add only the two CaO equivalents. \\(H_{\\rm total}=84+42=126\\ \\mathrm{mg/L}\\)"
       ],
       "hu": {
         "title": "Karbonát-, nemkarbonát- és összes keménység",
@@ -5870,9 +5944,10 @@
           }
         ],
         "steps": [
-          "Az első só \\(243/162=1.5\\ \\mathrm{mmol/L}\\). A karbonátkeménység \\(1.5\\times56=84\\ \\mathrm{mg/L}\\) CaO-ban.",
-          "A szulfátból \\(90/120=0.75\\ \\mathrm{mmol/L}\\), így \\(0.75\\times56=42\\ \\mathrm{mg/L}\\).",
-          "Összesen \\(84+42=126\\ \\mathrm{mg/L}\\) CaO-egyenérték. A nátrium nem Ca²⁺ vagy Mg²⁺ ion."
+          "A hidrogén-karbonát képletegységében egy kalciumion van. A mg/l számértékét g/mol értékkel osztva mmol/l-t kapsz. \\(243/162=1.5\\ \\mathrm{mmol/L}\\)",
+          "A változó keménységet egyenértékű CaO-tömegként add meg. Egy millimol 56 mg-nak felel meg. \\(H_{\\rm CH}=1.5\\cdot56=84\\ \\mathrm{mg/L}\\)",
+          "A szulfát egy magnéziumionja állandó keménységet okoz. Ugyanarra a CaO-alapra válts. \\(H_{\\rm NCH}=(90/120)\\cdot56=42\\ \\mathrm{mg/L}\\)",
+          "A NaCl-ban nincs sem kalcium, sem magnézium. Csak a két CaO-egyenértéket add össze. \\(H_{\\rm total}=84+42=126\\ \\mathrm{mg/L}\\)"
         ]
       }
     },
@@ -5920,9 +5995,10 @@
         }
       ],
       "steps": [
-        "\\(D=56(2.2+0.3)=140\\ \\mathrm{g/m^3}\\). Numerically, 1 mg/L equals 1 g/m³.",
-        "\\(m=140(1000)/1000=140\\ \\mathrm{kg/day}\\).",
-        "This is pure CaO equivalent, not wet slurry mass. For commercial reagent divide by the active mass fraction; lime milk contains slaked Ca(OH)2 and water. The older MgK exercise uses different stated assumptions."
+        "Both carbonate hardness and free carbon dioxide consume lime. Add their demands in the same unit.",
+        "The two factors of 1000 cancel when converting millimoles per litre to moles per cubic metre. \\(2.2+0.3=2.5\\ \\mathrm{mmol/L}=2.5\\ \\mathrm{mol/m^3}\\)",
+        "Each mole requires 56 g of pure CaO. Multiplying gives the dose per cubic metre. \\(D=56\\cdot 2.5=140\\ \\mathrm{g/m^3}\\)",
+        "Multiply by the daily water volume and convert grams to kilograms. \\(m_{\\rm CaO}=140\\cdot 1000/1000=140\\ \\mathrm{kg}\\)"
       ],
       "hu": {
         "title": "A vízlágyításhoz szükséges tiszta CaO",
@@ -5944,8 +6020,10 @@
           }
         ],
         "steps": [
-          "\\(D=56(2.2+0.3)=140\\ \\mathrm{g/m^3}\\). Az 1 mg/l és az 1 g/m³ azonos.",
-          "\\(m=140(1000)/1000=140\\ \\mathrm{kg}\\) naponta. Kereskedelmi mésznél ezt még osztani kellene a tisztaság tört alakjával."
+          "A karbonátkeménység és a szabad szén-dioxid is fogyaszt meszet. Add össze a két igényt azonos egységben.",
+          "Egy köbméter ezer liter, egy mol ezer millimol. A két ezres tényező kiesik. \\(2.2+0.3=2.5\\ \\mathrm{mmol/L}=2.5\\ \\mathrm{mol/m^3}\\)",
+          "Minden mol igényhez 56 g tiszta CaO kell. A szorzat az egy köbméterre jutó adag. \\(D=56\\cdot 2.5=140\\ \\mathrm{g/m^3}\\)",
+          "Szorozd az adagot a napi víztérfogattal. A köbméter kiesik, a maradó grammot váltsd kilogrammra. \\(m_{\\rm CaO}=140\\cdot 1000/1000=140\\ \\mathrm{kg}\\)"
         ]
       }
     },
@@ -5993,8 +6071,10 @@
         }
       ],
       "steps": [
-        "\\(D=56(1.8+0.4+0.3)=140\\ \\mathrm{g/m^3}\\). This version explicitly adds magnesium.",
-        "\\(m=140\\times1000/1000=140\\ \\mathrm{kg/day}\\)."
+        "Include the extra magnesium demand because this model lists it separately.",
+        "The two factors of 1000 cancel when converting millimoles per litre to moles per cubic metre. \\(1.8+0.4+0.3=2.5\\ \\mathrm{mmol/L}=2.5\\ \\mathrm{mol/m^3}\\)",
+        "Each mole requires 56 g of pure CaO. Multiplying gives the dose per cubic metre. \\(D=56\\cdot 2.5=140\\ \\mathrm{g/m^3}\\)",
+        "Multiply by the daily water volume and convert grams to kilograms. \\(m_{\\rm CaO}=140\\cdot 1000/1000=140\\ \\mathrm{kg}\\)"
       ],
       "hu": {
         "title": "Korábbi mészadagolási modell magnéziummal",
@@ -6016,8 +6096,10 @@
           }
         ],
         "steps": [
-          "\\(D=56(1.8+0.4+0.3)=140\\ \\mathrm{g/m^3}\\). Ez a változat külön megadja a magnéziumtagot.",
-          "\\(m=140\\times1000/1000=140\\ \\mathrm{kg}\\) naponta."
+          "Ebben a modellben a magnézium külön mészigényt okoz. Ezt is add a karbonátkeménységhez és a szabad CO₂-hoz.",
+          "Egy köbméter ezer liter, egy mol ezer millimol. A két ezres tényező kiesik. \\(1.8+0.4+0.3=2.5\\ \\mathrm{mmol/L}=2.5\\ \\mathrm{mol/m^3}\\)",
+          "Minden mol igényhez 56 g tiszta CaO kell. A szorzat az egy köbméterre jutó adag. \\(D=56\\cdot 2.5=140\\ \\mathrm{g/m^3}\\)",
+          "Szorozd az adagot a napi víztérfogattal. A köbméter kiesik, a maradó grammot váltsd kilogrammra. \\(m_{\\rm CaO}=140\\cdot 1000/1000=140\\ \\mathrm{kg}\\)"
         ]
       }
     },
@@ -6065,9 +6147,11 @@
         }
       ],
       "steps": [
-        "\\(\\mathrm{Na^++e^-\\to Na}\\), so \\(n=1\\).",
-        "\\(Q=10000(2)(3600)=72000000\\ \\mathrm C\\).",
-        "\\(m=\\frac{QM}{nF}=\\frac{72000000(23)}{96487}=17162.934\\ \\mathrm g\\approx17.163\\ \\mathrm{kg}\\). This model is molten salt, not aqueous electrolysis."
+        "Convert the operating time to seconds so that amperes times seconds give coulombs. \\(t=2\\cdot3600=7200\\ \\mathrm s\\)",
+        "Accumulate the charge carried by the steady current. \\(Q=10000\\cdot7200=72\\,000\\,000\\ \\mathrm C\\)",
+        "Balance the ion charge with electrons. The electron coefficient determines the divisor z. \\(\\mathrm{Na^++e^-\\to Na},\\quad z=1\\)",
+        "Q/F gives moles of electrons. Divide by z and multiply by grams per mole of metal. \\(m_{\\rm th}=\\frac{72000000\\cdot 23}{1\\cdot 96487}\\approx 17162.93\\ \\mathrm g\\)",
+        "At 100% efficiency the full theoretical mass is obtained. Convert grams to kilograms. \\(m=1\\cdot m_{\\rm th}\\approx17.1629\\ \\mathrm{kg}\\)"
       ],
       "hu": {
         "title": "Nátrium előállítása olvadékból",
@@ -6089,9 +6173,11 @@
           }
         ],
         "steps": [
-          "\\(Q=It=10000\\times2\\times3600=72000000\\ \\mathrm C\\).",
-          "\\(\\mathrm{Na^++e^-\\to Na}\\), tehát \\(z=1\\).",
-          "\\(m=QM/(zF)=17162.93\\ \\mathrm g=17.163\\ \\mathrm{kg}\\)."
+          "Az időt másodpercre váltsd, mert az amper és a másodperc szorzata ad coulombot. \\(t=2\\cdot3600=7200\\ \\mathrm s\\)",
+          "Szorozd az állandó áramot az idővel, így megkapod a teljes áthaladt töltést. \\(Q=10000\\cdot7200=72\\,000\\,000\\ \\mathrm C\\)",
+          "Annyi elektront adj az ionhoz, hogy semleges atom keletkezzen. Az elektron együtthatója lesz a z osztó. \\(\\mathrm{Na^++e^-\\to Na},\\quad z=1\\)",
+          "Q/F az elektronok mólszáma. Ezt z-vel osztva a fém mólszámát kapod, majd a moláris tömegével szorozva grammot. \\(m_{\\rm th}=\\frac{72000000\\cdot 23}{1\\cdot 96487}\\approx 17162.93\\ \\mathrm g\\)",
+          "100% áramhatásfoknál a teljes elméleti tömeget megkapod. A grammot oszd ezerrel a kilogrammhoz. \\(m=1\\cdot m_{\\rm th}\\approx17.1629\\ \\mathrm{kg}\\)"
         ]
       }
     },
@@ -6149,9 +6235,12 @@
         }
       ],
       "steps": [
-        "\\(Q=0.001(365)(24)(3600)=31536\\ \\mathrm C\\).",
-        "\\(m=31536(27)/(3\\times96500)=2.94118\\ \\mathrm g\\).",
-        "\\(d=\\frac{2.94118}{2.70(1)}=1.08933\\ \\mathrm{cm}=10.8933\\ \\mathrm{mm/year}\\). This average model does not bound local pit depth."
+        "Take a patch of one square centimetre. Multiply by its area and convert milliamps to amps. \\(I=jS/1000=1\\cdot1/1000=0.001\\ \\mathrm A\\)",
+        "An ampere is a coulomb per second. Count the seconds of exposure. \\(t=365\\cdot24\\cdot3600=31\\,536\\,000\\ \\mathrm s\\)",
+        "At constant current, add up the charge over the whole year. \\(Q=It=0.001\\cdot31536000=31536\\ \\mathrm C\\)",
+        "Divide by F for moles of electrons and by z for moles of metal. Multiply by the molar mass. \\(m=\\frac{31536\\cdot 27}{3\\cdot96500}\\approx 2.94118\\ \\mathrm g\\)",
+        "Mass divided by density gives volume. Spread that loss evenly over the patch to obtain depth. \\(d=\\frac{m}{\\rho S}\\approx\\frac{2.94118}{2.7\\cdot1}\\approx 1.08933\\ \\mathrm{cm}\\)",
+        "Convert centimetres to millimetres. This is the average loss in one year. Local pits can be deeper. \\(d\\approx 10.8933\\ \\mathrm{mm}\\)"
       ],
       "hu": {
         "title": "Az alumínium éves vastagságvesztesége",
@@ -6179,9 +6268,12 @@
           }
         ],
         "steps": [
-          "\\(Q=0.001(365)(24)(3600)=31536\\ \\mathrm C\\).",
-          "\\(m=31536(27)/(3\\times96500)=2.94118\\ \\mathrm g\\).",
-          "\\(d=m/(\\rho A)=1.08933\\ \\mathrm{cm}=10.8933\\ \\mathrm{mm}\\). Ez egyenletes anyagveszteség."
+          "Válassz egy négyzetcentiméteres felületet. Szorozd meg vele az áramsűrűséget, majd a milliampert váltsd amperre. \\(I=jS/1000=1\\cdot1/1000=0.001\\ \\mathrm A\\)",
+          "Egy amper másodpercenként egy coulomb töltést jelent. Ezért kell az évet másodpercre átváltani. \\(t=365\\cdot24\\cdot3600=31\\,536\\,000\\ \\mathrm s\\)",
+          "Állandó áramnál az idővel szorozva kapod meg az egy év alatt átment töltést. \\(Q=It=0.001\\cdot31536000=31536\\ \\mathrm C\\)",
+          "F-fel osztva az elektronok mólszámát kapod. Egy fématom z elektront ad le, ezért ossz z-vel is, majd szorozz a moláris tömeggel. \\(m=\\frac{31536\\cdot 27}{3\\cdot96500}\\approx 2.94118\\ \\mathrm g\\)",
+          "A tömeget a sűrűséggel osztva térfogatot kapsz. Oszd el a felülettel, így a hiányzó réteg vastagsága marad. \\(d=\\frac{m}{\\rho S}\\approx\\frac{2.94118}{2.7\\cdot1}\\approx 1.08933\\ \\mathrm{cm}\\)",
+          "Egy centiméter tíz milliméter. Ez az éves átlagos veszteség, a helyi korróziós gödrök mélyebbek is lehetnek. \\(d\\approx 10.8933\\ \\mathrm{mm}\\)"
         ]
       }
     },
@@ -6239,9 +6331,10 @@
         }
       ],
       "steps": [
-        "\\(E^\\circ=0.34-(-0.76)=1.10\\ \\mathrm V\\).",
-        "\\(Q=[\\mathrm{Zn^{2+}}]/[\\mathrm{Cu^{2+}}]=0.50/0.15=3.33333\\).",
-        "\\(E=1.10-\\frac{0.059}{2}\\log_{10}(3.33333)=1.08458\\ \\mathrm V\\). This equilibrium voltage does not specify corrosion rate."
+        "Copper ions accept electrons. Subtract the zinc reduction potential from the copper value. The double negative adds. \\(E^\\circ=0.34-(-0.76)=1.10\\ \\mathrm V\\)",
+        "Zinc ions are produced and copper ions consumed. Pure solids have unit activity, so only the ion ratio remains. \\(Q=0.50/0.15\\approx3.33333\\)",
+        "Two electrons are transferred. Use the base-ten logarithm with the given 25 °C coefficient. \\((0.059/2)\\log_{10}(0.50/0.15)\\approx0.015425\\ \\mathrm V\\)",
+        "Q exceeds one, so the positive correction lowers the cell voltage. \\(E\\approx1.10-0.015425=1.084575\\ \\mathrm V\\)"
       ],
       "hu": {
         "title": "Réz–cink cella és a Nernst-egyenlet",
@@ -6269,9 +6362,10 @@
           }
         ],
         "steps": [
-          "\\(E^\\circ=0.34-(-0.76)=1.10\\ \\mathrm V\\).",
-          "\\(Q=0.50/0.15=3.33333\\). A termékion kerül a számlálóba.",
-          "\\(E=1.10-(0.059/2)\\log_{10}(3.33333)=1.08458\\ \\mathrm V\\)."
+          "A rézionok vesznek fel elektront. A réz redukciós potenciáljából vond ki a cinkét. Negatív szám kivonásakor hozzáadsz. \\(E^\\circ=0.34-(-0.76)=1.10\\ \\mathrm V\\)",
+          "Cinkion keletkezik, rézion fogy. A tiszta szilárd fémek aktivitása egy, így csak az ionok aránya marad. \\(Q=0.50/0.15\\approx3.33333\\)",
+          "Két elektron megy át. A megadott 25 °C-os tényezőhöz tízes alapú logaritmus tartozik. \\((0.059/2)\\log_{10}(0.50/0.15)\\approx0.015425\\ \\mathrm V\\)",
+          "Q nagyobb egynél, ezért pozitív értéket vonunk le. A cellafeszültség a standard érték alatt lesz. \\(E\\approx1.10-0.015425=1.084575\\ \\mathrm V\\)"
         ]
       }
     },
@@ -6319,9 +6413,10 @@
         }
       ],
       "steps": [
-        "\\(C+R=1000\\), \\(0.10C+0.65R=250\\).",
-        "Substitute \\(C=1000-R\\): \\(0.55R=150\\), so \\(R=272.727\\ \\mathrm{kg}\\) and \\(C=727.273\\ \\mathrm{kg}\\).",
-        "Check ash: \\(0.10(727.273)+0.65(272.727)=250\\ \\mathrm{kg}\\)."
+        "All feed exits in two streams. Express clean coal in terms of reject mass. \\(C+R=1000\\Rightarrow C=1000-R\\)",
+        "The feed contains 250 kg of ash. Multiply each product mass by its own ash fraction and add. \\(0.10(1000-R)+0.65R=0.25\\cdot1000\\)",
+        "Collect the terms containing R. The difference in ash fractions determines how much must be rejected. \\(R=(250-100)/(0.65-0.10)\\approx272.727\\ \\mathrm{kg}\\)",
+        "The rest is clean coal. Check that the two masses add back to the feed. \\(C=1000-R\\approx727.273\\ \\mathrm{kg}\\)"
       ],
       "hu": {
         "title": "Szénmosás és hamumérleg",
@@ -6343,8 +6438,10 @@
           }
         ],
         "steps": [
-          "Jelölje C a mosott szén és R a meddő tömegét. \\(C+R=1000\\) és \\(0.10C+0.65R=250\\).",
-          "Behelyettesítve \\(0.55R=150\\), tehát \\(R=272.727\\ \\mathrm{kg}\\) és \\(C=727.273\\ \\mathrm{kg}\\)."
+          "A teljes betáplált tömeg két termékben távozik. Fejezd ki a mosott szén tömegét a meddő tömegével. \\(C+R=1000\\Rightarrow C=1000-R\\)",
+          "A betáplálásban 250 kg hamu van. Mindkét termék tömegét a saját hamuhányadával szorozd, majd add össze őket. \\(0.10(1000-R)+0.65R=0.25\\cdot1000\\)",
+          "Vond össze az R-es tagokat. A hamuhányadok különbsége határozza meg, mennyi meddőt kell eltávolítani. \\(R=(250-100)/(0.65-0.10)\\approx272.727\\ \\mathrm{kg}\\)",
+          "A maradék a mosott szén. A két tömeg összege adja vissza a kiindulási tömeget. \\(C=1000-R\\approx727.273\\ \\mathrm{kg}\\)"
         ]
       }
     },
@@ -6402,9 +6499,11 @@
         }
       ],
       "steps": [
-        "\\(m_C=10000(0.55)=5500\\ \\mathrm{kg}\\); \\(n_C=5500/12=458.3333\\ \\mathrm{kmol}\\).",
-        "\\(V_{CO}=458.3333(22.41)=10271.25\\ \\mathrm{Nm^3}\\); \\(V_{air}=24455.3571\\ \\mathrm{Nm^3}\\).",
-        "Inert nitrogen = 19319.7321 Nm³; total = 29590.9821 Nm³. The slide changes rounded CO values in its final line; compute from the original givens, not the printed 2.98 × 10⁴ shortcut."
+        "Convert tonnes to kilograms. Only the carbon fraction reacts. \\(mw=10\\cdot1000\\cdot0.55=5500\\ \\mathrm{kg}\\)",
+        "The molar mass is given per kilomole. Divide by it to use the reaction coefficients. \\(n_C=5500/12\\approx458.3333\\ \\mathrm{kmol}\\)",
+        "Two carbons form two CO molecules. Multiply the equal amount of CO by the normal molar volume. \\(V_{\\rm CO}=(5500/12)\\cdot22.41=10271.25\\ \\mathrm{Nm^3}\\)",
+        "Two CO require one O₂. Divide its volume by 0.21 because oxygen is only 21% of air. \\(V_{\\rm air}=10271.25/(2\\cdot0.21)\\approx24455.36\\ \\mathrm{Nm^3}\\)",
+        "The oxygen is already in CO. Add only the nitrogen carried in with the air. \\(V_{\\rm gas}=10271.25+0.79V_{\\rm air}\\approx29590.98\\ \\mathrm{Nm^3}\\)"
       ],
       "hu": {
         "title": "Generátorgáz térfogata",
@@ -6432,9 +6531,11 @@
           }
         ],
         "steps": [
-          "\\(n_C=10000(0.55)/12=458.3333\\ \\mathrm{kmol}\\).",
-          "\\(V_{CO}=n_C(22.41)=10271.25\\ \\mathrm{Nm^3}\\), \\(V_{air}=V_{CO}/(2\\times0.21)=24455.36\\ \\mathrm{Nm^3}\\).",
-          "\\(V=V_{CO}+0.79V_{air}=29590.98\\ \\mathrm{Nm^3}\\). Az eredeti adatokkal számolj, közben ne kerekíts."
+          "Váltsd a tonnát kilogrammra. Csak az elemi szén vesz részt a reakcióban. \\(mw=10\\cdot1000\\cdot0.55=5500\\ \\mathrm{kg}\\)",
+          "A moláris tömeg kilomolra vonatkozik. Oszd el vele a tömeget, hogy a reakció mólarányaival dolgozhass. \\(n_C=5500/12\\approx458.3333\\ \\mathrm{kmol}\\)",
+          "Két szénatomból két CO-molekula lesz. Az azonos mólszámú CO-t szorozd a normál moláris térfogattal. \\(V_{\\rm CO}=(5500/12)\\cdot22.41=10271.25\\ \\mathrm{Nm^3}\\)",
+          "Két CO-hoz egy O₂ kell. Az oxigén térfogatát oszd 0,21-gyel, mert a levegőnek csak 21%-a oxigén. \\(V_{\\rm air}=10271.25/(2\\cdot0.21)\\approx24455.36\\ \\mathrm{Nm^3}\\)",
+          "Az oxigén már a CO része. Csak a levegővel érkező nitrogént add a CO térfogatához. \\(V_{\\rm gas}=10271.25+0.79V_{\\rm air}\\approx29590.98\\ \\mathrm{Nm^3}\\)"
         ]
       }
     },
@@ -6482,8 +6583,10 @@
         }
       ],
       "steps": [
-        "\\(n_C=10000(0.55)/12=458.3333\\ \\mathrm{kmol}\\).",
-        "\\(V_{CO}=V_{H_2}=10271.25\\ \\mathrm{Nm^3}\\); total \\(20542.5\\ \\mathrm{Nm^3}\\). Unlike producer gas with air, this ideal steam-only product has no added nitrogen."
+        "Convert tonnes to kilograms. Only the carbon fraction reacts. \\(mw=10\\cdot1000\\cdot0.55=5500\\ \\mathrm{kg}\\)",
+        "The molar mass is given per kilomole. Divide by it to use the reaction coefficients. \\(n_C=5500/12\\approx458.3333\\ \\mathrm{kmol}\\)",
+        "One carbon reacts with steam to give one CO and one H₂. Both count towards dry gas. \\(2n_C=2(5500/12)\\approx916.667\\ \\mathrm{kmol}\\)",
+        "Use the unrounded amount and normal molar volume. No air entered, so there is no nitrogen term. \\(V=2(5500/12)\\cdot22.41=20542.5\\ \\mathrm{Nm^3}\\)"
       ],
       "hu": {
         "title": "Vízgáz térfogata",
@@ -6505,8 +6608,10 @@
           }
         ],
         "steps": [
-          "\\(n_C=10000(0.55)/12=458.3333\\ \\mathrm{kmol}\\).",
-          "A CO és a H₂ térfogata azonos. \\(V=2n_C(22.41)=20542.5\\ \\mathrm{Nm^3}\\). Nincs levegőből származó nitrogén."
+          "Váltsd a tonnát kilogrammra. Csak az elemi szén vesz részt a reakcióban. \\(mw=10\\cdot1000\\cdot0.55=5500\\ \\mathrm{kg}\\)",
+          "A moláris tömeg kilomolra vonatkozik. Oszd el vele a tömeget, hogy a reakció mólarányaival dolgozhass. \\(n_C=5500/12\\approx458.3333\\ \\mathrm{kmol}\\)",
+          "Egy szénatom vízgőzzel reagálva egy CO- és egy H₂-molekulát ad. Mindkettő beleszámít a száraz gázba. \\(2n_C=2(5500/12)\\approx916.667\\ \\mathrm{kmol}\\)",
+          "A kerekítetlen anyagmennyiséget szorozd a normál moláris térfogattal. Nincs levegőbevitel, így nitrogént sem kell hozzáadni. \\(V=2(5500/12)\\cdot22.41=20542.5\\ \\mathrm{Nm^3}\\)"
         ]
       }
     },
@@ -6554,9 +6659,10 @@
         }
       ],
       "steps": [
-        "\\(246n_{O_2}=118.6n_{H_2O}\\), hence \\(n_{H_2O}/n_{O_2}=2.07420\\).",
-        "For 1 kmol oxygen: steam mass \\(=2.07420(18)\\ \\mathrm{kg}\\); air volume \\(=22.41/0.21\\ \\mathrm{Nm^3}\\).",
-        "\\(m_{steam}/V_{air}=\\frac{246}{118.6}\\frac{18(0.21)}{22.41}=0.349865\\ \\mathrm{kg/Nm^3}\\). These are the specified teaching heat values, not a full gasifier design balance."
+        "Take one mole of oxygen. Its heat release must supply all the heat needed by the steam reaction. \\(246=118.6\\,r\\Rightarrow r=246/118.6\\approx2.0742\\)",
+        "The ratio is unchanged in kilomoles. For one kilomole of oxygen, convert steam to kilograms. \\(m_{\\rm steam}=18r\\approx37.3356\\ \\mathrm{kg}\\)",
+        "Only 21% of air is oxygen. Find the volume of air that carries that one kilomole. \\(V_{\\rm air}=22.41/0.21\\approx106.7143\\ \\mathrm{Nm^3}\\)",
+        "Divide the steam mass by the full air volume using unrounded quantities. \\(m_{\\rm steam}/V_{\\rm air}=18r\\cdot0.21/22.41\\approx0.349865\\ \\mathrm{kg/Nm^3}\\)"
       ],
       "hu": {
         "title": "Kevert gáz hőmérlege",
@@ -6578,9 +6684,10 @@
           }
         ],
         "steps": [
-          "\\(246n_{O_2}=118.6n_{H_2O}\\), így \\(r=246/118.6=2.0742\\).",
-          "1 kmol O₂-re \\(m=18r\\ \\mathrm{kg}\\), a levegő térfogata \\(22.41/0.21\\ \\mathrm{Nm^3}\\).",
-          "\\(m/V=18r(0.21)/22.41=0.349865\\ \\mathrm{kg/Nm^3}\\)."
+          "Indulj egy mol oxigénből. A felszabaduló hő teljes egészében a vízgőzös reakció hőigényét fedezi. \\(246=118.6\\,r\\Rightarrow r=246/118.6\\approx2.0742\\)",
+          "A mólarány kilomolban is ugyanaz. Egy kilomol oxigénre számolva váltsd át a gőzt kilogrammra. \\(m_{\\rm steam}=18r\\approx37.3356\\ \\mathrm{kg}\\)",
+          "A levegő 21%-a oxigén. Számold ki, mekkora levegőtérfogat tartalmazza ezt az egy kilomolt. \\(V_{\\rm air}=22.41/0.21\\approx106.7143\\ \\mathrm{Nm^3}\\)",
+          "A gőz tömegét a teljes levegőtérfogattal oszd el. A kerekítetlen értékeket használd. \\(m_{\\rm steam}/V_{\\rm air}=18r\\cdot0.21/22.41\\approx0.349865\\ \\mathrm{kg/Nm^3}\\)"
         ]
       }
     },
@@ -6628,8 +6735,10 @@
         }
       ],
       "steps": [
-        "Use A/A0 = 2^(−t/t_half).",
-        "After 12 h, A = 200 Bq. One quarter remains after 8 h."
+        "Use the same time unit above and below. The quotient counts half-lives. \\(n=12/4=3\\)",
+        "Each interval halves what remains. Multiply by one half repeatedly. \\(f=(1/2)^3=0.125\\)",
+        "Scale the initial activity by the remaining fraction. The activity unit stays the same. \\(A=1600\\cdot 0.125=200\\ \\mathrm{Bq}\\)",
+        "For the second question, start again at the initial activity. A quarter means two halvings. \\(t=4\\log_2(1/0.25)=4\\cdot2=8\\ \\mathrm h\\)"
       ],
       "hu": {
         "title": "Az anyaizotóp aktivitása",
@@ -6651,8 +6760,10 @@
           }
         ],
         "steps": [
-          "\\(A=1600\\times2^{-12/4}=200\\ \\mathrm{Bq}\\).",
-          "\\(0.25=2^{-2}\\), ezért \\(t=2\\times4=8\\ \\mathrm h\\)."
+          "Az időket azonos egységben oszd el egymással. A hányados az eltelt felezési idők száma. \\(n=12/4=3\\)",
+          "Minden időszakban a még meglévő aktivitás feleződik. Ezért kell többször egyketteddel szorozni. \\(f=(1/2)^3=0.125\\)",
+          "A kezdeti aktivitást a megmaradt hányaddal szorozd. Az aktivitás egysége változatlan. \\(A=1600\\cdot 0.125=200\\ \\mathrm{Bq}\\)",
+          "A második kérdésben ismét a kezdőállapotból indulj. A negyedrész két felezést jelent. \\(t=4\\log_2(1/0.25)=4\\cdot2=8\\ \\mathrm h\\)"
         ]
       }
     },
@@ -6710,9 +6821,10 @@
         }
       ],
       "steps": [
-        "Split the air using the conventional bypass/core definition.",
-        "Core = 30 kg/s; bypass = 150 kg/s.",
-        "Thrust = 30 × 300 + 150 × 60 = 18000 N."
+        "One part goes through the core for every five bypass parts. Divide the total into six equal parts. \\(\\dot m_c=180/(1+5)=30\\ \\mathrm{kg/s}\\)",
+        "Multiply the core flow by the bypass ratio. Check that the flows sum to 180 kg/s. \\(\\dot m_b=5\\cdot30=150\\ \\mathrm{kg/s}\\)",
+        "Subtract flight speed from each exit speed to obtain the velocity gains in metres per second. \\(v_c-v_0=500-200=300,\\quad v_b-v_0=260-200=60\\)",
+        "Multiply each flow by its own gain and add. The larger bypass flow offsets its smaller velocity gain. \\(F=30\\cdot300+150\\cdot60=18000\\ \\mathrm N\\)"
       ],
       "hu": {
         "title": "Kétáramú hajtómű tolóereje",
@@ -6740,9 +6852,10 @@
           }
         ],
         "steps": [
-          "\\(\\dot m_c=180/(1+5)=30\\ \\mathrm{kg/s}\\).",
-          "\\(\\dot m_b=5\\times30=150\\ \\mathrm{kg/s}\\).",
-          "\\(F=30(500-200)+150(260-200)=18000\\ \\mathrm N\\)."
+          "Egy rész jut a belső áramra, öt a külsőre. Az összes tömegáramot ezért hat egyenlő részre oszd. \\(\\dot m_c=180/(1+5)=30\\ \\mathrm{kg/s}\\)",
+          "Szorozd a belső tömegáramot a kétáramúsági fokkal. A két áram összege 180 kg/s legyen. \\(\\dot m_b=5\\cdot30=150\\ \\mathrm{kg/s}\\)",
+          "Mindkét kilépő sebességből vond ki a repülés sebességét. Így a sebességnövekményeket kapod m/s-ban. \\(v_c-v_0=500-200=300,\\quad v_b-v_0=260-200=60\\)",
+          "Mindkét tömegáramot a saját sebességnövekményével szorozd, majd add össze. A külső áram kisebb gyorsítását a nagyobb tömegárama ellensúlyozza. \\(F=30\\cdot300+150\\cdot60=18000\\ \\mathrm N\\)"
         ]
       }
     }

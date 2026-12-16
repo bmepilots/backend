@@ -96,6 +96,29 @@ class StudyRetakeTest {
   }
 
   @Test
+  void everyCalculationHasMatchingBilingualDerivationSteps() {
+    var calculations =
+        bank.exercises().stream()
+            .filter(e -> e.fields().getFirst().kind().equals("numeric"))
+            .toList();
+    assertThat(calculations).hasSize(38);
+    for (var task : calculations) {
+      assertThat(task.steps()).as(task.id()).hasSizeGreaterThanOrEqualTo(3);
+      assertThat(task.hu().steps()).hasSameSizeAs(task.steps());
+      for (int i = 0; i < task.steps().size(); i++) {
+        String en = task.steps().get(i);
+        String hu = task.hu().steps().get(i);
+        assertThat(hu).isNotBlank().isNotEqualTo(en);
+        int formula = en.indexOf("\\(");
+        if (formula >= 0) {
+          assertThat(formula).isPositive();
+          assertThat(hu).endsWith(en.substring(formula));
+        }
+      }
+    }
+  }
+
+  @Test
   void privateTranslationsDoNotLeakKeysOrWorkedSolutions() {
     String publicJson = new ObjectMapper().writeValueAsString(catalog.subjectsView());
     assertThat(publicJson).contains("titleHu", "retakeGuide", "Korábbi");

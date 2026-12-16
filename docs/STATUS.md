@@ -306,3 +306,7 @@ Released at 13:39:45 UTC (14:39:45 Budapest). The published images came from [ba
 GitHub's success-filtered list omitted the successful backend retry. The API compatibility check blocked the stale pair. The installed updater now checks the most recent 100 main push runs per repository, with success and origin checked locally. All 14 operations tests passed, including the retry regression. The VM check resolved the intended pair on API contract 14. Both timers remained active.
 
 The coordinated local backup 20261216T133910Z had a COMPLETE marker. Flyway history fingerprint 49be28d5189e9b82b480d6bc18c7ae7ef1dc54f3095b8ee5d334fc37bf96dcbb was unchanged. All four services were healthy, the gateway check passed and no failure gate was present. Both public study links returned HTTP 200 and the served StudyPage bundle matched the local build byte for byte. Anonymous catalog access returned HTTP 401. No signed-in browser walkthrough or production study submission was performed.
+
+## 2026-12-16 — Bilingual numerical walkthroughs
+
+Updated all 38 Chemistry retake calculations with 166 paired steps. No other parsed bank fields changed. Local Maven verify passed all 80 tests using an isolated tmpfs MariaDB on loopback 13308 and an ignored project copy with only test JDBC ports adjusted. The temporary test database and network were removed. Spotless passed. All 314 embedded expressions in these steps rendered with strict KaTeX. No change to schema, contract or grading version.
