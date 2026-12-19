@@ -324,3 +324,9 @@ Implemented contract 15 without changing the database or grading. Local Maven ve
 ### Hungarian answer formatting
 
 Adjusted localized headings and numeric labels in seven questions. English grouping commas are spaces in Hungarian altitude choices. Decimal labels use a comma and weather report codes keep their source notation. All 81 backend tests and the English catalogue comparison passed again.
+
+### Release verification · 2026-12-19
+
+GitHub Actions passed for backend c6d28f4 and 7335a07 and frontend 90e643a. A local React DOM walkthrough used the actual bank and a simulated reading/progress API. All 96 Hungarian pages rendered without math fallback, all 20 embedded checks accepted the expected answers, and all 120 questions appeared across the four papers with the original choice values. No real student answers were submitted.
+
+The public Aviation route returned HTTP 200 after a temporary 502 during rollout. StudyPage-DiXkAXFd.js matched the local build byte for byte and contained both the Hungarian title and the language control. Anonymous study access returned HTTP 401. No signed-in production walkthrough was performed. VM SSH was unreachable, so the exact backend image revision and the subsequent number-format update could not be independently confirmed in production.
