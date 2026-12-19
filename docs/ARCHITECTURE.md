@@ -136,3 +136,7 @@ Contract 13 adds a versioned Aviation subject to StudyCatalog. StudyReadingServi
 Chemistry midterm 2 now has 103 tasks including 38 calculations and six 40-point papers. Open [Calculations](https://bmepilots2026.com/study?subject=chemistry&midterm=2&section=calculations) or the [Formula sheet](https://bmepilots2026.com/study?subject=chemistry&midterm=2&section=formulas). EN/HU applies within the retake. Contract 14 coordinates the catalog and interface. No schema migration. See [retake guide](STUDY_CHEMISTRY_RETAKE.md).
 
 The retake generator applies `scripts/chemistry_retake_solutions.py` after all exercise sources have been assembled. It pairs two explanations with a shared expression for each step. These steps remain private until grading under the existing contract 14.
+
+## Aviation language layer
+
+Contract 15 adds an offline-authored translation layer to aviation-v1.json. One catalogue and one grader serve both languages. Textbook self-checks are independent of scored questions. History enrichment occurs only when reading a user's existing result and only for equivalent Aviation content. No persistence change. See [maintenance notes](STUDY_AVIATION.md).

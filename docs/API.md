@@ -154,3 +154,7 @@ Subject `basics-of-aviation-and-meteorology`, midterm `1`, has 120 original task
 ## Chemistry calculation collection (contract 14)
 
 The retake bank adds lecture and extension values for source.origin and 28 extra numerical tasks. Paper retake-f uses 13 existing questions and two reconstructed calculations, with the same ordered whole-paper validation. Exercise visual.kind selects the client reference. Expected results and worked steps remain private until submission. The original grading version, API endpoints and database schema are unchanged.
+
+## Contract 15 · Aviation midterm 1
+
+The existing study catalogue now supplies optional module titleHu strings and sectionsHu arrays of translated content. Match sections by index within a module. The section schema is unchanged, including embedded self-check data. Papers have titleHu and descriptionHu. Exercises use the existing hu display object, matching fields by ID and choice labels by position. POST attempts with English option values, original exercise IDs and the same paper IDs. Worked stepsHu are restricted to graded results. English-only clients remain compatible. No schema or route changes.

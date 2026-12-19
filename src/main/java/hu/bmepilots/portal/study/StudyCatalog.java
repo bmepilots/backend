@@ -127,7 +127,9 @@ public class StudyCatalog {
       List<LearningSection> sections,
       WorkedExample worked,
       List<String> takeaways,
-      List<String> practiceIds) {}
+      List<String> practiceIds,
+      String titleHu,
+      List<LearningSection> sectionsHu) {}
 
   public record Exercise(
       String id,
@@ -306,7 +308,7 @@ public class StudyCatalog {
                 "title",
                 "Course preparation",
                 "description",
-                "Visual textbook and all original source exercises",
+                "English + Magyar · Visual textbook and all original source exercises",
                 "subject",
                 bankView(aviation))));
     return List.of(publicView(), view, aviationView);

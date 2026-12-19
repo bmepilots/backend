@@ -8,8 +8,8 @@ Preserve all supplied question wording and existing answer choices. Original
 questions must not be rewritten into new variants. Additional teaching checks
 may be authored, but must be clearly separated from source questions. The
 user's attached textbook specification is an explicit part of this request.
-English remains the application/content default; the Hungarian exception in
-Chemistry does not silently translate these source exam questions.
+English remains the canonical source. The separate Hungarian edition was
+requested on 2026-12-19 and is documented below.
 
 Required learning design: one page at a time; collapsible contents; previous/
 next and keyboard navigation; persisted location; restrained reading progress;
@@ -214,3 +214,11 @@ TeX expressions rendered under strict KaTeX. Standalone SVG contact sheets were
 visually inspected; angle labels, force decomposition and envelope labels improved.
 No browser-driven QA was performed (the earlier browser restriction remains).
 Released and verified on 2026-12-12 at 13:43:33 Europe/Budapest. See the Aviation release entry in [STATUS.md](STATUS.md) for CI, immutable image revisions, pre-update backup, successful V14 migration, health and public bundle evidence.
+
+## Hungarian edition · 2026-12-19
+
+- Contract 15 covers 16 chapters with six pages each, 20 embedded checks, 120 exercises and four source papers. English remains authoritative. Explanations in Hungarian adapt and sometimes condense the original. Source scans and reference filenames are preserved.
+- Edit UTF-8 files under scripts/aviation_hu. In book.txt separate chapters by a blank line. The first row contains the module ID, title, objective and prerequisites. Three lesson rows contain heading, paragraphs, recall, model and any quiz prompt, ordered option labels and feedback. The last two rows contain the worked example and summary. Use pipes between fields and tildes for paragraph or step breaks.
+- meteorology.txt and problems.txt use the original question IDs, prompts translated into Hungarian, field labels and choices in the original order, and worked explanations. Follow the adjacent row for each question type. An equals sign can reuse unchanged option text such as numbers. The generator checks coverage, option counts and the pairing of checks with pages. Review semantic alignment with the English original whenever changing a question.
+- Run `python scripts/translate_aviation.py` from the backend root to update translations alone. The book generator also runs this overlay after the source import. Inspect the JSON diff and run StudyAviationTest and the full verify suite. Preserve original IDs and field order. The module section index is part of the reading-state key.
+- Public exercise views contain no graded solutions. After grading the service returns stepsHu. For older results and idempotent retries it can supply the translated view and steps when ID, original prompt, public fields and English steps agree. Otherwise preserve the stored view. No prior result is rewritten.

@@ -90,7 +90,7 @@ public class StudyService {
     if (previous.isPresent()) {
       if (!json.readValue(previous.get().requestJson(), Attempt.class).equals(attempt))
         throw ApiException.conflict();
-      return json.readValue(previous.get().resultJson(), Result.class);
+      return readResult(previous.get().resultJson());
     }
     var subject = catalog.bank(attempt.subjectId(), attempt.midtermId());
     if (!subject.id().equals(attempt.subjectId())) throw ApiException.missing();
@@ -278,6 +278,41 @@ public class StudyService {
             .query(String.class)
             .optional()
             .orElseThrow(ApiException::missing);
-    return json.readValue(stored, Result.class);
+    return readResult(stored);
+  }
+
+  private Result readResult(String stored) {
+    var result = json.readValue(stored, Result.class);
+    if (result.exercises().stream()
+        .noneMatch(r -> r.exerciseId().startsWith("av-") && r.stepsHu() == null)) return result;
+    var bank = catalog.bank("basics-of-aviation-and-meteorology", "1");
+    var rows =
+        result.exercises().stream()
+            .map(
+                r -> {
+                  if (r.stepsHu() != null || r.question() == null) return r;
+                  return bank.exercises().stream()
+                      .filter(
+                          e ->
+                              e.id().equals(r.exerciseId())
+                                  && e.hu() != null
+                                  && e.prompt().equals(r.question().prompt())
+                                  && e.publicView().fields().equals(r.question().fields())
+                                  && e.steps().equals(r.steps()))
+                      .findFirst()
+                      .map(
+                          e ->
+                              new ExerciseResult(
+                                  r.exerciseId(),
+                                  r.earned(),
+                                  r.possible(),
+                                  r.fields(),
+                                  r.steps(),
+                                  e.publicView(),
+                                  e.hu().steps()))
+                      .orElse(r);
+                })
+            .toList();
+    return new Result(result.id(), result.earned(), result.possible(), rows);
   }
 }

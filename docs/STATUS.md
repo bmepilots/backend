@@ -316,3 +316,7 @@ Updated all 38 Chemistry retake calculations with 166 paired steps. No other par
 [Backend b55f5af](https://github.com/bmepilots/backend/actions/runs/49821797413) and [frontend 695412a](https://github.com/bmepilots/frontend/actions/runs/49824802296) passed CI and image publication. The automatic updater recorded this pair at 14:59:55 UTC with a completed local backup at 20261216T145932Z. All four services were healthy, Flyway history was unchanged, both timers were active and the gateway check passed. The public calculation and formula links returned 200, StudyPage-C2Me1ihR.js matched the local build and anonymous API access remained 401.
 
 Rendered the 38 real calculation reviews with the React formula and math components in each language. Each set contained 166 steps, 283 symbol rows and 498 MathML expressions with no formula fallback. No signed-in browser or production answer submission was used. Historical attempts store a snapshot of the original worked solution. Start a new attempt to see revised numerical steps.
+
+## 2026-12-19 · Aviation Hungarian edition
+
+Implemented contract 15 without changing the database or grading. Local Maven verify passed 81 tests using an isolated MariaDB. Comparison against the English catalogue before this change matched after stripping translated fields. All 122 checked math expressions rendered with strict KaTeX. See docs/STUDY_AVIATION.md.

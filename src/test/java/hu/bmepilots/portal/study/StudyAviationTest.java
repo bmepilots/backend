@@ -39,6 +39,52 @@ class StudyAviationTest {
   }
 
   @Test
+  void translationPreservesNavigationAndKeepsSolutionsPrivate() {
+    for (var module : bank.modules()) {
+      assertThat(module.titleHu()).isNotBlank();
+      assertThat(module.sectionsHu()).hasSameSizeAs(module.sections());
+      for (int i = 0; i < module.sections().size(); i++) {
+        var en = module.sections().get(i);
+        var hu = module.sectionsHu().get(i);
+        assertThat(hu.diagram()).isEqualTo(en.diagram());
+        assertThat(hu.exerciseIds()).isEqualTo(en.exerciseIds());
+        assertThat(hu.paragraphs()).isNotEmpty().doesNotContain("");
+        assertThat(hu.modelAnswer()).isNotBlank();
+        if (en.check() != null) {
+          var check = hu.check();
+          assertThat(check.kind()).isEqualTo(en.check().kind());
+          assertThat(check.options()).hasSameSizeAs(en.check().options());
+          if (check.options().isEmpty()) assertThat(check.answer()).isEqualTo(en.check().answer());
+          else
+            assertThat(
+                    Arrays.stream(check.answer().split(" > "))
+                        .map(check.options()::indexOf)
+                        .toList())
+                .isEqualTo(
+                    Arrays.stream(en.check().answer().split(" > "))
+                        .map(en.check().options()::indexOf)
+                        .toList());
+        }
+      }
+    }
+    for (var task : bank.exercises()) {
+      var hu = task.hu();
+      assertThat(hu.prompt()).isNotBlank();
+      assertThat(hu.steps()).isNotEmpty();
+      assertThat(hu.fields()).hasSameSizeAs(task.fields());
+      for (int i = 0; i < task.fields().size(); i++) {
+        assertThat(hu.fields().get(i).id()).isEqualTo(task.fields().get(i).id());
+        assertThat(hu.fields().get(i).options())
+            .hasSameSizeAs(task.fields().get(i).options())
+            .doesNotHaveDuplicates();
+      }
+      assertThat(json.writeValueAsString(task.publicView().hu()))
+          .doesNotContain("\"steps\"", "\"expected\"", "\"explanation\"");
+    }
+    assertThat(bank.papers()).allSatisfy(p -> assertThat(p.titleHu()).isNotBlank());
+  }
+
+  @Test
   void sourceWordingAndChoiceOrderMatchReviewedManifest() throws Exception {
     var manifest =
         json.readTree(new ClassPathResource("aviation-source-fidelity.json").getInputStream());

@@ -150,5 +150,7 @@ chapter('av-weatherinfo','Clouds, hazards and weather information','20261006.pdf
 
 path=ROOT/'src/main/resources/study/aviation-v1.json'
 bank=json.loads(path.read_text(encoding='utf8'));bank['modules']=modules
+from translate_aviation import translate
+translate(bank)
 path.write_text(json.dumps(bank,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print(f'Authored {len(modules)} chapters / {sum(len(m["sections"]) for m in modules)} pages.')

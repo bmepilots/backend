@@ -34,3 +34,7 @@ Exception authorized 2026-12-12: Chemistry retake preparation (subject chemistry
 Aviation contract13 adds V14 private reading state and authenticated source figures. Preserve original prompt/option snapshots, stable page IDs, exact source paper order and source caveat annotations. See docs/STUDY_AVIATION.md before editing that subject.
 
 Chemistry retake calculations require contract 14. Consult docs/STUDY_CHEMISTRY_RETAKE.md. Preserve released task IDs, the unchanged grading version, bilingual fields, the distinction between reconstructed and observed problems, and the visibility rules for formulas during mocks.
+
+## Aviation language exception · 2026-12-19
+
+The user also authorized Hungarian for Basics of Aviation & Meteorology, midterm 1. Keep English as the default. Preserve all source wording, IDs, grading and option order in English. Use the paired Hungarian text for display. See docs/STUDY_AVIATION.md for coverage and maintenance.
