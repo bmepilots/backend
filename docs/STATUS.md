@@ -320,3 +320,7 @@ Rendered the 38 real calculation reviews with the React formula and math compone
 ## 2026-12-19 · Aviation Hungarian edition
 
 Implemented contract 15 without changing the database or grading. Local Maven verify passed 81 tests using an isolated MariaDB. Comparison against the English catalogue before this change matched after stripping translated fields. All 122 checked math expressions rendered with strict KaTeX. See docs/STUDY_AVIATION.md.
+
+### Hungarian answer formatting
+
+Adjusted localized headings and numeric labels in seven questions. English grouping commas are spaces in Hungarian altitude choices. Decimal labels use a comma and weather report codes keep their source notation. All 81 backend tests and the English catalogue comparison passed again.

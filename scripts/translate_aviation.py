@@ -51,7 +51,7 @@ def translate_questions(bank):
             key, prompt, *options, solution = line.split("|")
             if filename == "meteorology":
                 key = f"met-{int(key):02d}"
-                labels = ["Válassz egy választ"]
+                labels = ["Jelöld meg a helyes választ"]
             else:
                 labels = options.pop(0).split(";")
             q = pending.pop("av-" + key)

@@ -46,7 +46,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "78% nitrogén, 21% oxigén és kb. 1% argon",
               "78% oxigén, 21% nitrogén és kb. 1% argon",
@@ -103,7 +103,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Nitrogén",
               "Oxigén",
@@ -160,7 +160,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A felszíntől a sztratoszféráig terjedő teljes réteg",
               "A troposzféra és a sztratoszféra határa",
@@ -217,7 +217,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Troposzféra",
               "Sztratoszféra",
@@ -274,7 +274,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Ionoszféra",
               "Sztratoszféra",
@@ -331,7 +331,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "11 km",
               "16 km",
@@ -388,7 +388,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Nő",
               "Csökken",
@@ -445,7 +445,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A sarkon 8 km és −16 °C",
               "A sarkon 18 km és −75 °C",
@@ -502,12 +502,12 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
-              "56,000 ft",
-              "37,000 ft",
-              "29,000 ft",
-              "70,000 ft"
+              "56 000 ft",
+              "37 000 ft",
+              "29 000 ft",
+              "70 000 ft"
             ],
             "explanation": null
           }
@@ -559,7 +559,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Hőmérsékleti inverzió",
               "Advekciós réteg",
@@ -616,7 +616,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A levegő közvetlenül elnyeli szinte az összes napfényt.",
               "A talaj elnyeli a napfényt, majd hőt ad át a felette lévő levegőnek.",
@@ -673,7 +673,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Éjfélkor",
               "Több órával napkelte előtt",
@@ -730,7 +730,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Derült ég és gyenge szél",
               "Derült ég és erős szél",
@@ -787,12 +787,12 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
-              "–56.5°C",
-              "–273°C",
-              "–100°C",
-              "215.6 Kelvin"
+              "−56,5 °C",
+              "−273 °C",
+              "−100 °C",
+              "215,6 K"
             ],
             "explanation": null
           }
@@ -844,7 +844,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Rövidebb felszállási távolság és nagyobb emelkedési sebesség",
               "Hosszabb felszállási távolság és kisebb emelkedési sebesség",
@@ -901,7 +901,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Nagyobb sűrűség, rövidebb felszállási távolság",
               "Kisebb sűrűség, nagyobb emelkedési sebesség",
@@ -958,12 +958,12 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
-              "11,940",
-              "11,148",
-              "12,210",
-              "12,864"
+              "11 940",
+              "11 148",
+              "12 210",
+              "12 864"
             ],
             "explanation": null
           }
@@ -1015,7 +1015,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Nő.",
               "Csökken.",
@@ -1072,7 +1072,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "1000 hPa",
               "990 hPa",
@@ -1129,7 +1129,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A két légoszlop átlaghőmérséklete azonos.",
               "Palma felett melegebb a légoszlop.",
@@ -1186,7 +1186,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Nem hasonlíthatók össze.",
               "Kisebb.",
@@ -1243,7 +1243,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Hideg magvú ciklon",
               "Meleg magvú ciklon",
@@ -1300,7 +1300,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Azonos.",
               "Kisebb.",
@@ -1357,7 +1357,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A futópálya szintjén mért nyomás",
               "A tényleges hőmérséklettel tengerszintre átszámított állomási nyomás",
@@ -1414,7 +1414,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Csak ISA-napon nullát",
               "Mindig nullát",
@@ -1471,7 +1471,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Azonos.",
               "Kisebb.",
@@ -1528,7 +1528,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Nem hasonlíthatók össze.",
               "Kisebb.",
@@ -1585,7 +1585,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Kb. 459 ft-tal csökken.",
               "Kb. 459 ft-tal nő.",
@@ -1642,7 +1642,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Madrid felett melegebb a légoszlop, mint Párizs felett.",
               "Párizs felett melegebb a légoszlop, mint Madrid felett.",
@@ -1699,7 +1699,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Ugyanannyit.",
               "Kevesebbet.",
@@ -1756,7 +1756,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "1022 hPa-nál több",
               "1022 hPa-nál kevesebb",
@@ -1813,7 +1813,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Q1014",
               "Q1013",
@@ -1870,12 +1870,12 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
-              "6,675 ft",
-              "8,170 ft",
-              "8,330 ft",
-              "2,330 ft"
+              "6 675 ft",
+              "8 170 ft",
+              "8 330 ft",
+              "2 330 ft"
             ],
             "explanation": null
           }
@@ -1927,7 +1927,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Hidegebb levegő és kisebb QNH",
               "Melegebb levegő és nagyobb QNH",
@@ -1984,7 +1984,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Az egyik QNH biztosan hibás.",
               "Mindkét barometrikus magasságmérő hibás.",
@@ -2041,7 +2041,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Standard.",
               "Az ISA-nál hidegebb.",
@@ -2098,7 +2098,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A csúcs magasságát",
               "A csúcsnál nagyobb magasságot",
@@ -2155,10 +2155,10 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "380 ft",
-              "1,080 ft",
+              "1 080 ft",
               "0 ft",
               "540 ft"
             ],
@@ -2212,7 +2212,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Ha a nyomás magasság szerinti eloszlása megfelel az ISA-nak.",
               "Elég, ha a felszíni nyomás 1013,25 hPa.",
@@ -2269,7 +2269,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Sűrű izobárok",
               "Ritka izobárok",
@@ -2326,7 +2326,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "070°-ról 21 kt",
               "050°-ról 21 kt",
@@ -2383,7 +2383,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "240°-ról 22 kt",
               "220°-ról 8 kt",
@@ -2440,7 +2440,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Éjjel a szárazföld felől a tenger felé",
               "Napos délután a szárazföld felől a tenger felé",
@@ -2497,7 +2497,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Balra, majd jobbra fordul.",
               "Végig balra fordul.",
@@ -2554,7 +2554,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Állandó.",
               "Nő.",
@@ -2611,7 +2611,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Kisugárzási inverzió",
               "Leszállási inverzió",
@@ -2668,7 +2668,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Dél felé csökken a réteg átlaghőmérséklete.",
               "Dél felé nő a réteg átlaghőmérséklete.",
@@ -2725,7 +2725,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Jobbról, szembeszél-összetevővel",
               "Balról, hátszél-összetevővel",
@@ -2782,7 +2782,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Leszálló levegő és felszíni szétáramlás",
               "Emelkedő levegő és felszíni szétáramlás",
@@ -2839,7 +2839,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Leszálló levegő és felszíni szétáramlás",
               "Emelkedő levegő és felszíni szétáramlás",
@@ -2896,7 +2896,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Szél általi vízszintes szállítás",
               "A levegő nagy térségű leszállása",
@@ -2953,7 +2953,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "QNH",
               "QFE",
@@ -3010,7 +3010,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Gyorsan csökken.",
               "Gyorsan nő.",
@@ -3074,7 +3074,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "1",
               "2",
@@ -3138,7 +3138,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "1",
               "2",
@@ -3195,7 +3195,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A tényleges vízgőznyomás és a levegő hőmérséklete",
               "Csak a levegő hőmérséklete",
@@ -3252,7 +3252,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Jégből vízgőz",
               "Vízgőzből folyékony víz",
@@ -3309,7 +3309,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A legalacsonyabb hőmérséklet, amelyen párolgás történik",
               "Az a hőmérséklet, ahol a relatív páratartalom nulla",
@@ -3366,7 +3366,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Melegítés állandó vízgőznyomáson",
               "A vízgőznyomás csökkentése állandó hőmérsékleten",
@@ -3424,7 +3424,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Relatív páratartalom",
               "A levegő hőmérséklete a vízfelszínnél",
@@ -3481,7 +3481,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Csökken.",
               "Állandó marad.",
@@ -3538,7 +3538,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Kitágul, és munkát végez a környezetén.",
               "Összehúzódik.",
@@ -3595,7 +3595,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A felszíni és a standard tengerszinti nyomást",
               "A felszíni hőmérsékletet az azonos magasságú standard értékkel",
@@ -3652,7 +3652,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Az új szinten is semleges marad.",
               "Mindig visszatér az eredeti szintre.",
@@ -3709,7 +3709,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Semleges marad.",
               "Melegebb lesz és tovább emelkedik.",
@@ -3766,7 +3766,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Mindig 2 °C/1000 ft.",
               "Mindig 0,65 °C/100 m.",
@@ -3823,7 +3823,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Abszolút labilis",
               "Feltételesen labilis",
@@ -3881,7 +3881,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "3 °C/1000 ft",
               "2 °C/1000 ft",
@@ -3938,7 +3938,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Magasabb.",
               "Azonos.",
@@ -3995,7 +3995,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Állandó marad.",
               "Azonnal felveszi a környezet hőmérsékletét.",
@@ -4052,7 +4052,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A felhős levegő leszállása",
               "Hűtés állandó vízgőznyomáson",
@@ -4109,7 +4109,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Telítetlen légelemre labilis, telítettre stabil",
               "Telítetlen légelemre stabil, telítettre labilis",
@@ -4166,7 +4166,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Gyorsabban, mert tágul",
               "Lassabban, mert a párolgás látens hőt von el",
@@ -4223,7 +4223,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Gyorsabban, mert tágul",
               "Lassabban, mert a párolgás látens hőt ad le",
@@ -4280,7 +4280,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Időben erősen változik.",
               "Közel állandó.",
@@ -4338,7 +4338,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "18 °C",
               "21 °C",
@@ -4395,12 +4395,12 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
-              "5,000 ft AGL",
-              "5,000 ft AMSL",
-              "6,000 ft AGL",
-              "6,000 ft AMSL"
+              "5 000 ft AGL",
+              "5 000 ft AMSL",
+              "6 000 ft AGL",
+              "6 000 ft AMSL"
             ],
             "explanation": null
           }
@@ -4452,7 +4452,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Mindkettő 10 °C",
               "Mindkettő 8 °C",
@@ -4509,7 +4509,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "+4 °C",
               "+2 °C",
@@ -4566,7 +4566,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Zivatarfelhő (Cb)",
               "Réteges esőfelhő (Ns)",
@@ -4624,7 +4624,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Zivatarfelhő (Cb)",
               "Pehelyfelhő (Ci)",
@@ -4681,7 +4681,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Csak rosszabb látásra",
               "Rosszabb látásra és a repülőgép jegesedésének veszélyére",
@@ -4738,7 +4738,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A repülési sebesség és a szárny görbülete",
               "Csak a relatív páratartalom",
@@ -4802,7 +4802,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "53°N, 32°W",
               "63°N, 29°W",
@@ -4866,7 +4866,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Svédországban déli, Izlandon északi",
               "Svédországban északi, Izlandon déli",
@@ -4930,7 +4930,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Kiterjedt heves zivatarok egy front mentén",
               "Erős szél egy mély ciklon közelében",
@@ -4994,7 +4994,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "FL310 és 150 kt",
               "FL330 és 150 kt",
@@ -5051,7 +5051,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Elszórt felhőzet 1600 ft-tal a közepes tengerszint felett",
               "Zárt felhőzet 1600 ft-tal a repülőtér szintje felett",
@@ -5373,7 +5373,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Igaz",
               "Hamis"
@@ -6018,7 +6018,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A szárnyak",
               "A főfutómű",
@@ -6218,7 +6218,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A profil húrjára merőleges aerodinamikai erő",
               "A profil körüli nyomáskülönbségekből adódó aerodinamikai erő",
@@ -6275,7 +6275,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Beállítási szög",
               "Felhajtóerő szöge",
@@ -6332,7 +6332,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "A légkörinél nagyobb.",
               "A légkörivel azonos.",
@@ -6389,7 +6389,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "Alig mozdul.",
               "A húr mentén előremozdul.",
@@ -6446,7 +6446,7 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "0°",
               "2°",
@@ -6503,12 +6503,12 @@
         "fields": [
           {
             "id": "answer",
-            "label": "Válassz egy választ",
+            "label": "Jelöld meg a helyes választ",
             "options": [
               "3°",
               "4°",
-              "8.5°",
-              "11.5°"
+              "8,5°",
+              "11,5°"
             ],
             "explanation": null
           }
